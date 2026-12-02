@@ -78,7 +78,7 @@ export default function Page() {
       <section className="cta" aria-label="自分のサイトを診断する">
         <h2>自分のサイトは何点か</h2>
         <p>この調査と同じ25項目で、お手持ちのサイトをその場で診断できます（無料・登録不要）。</p>
-        <div className="tools"><a className="btn primary" href={`${SITE.publisherUrl}seo-aeo-checker?ref=iwate-data-web`} rel="noopener">SEO × AI検索 無料診断へ</a></div>
+        <div className="tools"><a className="btn primary" href={`${SITE.publisherUrl}solution/assessment/?ref=iwate-data-web`} rel="noopener">SEO × AI検索 無料診断へ</a></div>
       </section>
 
       <h2>調べ方</h2>

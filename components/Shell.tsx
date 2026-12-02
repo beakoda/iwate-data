@@ -168,13 +168,26 @@ export function utm(url: string, campaign: string, content?: string) {
   if (content) q.set('utm_content', content);
   return `${url}?${q.toString()}`;
 }
-const CHECKER_URL = 'https://beak-promo.jp/seo-aeo-checker';
-const CONTACT_URL = 'https://beak-promo.jp/contact';
+const CHECKER_URL = 'https://beak-promo.jp/solution/assessment/';
+const CONTACT_URL = 'https://beak-promo.jp/contact/';
 
 /** 地域で集客したい事業者向けの控えめな案内。muni を渡すと見出しが市町村名入りになる。
  *  campaign＝ページ種別（UTM の utm_campaign）、slug＝市町村スラッグ（utm_content）。 */
-export function Cta({ muni, topic, campaign, slug }: { muni?: string; topic?: string; campaign: string; slug?: string }) {
+export function Cta({ muni, topic, campaign, slug, heading, body }: { muni?: string; topic?: string; campaign: string; slug?: string; heading?: string; body?: string }) {
   const where = muni ? `${muni}で` : '岩手県内で';
+  if (heading && body) {
+    // ページの読者に合わせた案内（例：廃校の一覧を見に来た人には廃校活用の相談）。相談を主ボタンにする
+    return (
+      <aside className="cta" aria-label="事業者の方へ">
+        <h2>{heading}</h2>
+        <p>{body}</p>
+        <div className="tools">
+          <a className="btn primary" href={utm(CONTACT_URL, campaign, slug)}>相談する</a>
+          <a className="btn" href={utm(CHECKER_URL, campaign, slug)}>無料でSEO・AI検索診断をする</a>
+        </div>
+      </aside>
+    );
+  }
   return (
     <aside className="cta" aria-label="事業者の方へ">
       <h2>{where}集客を考えている事業者の方へ</h2>

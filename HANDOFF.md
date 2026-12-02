@@ -2,7 +2,7 @@
 
 > Claude Code / Codex / Gemini CLI を切り替えて開発する。作業開始時にこのファイルと `git status` / `git diff` を読み、末尾の「次にやること」から続行する。作業内容が変わったらこのファイルを更新してからコミットする。
 
-最終更新: 2026-09-05（更新パイプライン追加・学校/経済2024年反映）/ 更新者: Claude Code
+最終更新: 2026-12-02（廃校ページの相談導線を廃校活用向けに・診断ツールURLを新URLへ）/ 更新者: Claude Code
 
 ---
 
@@ -120,7 +120,7 @@ mcp/                   MCPサーバー（Cloudflare Worker）。data/dataset.jso
 | `scripts/build_data.py` | raw→JSON。`MUNI`（33市町村の code/name/slug/kind/gun）、`LEGACY`（合併前コード対応）、`IND`（産業大分類18件）、`SOURCES`（出典文言とURL）を定義。末尾で市町村合計＝県計を assert |
 | `lib/data.ts` | `SITE` / `MUNIS` / `INDUSTRIES` / `SOURCES` / 年定数、`muniBySlug` `dentalSeries` `popAt` `econAt` `per100k` `fmt` `rank` などのヘルパ |
 | `components/Chart.tsx` | `LineChart` / `BarChart`（純SVG、依存なし） |
-| `components/Shell.tsx` | `Breadcrumb` `Stat` `SourceBox` `CiteBox` `DatasetJsonLd` `MuniStrip`（33市町村ジャンプ帯）`Tools`（CSVボタン）`Cta`（運営会社への相談導線）`EmbedBox`（埋め込みコード） |
+| `components/Shell.tsx` | `Breadcrumb` `Stat` `SourceBox` `CiteBox` `DatasetJsonLd` `MuniStrip`（33市町村ジャンプ帯）`Tools`（CSVボタン）`Cta`（運営会社への相談導線。`heading`＋`body` を渡すとその読者向けの文面になり「相談する」が主ボタンになる。2026-12-02 から `/haikou/` 系は廃校活用向け。診断は `https://beak-promo.jp/solution/assessment/`、相談は `/contact/`）`EmbedBox`（埋め込みコード） |
 | `components/Map.tsx` | `IwateMap` — 静的SVGのコロプレス。値の5分位で塗り、各市町村が個別ページへの `<a>`。JSなし |
 | `lib/csv.ts` | `FAMILIES`（15ファミリーの列定義）と `familyCsv()`。CSVルートと `/data/` と `build_xlsx.py` がここを見る。**列を足すときはここ** |
 | `app/data/page.tsx` | Excelデータ集の販売ページ。購入ボタンの向き先は環境変数 `NEXT_PUBLIC_BUY_URL`（未設定なら運営会社の問い合わせフォームへ） |
