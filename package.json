@@ -1,0 +1,24 @@
+{
+  "name": "iwate-data",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "data": "python3 scripts/build_data.py && python3 scripts/build_map.py && python3 scripts/build_neighbors.py",
+    "xlsx": "python3 scripts/build_xlsx.py",
+    "dev": "next dev",
+    "build": "next build && node scripts/build_llms.mjs",
+    "start": "npx serve out",
+    "links": "python3 scripts/check_links.py"
+  },
+  "dependencies": {
+    "next": "15.5.25",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.3",
+    "@types/react": "19.1.9",
+    "@types/react-dom": "19.1.7",
+    "typescript": "5.8.3"
+  }
+}

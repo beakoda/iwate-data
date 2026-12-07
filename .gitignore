@@ -1,0 +1,10 @@
+node_modules
+.next
+out
+tsconfig.tsbuildinfo
+next-env.d.ts
+dist/
+__pycache__/
+mcp/.wrangler/
+raw/_src/
+raw/_x/
