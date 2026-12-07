@@ -20,13 +20,18 @@ iwate-data（岩手33市町村の統計サイト）を複製して、宮城35市
 - scripts/build_data.py: MUNI=宮城35（仙台市は 04100、区は raw に入れない）、LEGACY=富谷町04423→04216・本吉町04604→04205、PREF=04000、PREF_NAME
 - scripts/fetch_estat.py: 宮城の地域コード
 - 岩手専用の分野を削除: crime / kaigo / iryou / haikou / shofuku / jiko / houjin / hoiku / ai / web / mcp
+- raw/dental_2009_2016.csv / 2017_2024.csv ← `python3 scripts/import_dental_mg.py`（raw/_src/dental_YYYY.json。2014年だけ cat01/cat02 が逆なので自動判定。仙台市は区しか無いので5区合計で 04100 を作る。県行は code=04。全16年で一般・歯科・病床の市町村計＝県計）
+- raw/econ_census_2021_major.csv / 2016_major.csv ← `python3 scripts/import_econ_mg.py`（API表2-1・経営組織＝総数。･･･ は ... に統一、X・- はそのまま。2016は産業A/B別が無くABのみ、G1/G2等の細分あり。2016はAPIが値を返さない市町村×産業85組合せを行ごと出さない。富谷町は04423のまま→build_data の LEGACY で04216へ。両年とも全産業で市町村計＝県計）
+- raw/population_2013_2026.csv ← `python3 scripts/import_population_mg.py`（住基は e-Stat API に DB 表が無い（list_jukishin*.json は0件）。e-Stat ファイル「【総計】市区町村別人口、人口動態及び世帯数」各年Excelを raw/_src/jukishin/jk_YYYY.xls(x) に置く。取得元は toukei=00200241 / tstat=000001039591 / tclass1=000001039601 の各年ページ、statInfId 2013:000022057229 … 2026:000040479049。14年とも市町村計＝県計。xlrd・openpyxl が要る：`python3 -m pip install --user xlrd openpyxl`）
+- scripts/build_data.py が通る（2026-12-07）。直した点：
+  - econ 2016 に LEGACY を適用
+  - check_ssds：秘匿Xで空欄の市町村がある年は「市町村計 ≦ 県値」で検算（製造品出荷額 2010-14・2020 の七ヶ宿町/七ヶ浜町、2014農家数の塩竈市/女川町）
+  - KNOWN_GAP：秘匿なしでも元統計で合わない2セルを (市町村計, 県値) の固定値で持つ（env 2017 gomi_total 837307/840570、farm 2009 abandoned 9722/9720）。値は補正していない
+  - SOURCES の歯科・経済センサス・住基の注記を宮城で実際に使った表・基準日に合わせた
 
 ## 次にやること（順番）
-1. 未変換の raw を作る（元は raw/_src/）
-   - 歯科 dental_2009〜2024.json（医療施設調査 第2表 二次医療圏・市区町村別、一般診療所・歯科診療所・病床）→ iwate と同じ形式の raw/dental_*.csv。iwate-data の raw/dental_2017_2024.csv のヘッダーと scripts/build_data.py の load_dental を見て合わせる。県計(04000)行も入れて assert を通す
-   - 経済センサス econ2021.json（0004006322）/ econ2016.json（0003218721）→ raw/econ_census_2021_major.csv / 2016_major.csv（iwate と同じ列: code, industry, estab, workers[, sales_mil]）
-   - 人口（住民基本台帳 2013〜2026）: list_jukishin2.json から市区町村別の人口・世帯の表IDを探して取得 → raw/population_2013_2026.csv。無ければ PowerShell で追加取得（miyagi_fetch2.ps1 と同じ形）
-2. build_data.py を通す（`python3 scripts/build_data.py`）。assert が落ちたら原因を直す（数値をいじって合わせない）
+1. ~~未変換の raw を作る~~ 済み（上記）
+2. ~~build_data.py を通す~~ 済み（上記）
 3. lib/data.ts・lib/csv.ts・lib/nav.ts・app/** の「岩手」「33」「盛岡」などの表記と、削除した分野への参照を宮城向けに直す（grep -rn "岩手\|33市町村\|盛岡" app components lib）。SITE（名前・URL＝https://miyagi-data.com）も
 4. scripts/build_map.py・build_neighbors.py を raw/miyagi_map.geojson に差し替え（0410x→04100）
 5. `npm ci && npm run build && npm run links`、スクショでPC/スマホ確認

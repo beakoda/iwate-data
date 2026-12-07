@@ -53,10 +53,10 @@ CENSUS_YEARS = [2010, 2015, 2020]
 CENSUS_FULL_YEARS = [2015, 2020]
 
 SOURCES = {
- 'dental': {'name':'厚生労働省「医療施設調査」二次医療圏・市区町村編 第２表（一般診療所数；歯科診療所数；病床数，病床の有無・二次医療圏・市区町村別）', 'url':'https://www.e-stat.go.jp/stat-search/files?page=1&toukei=00450021&tstat=000001030908', 'note':'各年10月1日現在。2009〜2024年。e-Stat 掲載CSVより集計。'},
- 'population': {'name':'総務省「住民基本台帳に基づく人口、人口動態及び世帯数調査」市区町村別（総計）', 'url':'https://www.e-stat.go.jp/stat-search/files?page=1&toukei=00200241', 'note':'各年1月1日現在の人口・世帯数。出生・死亡・転入・転出は前年1年間。2013〜2026年。'},
- 'econ2021': {'name':'総務省・経済産業省「令和3年経済センサス‐活動調査」事業所に関する集計 産業横断的集計 第4-1表（産業大分類、単独・本所・支所別民営事業所数、従業者数及び売上（収入）金額－市区町村）', 'url':'https://www.e-stat.go.jp/stat-search/files?page=1&toukei=00200553&year=20210', 'note':'2021年6月1日現在。売上（収入）金額は外国の会社及び法人でない団体を除く。「X」は秘匿、「-」は該当なし、「...」は非公表。'},
- 'econ2016': {'name':'総務省・経済産業省「平成28年経済センサス‐活動調査」事業所に関する集計 産業横断的集計 第8表（産業別民営事業所数・従業者数－都道府県、市区町村）宮城県', 'url':'https://www.e-stat.go.jp/stat-search/files?page=1&toukei=00200553&year=20160', 'note':'2016年6月1日現在。'},
+ 'dental': {'name':'厚生労働省「医療施設調査」二次医療圏・市区町村編 第２表（一般診療所数；歯科診療所数；病床数，病床の有無・二次医療圏・市区町村別）', 'url':'https://www.e-stat.go.jp/stat-search/files?page=1&toukei=00450021&tstat=000001030908', 'note':'各年10月1日現在。2009〜2024年。e-Stat APIで取得。仙台市は統計表に区別の値しか無いため5区の合計。'},
+ 'population': {'name':'総務省「住民基本台帳に基づく人口、人口動態及び世帯数調査」市区町村別（総計）', 'url':'https://www.e-stat.go.jp/stat-search/files?page=1&toukei=00200241', 'note':'2014年以降は各年1月1日現在、2013年は3月31日現在の人口・世帯数。出生・死亡・転入・転出は前年1年間（2013年は平成24年度）。2013〜2026年。'},
+ 'econ2021': {'name':'総務省・経済産業省「令和3年経済センサス‐活動調査」事業所に関する集計 産業横断的集計 表2-1（産業(大分類)、経営組織(3区分)別民営事業所数、従業者数、売上（収入）金額…－全国、都道府県、市区町村）', 'url':'https://www.e-stat.go.jp/dbview?sid=0004006322', 'note':'2021年6月1日現在。経営組織は総数。売上（収入）金額は外国の会社及び法人でない団体を除く。「X」は秘匿、「-」は該当なし、「...」は非公表。e-Stat APIで取得。'},
+ 'econ2016': {'name':'総務省・経済産業省「平成28年経済センサス‐活動調査」事業所に関する集計 産業横断的集計 表2-1（産業（大分類），経営組織（３区分）別民営事業所数，従業者数，売上（収入）金額…―都道府県，市区町村）', 'url':'https://www.e-stat.go.jp/dbview?sid=0003218721', 'note':'2016年6月1日現在。経営組織は総数。富谷町（現 富谷市）の値を富谷市として表示。統計表に値が無い市町村×産業は空欄。e-Stat APIで取得。'},
     'building': {'name':'国土交通省「建築着工統計調査」建築物着工統計 市区町村別、用途別（大分類）／建築物の数、床面積、工事費予定額（年次）', 'url':'https://www.e-stat.go.jp/stat-search/database?statdisp_id=0004019181', 'note':'各年1〜12月の着工。2011〜2019年は統計表0003114492（工事費予定額あり）、2020〜2024年は0004019181（工事費予定額なし）。e-Stat APIで取得。「＊」は秘匿。'},
     'env': {'name':'総務省統計局「社会・人口統計体系」市区町村データ 基礎データ（Ｈ　居住）', 'url':'https://www.e-stat.go.jp/stat-search/database?statdisp_id=0000020108', 'note':'ごみ関係は環境省「一般廃棄物処理事業実態調査」（各年度）。水洗化率・非水洗化人口は環境省「一般廃棄物処理事業実態調査」のし尿処理関係。e-Stat APIで取得。'},
     'economy': {'name':'総務省統計局「社会・人口統計体系」市区町村データ（Ｃ　経済基盤）', 'url':'https://www.e-stat.go.jp/stat-search/database?statdisp_id=0000020103', 'note':'課税対象所得・納税義務者数は総務省「市町村税課税状況等の調」（各年度）。耕地面積は農林水産省「耕地及び作付面積統計」（各年7月15日現在）。製造品出荷額等・製造業事業所数・従業者数は経済産業省「工業統計調査」および「経済センサス‐活動調査」（従業者4人以上の事業所）。e-Stat APIで取得。'},
@@ -179,6 +179,13 @@ def load_ssds(family):
     return out, pref, years
 
 
+# 元統計（社会・人口統計体系）の県値と市町村35計が、秘匿なしでも一致しないセル。(family, year, key) → (市町村計, 県値)
+# ・env 2017 gomi_total: 各市町村の総排出量は1人1日排出量と整合、県値（840570t）も県の1人1日排出量と整合。差 3263t は元表どうしの差
+# ・farm 2009 abandoned: 市町村計が県値より 2ha 多い（市町村ごとの丸め）
+KNOWN_GAP = {('env', 2017, 'gomi_total'): (837307, 840570),
+             ('farm', 2009, 'abandoned'): (9722, 9720)}
+
+
 def check_ssds(family, munis, data, pref, years):
     """市町村35計が県値（同じ統計表の 04000 行）と一致するか。県値が無い列・年は検算しない。"""
     spec = SSDS[family]
@@ -196,6 +203,16 @@ def check_ssds(family, munis, data, pref, years):
                 continue   # 県値だけ公表され市町村値が無い（例: 2010年の65歳以上就業者数）
             got = sum(v or 0 for v in vals)
             kind, tol = spec.get('tol', {}).get(k, ('abs', 0))
+            if (family, y, k) in KNOWN_GAP:
+                # 元統計で県値と市町村計が合わない既知セル。差を固定値で持ち、値が変われば落とす（値は補正しない）
+                assert (got, p[k]) == KNOWN_GAP[(family, y, k)], (family, y, k, got, p[k])
+                n += 1
+                continue
+            if any(v is None for v in vals):
+                # 秘匿（X）の市町村があると市町村計は県値以下にしかならない。上限だけ検算する
+                assert got <= p[k] + (p[k] * tol if kind == 'rel' else tol), (family, y, k, got, p[k], 'secret')
+                n += 1
+                continue
             diff = abs(got - p[k]) / p[k] if kind == 'rel' else abs(got - p[k])
             assert diff <= tol, (family, y, k, got, p[k])
             n += 1
@@ -253,7 +270,7 @@ def build():
     for r in load_csvs('econ_census_2021_major.csv'):
         econ[r['code']].setdefault(r['ind'], {})['2021'] = {'estab':num(r['estab']),'workers':num(r['workers']),'sales':num(r['sales_mil']), 'sales_raw':r['sales_mil']}
     for r in load_csvs('econ_census_2016_major.csv'):
-        econ[r['code']].setdefault(r['ind'], {})['2016'] = {'estab':num(r['estab']),'workers':num(r['workers'])}
+        econ[LEGACY.get(r['code'], r['code'])].setdefault(r['ind'], {})['2016'] = {'estab':num(r['estab']),'workers':num(r['workers'])}
 
     munis = [{'code':c,'name':n,'slug':s,'kind':k,'gun':g} for c,n,s,k,g in MUNI]
     ssds = {f: load_ssds(f) for f in SSDS}   # family → (muni, pref, years)
