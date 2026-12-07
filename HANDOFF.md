@@ -2,7 +2,7 @@
 
 > Claude Code / Codex / Gemini CLI を切り替えて開発する。作業開始時にこのファイルと `git status` / `git diff` を読み、末尾の「次にやること」から続行する。作業内容が変わったらこのファイルを更新してからコミットする。
 
-最終更新: 2026-12-02（廃校ページの相談導線を廃校活用向けに・診断ツールURLを新URLへ）/ 更新者: Claude Code
+最終更新: 2026-12-07（相談導線から「無料」をやめて「送ると何が返るか」に・検索で表示が多いのにクリックが無いページのタイトル修正）/ 更新者: Claude Code
 
 ---
 
@@ -120,7 +120,7 @@ mcp/                   MCPサーバー（Cloudflare Worker）。data/dataset.jso
 | `scripts/build_data.py` | raw→JSON。`MUNI`（33市町村の code/name/slug/kind/gun）、`LEGACY`（合併前コード対応）、`IND`（産業大分類18件）、`SOURCES`（出典文言とURL）を定義。末尾で市町村合計＝県計を assert |
 | `lib/data.ts` | `SITE` / `MUNIS` / `INDUSTRIES` / `SOURCES` / 年定数、`muniBySlug` `dentalSeries` `popAt` `econAt` `per100k` `fmt` `rank` などのヘルパ |
 | `components/Chart.tsx` | `LineChart` / `BarChart`（純SVG、依存なし） |
-| `components/Shell.tsx` | `Breadcrumb` `Stat` `SourceBox` `CiteBox` `DatasetJsonLd` `MuniStrip`（33市町村ジャンプ帯）`Tools`（CSVボタン）`Cta`（運営会社への相談導線。`heading`＋`body` を渡すとその読者向けの文面になり「相談する」が主ボタンになる。2026-12-02 から `/haikou/` 系は廃校活用向け。診断は `https://beak-promo.jp/solution/assessment/`、相談は `/contact/`）`EmbedBox`（埋め込みコード） |
+| `components/Shell.tsx` | `Breadcrumb` `Stat` `SourceBox` `CiteBox` `DatasetJsonLd` `MuniStrip`（33市町村ジャンプ帯）`Tools`（CSVボタン）`Cta`（運営会社への相談導線。`heading`＋`body` を渡すとその読者向けの文面になり「相談する」が主ボタンになる。2026-12-02 から `/haikou/` 系は廃校活用向け。2026-12-07 から「無料」の診断ボタンは廃止（運営者の方針：「無料で〜」で人は動かない、送ると何が返るかで理由づける）。通常版は「見込み客の数を出してもらう」→ `/contact/?type=marketing`、廃校版は「開業までの段取りをもらう」→ `/contact/`。`/ai/` `/web/` の診断ボタンも「無料」を外した）`EmbedBox`（埋め込みコード） |
 | `components/Map.tsx` | `IwateMap` — 静的SVGのコロプレス。値の5分位で塗り、各市町村が個別ページへの `<a>`。JSなし |
 | `lib/csv.ts` | `FAMILIES`（15ファミリーの列定義）と `familyCsv()`。CSVルートと `/data/` と `build_xlsx.py` がここを見る。**列を足すときはここ** |
 | `app/data/page.tsx` | Excelデータ集の販売ページ。購入ボタンの向き先は環境変数 `NEXT_PUBLIC_BUY_URL`（未設定なら運営会社の問い合わせフォームへ） |
@@ -468,3 +468,11 @@ e-Stat の国勢調査「都道府県・市区町村別の主な結果」statInf
 - 検証: `npm run build` 成功（2183 静的ページ）、`npm run links` リンク切れ0・sitemap 1361件すべて実体あり、全 JSON-LD 2717個が JSON として妥当
 - **`functions/_middleware.js`**: ブランチのプレビュー（`*.iwate-data.pages.dev`）は本番へ301せず中身を返し、`X-Robots-Tag: noindex, nofollow` を付けるように変更。`iwate-data.pages.dev`（本番の既定サブドメイン）は従来どおり iwate-data.com へ301
 - 未解決: Workers Builds の「Deploy non-production branches」トリガー（iwate-data-mcp）の deploy コマンドが `npx wrangler versions upload` で `cd mcp &&` が無く、ブランチ push のたびに MCP ビルドが失敗表示になる（main の本番デプロイは別トリガーで正常）。直すならダッシュボードで deploy コマンドを `cd mcp && npx wrangler versions upload` に
+
+## 2026-12-07 検索のクリック率改善（Claude）
+
+Search Console（2026-11-08〜12-05）で、表示が多く順位6〜10位なのにクリックが0〜2%台のページのタイトルを、検索語に合わせて直した。
+- `/city/[slug]/`：「◯◯の人口は◯人（年）｜事業所・産業・歯科診療所の統計まとめ」（「雫石町 人口」表示118回・6.5位・クリック0 などへの対応）
+- `/vital/`：「岩手県の出生数は◯人（年）｜33市町村別の出生・死亡・婚姻・離婚」（「岩手県 出生数」）
+- `/school/`：「…児童生徒数ランキング（33市町村別、…）」（「岩手県 小学校 生徒数 ランキング」）
+数字は dataset 由来（タイトルに埋め込むだけで新しい値は作っていない）。2026-12-21 頃に同じ条件で再計測して効果を見る。

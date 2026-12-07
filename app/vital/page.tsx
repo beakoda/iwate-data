@@ -5,8 +5,8 @@ import { LineChart, BarChart } from '@/components/Chart';
 import { Breadcrumb, SourceBox, CiteBox, RelatedMedia, DatasetJsonLd, MuniStrip, Tools, Cta } from '@/components/Shell';
 import { IwateMap } from '@/components/Map';
 
-const TITLE = `岩手県の出生数・死亡数・婚姻・離婚（33市町村別、${FIRST_VITAL}〜${LATEST_VITAL}年）`;
 const pNow = vitalPrefAt(LATEST_VITAL);
+const TITLE = `岩手県の出生数は${fmt(pNow.births)}人（${LATEST_VITAL}年）｜33市町村別の出生・死亡・婚姻・離婚`;
 const pPrev = vitalPrefAt(LATEST_VITAL - 1);
 const pFirst = vitalPrefAt(FIRST_VITAL);
 export const metadata: Metadata = {

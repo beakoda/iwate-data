@@ -5,7 +5,7 @@ import { LineChart, BarChart } from '@/components/Chart';
 import { Breadcrumb, SourceBox, CiteBox, DatasetJsonLd, MuniStrip, Tools, Cta } from '@/components/Shell';
 import { IwateMap } from '@/components/Map';
 
-const TITLE = `岩手県33市町村の小中学校数・児童生徒数（${FIRST_SCHOOL}〜${LATEST_SCHOOL}年）`;
+const TITLE = `岩手県の小中学校数・児童生徒数ランキング（33市町村別、${FIRST_SCHOOL}〜${LATEST_SCHOOL}年）`;
 const pNow = schoolPrefAt(LATEST_SCHOOL);
 const pFirst = schoolPrefAt(FIRST_SCHOOL);
 export const metadata: Metadata = {

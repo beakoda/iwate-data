@@ -8,7 +8,7 @@ export function generateStaticParams() { return MUNIS.map(m => ({ slug: m.slug }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params; const m = muniBySlug(slug)!;
-  const title = `${m.name}の統計データまとめ｜人口・事業所・産業・歯科診療所`;
+  const title = `${m.name}の人口は${fmt(popAt(m.code, LATEST_POP)!.total)}人（${LATEST_POP}年）｜事業所・産業・歯科診療所の統計まとめ`;
   return { title, description: `${m.name}（岩手県）の人口${fmt(popAt(m.code, LATEST_POP)!.total)}人、民営事業所${fmt(econAt(m.code, 'AR')!['2021'].estab)}、歯科診療所${fmt(dentalAt(m.code, LATEST_DENTAL)!.dent)}施設。産業大分類別の事業所数・従業者数・売上、人口動態、医療施設を政府統計から一覧。`, alternates: { canonical: `/city/${m.slug}/` } };
 }
 

@@ -166,35 +166,35 @@ export function Tools({ family, slug, label }: { family: string; slug: string; l
 export function utm(url: string, campaign: string, content?: string) {
   const q = new URLSearchParams({ utm_source: 'iwate-data', utm_medium: 'referral', utm_campaign: campaign });
   if (content) q.set('utm_content', content);
-  return `${url}?${q.toString()}`;
+  return `${url}${url.includes('?') ? '&' : '?'}${q.toString()}`;
 }
-const CHECKER_URL = 'https://beak-promo.jp/solution/assessment/';
 const CONTACT_URL = 'https://beak-promo.jp/contact/';
+/** マーケティングの相談として開く（問い合わせフォームの種類を選んだ状態） */
+const CONTACT_MK_URL = 'https://beak-promo.jp/contact/?type=marketing';
 
 /** 地域で集客したい事業者向けの控えめな案内。muni を渡すと見出しが市町村名入りになる。
  *  campaign＝ページ種別（UTM の utm_campaign）、slug＝市町村スラッグ（utm_content）。 */
-export function Cta({ muni, topic, campaign, slug, heading, body }: { muni?: string; topic?: string; campaign: string; slug?: string; heading?: string; body?: string }) {
+export function Cta({ muni, topic, campaign, slug, heading, body, action }: { muni?: string; topic?: string; campaign: string; slug?: string; heading?: string; body?: string; action?: string }) {
   const where = muni ? `${muni}で` : '岩手県内で';
   if (heading && body) {
-    // ページの読者に合わせた案内（例：廃校の一覧を見に来た人には廃校活用の相談）。相談を主ボタンにする
+    // ページの読者に合わせた案内（例：廃校の一覧を見に来た人には廃校活用の相談）
     return (
       <aside className="cta" aria-label="事業者の方へ">
         <h2>{heading}</h2>
         <p>{body}</p>
         <div className="tools">
-          <a className="btn primary" href={utm(CONTACT_URL, campaign, slug)}>相談する</a>
-          <a className="btn" href={utm(CHECKER_URL, campaign, slug)}>無料でSEO・AI検索診断をする</a>
+          <a className="btn primary" href={utm(CONTACT_URL, campaign, slug)}>{action ?? '相談する'}</a>
         </div>
       </aside>
     );
   }
+  // 送ると何が返ってくるか（業種と地域から、取れる見込み客の数と最初の一手）を理由にする。「無料」は使わない
   return (
     <aside className="cta" aria-label="事業者の方へ">
       <h2>{where}集客を考えている事業者の方へ</h2>
-      <p>自社のホームページが検索結果やAIの回答でどう扱われているかは、URLを入れるだけの無料診断で確かめられます（登録不要・約60秒）。{topic ? `このページの${topic}などの数字を使った商圏の見立てや、` : '商圏の見立てや、'}ホームページ・広告のご相談は、本サイトを運営する盛岡市のビークプロモーションが承ります。</p>
+      <p>{topic ? `このページの${topic}のような地域の数字は、` : '地域の数字は、'}「この地域にお客さんになりうる人が何人いるか」までしか教えてくれません。実際に問い合わせが来るかは、その人たちが検索したときに御社が出てくるかで決まります。業種と地域を送っていただければ、このサイトの統計と実際の検索数から、{where}御社が取れる見込み客の数と、ホームページ・広告で最初に手を付けることを1枚にまとめてお返しします。本サイトを運営する盛岡市のビークプロモーションが承ります。</p>
       <div className="tools">
-        <a className="btn primary" href={utm(CHECKER_URL, campaign, slug)}>無料でSEO・AI検索診断をする</a>
-        <a className="btn" href={utm(CONTACT_URL, campaign, slug)}>相談する</a>
+        <a className="btn primary" href={utm(CONTACT_MK_URL, campaign, slug)}>見込み客の数を出してもらう</a>
       </div>
     </aside>
   );
