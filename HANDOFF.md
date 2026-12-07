@@ -112,7 +112,7 @@ mcp/                   MCPサーバー（Cloudflare Worker）。data/dataset.jso
 - Next.js 15.5.2 App Router / React 19 / TypeScript
 - `output: 'export'`, `trailingSlash: true`, `images.unoptimized`
 - **クライアントJSはゼロ**。グラフは `components/Chart.tsx` がビルド時にSVGを直接吐く
-- デザインはデジタル庁デザインシステム（DADS）のトークン準拠 — Noto Sans JP / 本文16px / line-height 1.7 / Blue-900 `#0017C1` / gray `#767676` `#1A1A1C` / ブレークポイント768px。`app/globals.css` に集約
+- デザイン（2026-12-07 刷新）: インク `#13161C`＋藍1色 `#1B3FB0`、角丸14px、数字は tabular-nums、ブレークポイント768/1024px。`app/globals.css` に集約。ヘッダーは「分野で探す」（`<details>` のメガメニュー、JSなし）＋市町村別・一括ダウンロード・MCP。**分野の並びは `lib/nav.ts` の `NAV_GROUPS` が唯一の正**（ヘッダー・トップ・フッターが共通で読む）。分野を足したらここにも足す。地図とグラフの色は `components/Map.tsx` `Chart.tsx` の定数
 - Next 15 なので **`params` は Promise**。ページは `async` にして `const { slug } = await params` すること
 
 ### 主要ファイル

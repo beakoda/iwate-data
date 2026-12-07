@@ -64,7 +64,7 @@ export default function Page() {
             <tr className="hl"><td>{pref.name}</td>{pref.vals.map((v, i) => <td key={i}>{COLS[i][1](v)}</td>)}</tr>
             {groups.map(([k]) => (
               <Fragment key={k}>
-                <tr><td colSpan={COLS.length + 1}><strong>{k}</strong></td></tr>
+                <tr className="group"><td colSpan={COLS.length + 1}>{k}</td></tr>
                 {rows.filter(r => r.kind === k).map(r => (
                   <tr key={r.name}><td><Link href={r.href!}>{r.name}</Link></td>{r.vals.map((v, i) => <td key={i}>{COLS[i][1](v)}</td>)}</tr>
                 ))}

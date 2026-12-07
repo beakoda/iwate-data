@@ -1,7 +1,7 @@
 import { MUNIS, fmt } from '@/lib/data';
 import mapData from '@/data/map.json';
 
-const PALETTE = ['#E8F1FE', '#B8CFFA', '#7FA3F5', '#3460FB', '#0017C1'];
+const PALETTE = ['#EAF0FD', '#BFD0F6', '#86A2EA', '#4566D4', '#1B3FB0'];
 
 export type MapValue = { code: string; value: number | null };
 
@@ -34,7 +34,7 @@ export function IwateMap({ title, values, unit, family, decimals = 0, note }:
               <a key={m.code} href={`/${family}/${m.slug}/`} aria-label={`${m.name} ${v == null ? '—' : f(v) + unit}`}>
                 <path d={d} fill={fill} stroke="#fff" strokeWidth="1.2" strokeLinejoin="round" />
                 <text x={cx} y={cy} fontSize="10.5" textAnchor="middle" dominantBaseline="central"
-                  fill={v != null && bin(v) >= 3 ? '#fff' : '#1A1A1C'} stroke={v != null && bin(v) >= 3 ? 'rgba(0,17,143,.55)' : 'rgba(255,255,255,.85)'} strokeWidth="2.5" paintOrder="stroke" fontWeight="700">{label}</text>
+                  fill={v != null && bin(v) >= 3 ? '#fff' : '#1A1A1C'} stroke={v != null && bin(v) >= 3 ? 'rgba(16,42,128,.6)' : 'rgba(255,255,255,.85)'} strokeWidth="2.5" paintOrder="stroke" fontWeight="700">{label}</text>
                 <title>{m.name}: {v == null ? '—' : f(v) + unit}</title>
               </a>
             );

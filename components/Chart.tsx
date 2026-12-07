@@ -1,7 +1,7 @@
 // ビルド時に描画する純SVGチャート（クライアントJS不要）
 export type Series = { label: string; points: { x: number; y: number | null }[]; color?: string };
 
-const C = { blue: '#0017C1', light: '#3460FB', gray: '#767676', grid: '#E6E6E6', text: '#1A1A1C' };
+const C = { blue: '#1B3FB0', light: '#5B82E8', gray: '#8A919E', grid: '#E3E6EB', text: '#3A404C' };
 
 function ticks(min: number, max: number, n = 4): number[] {
   if (max === min) return [min];
@@ -27,7 +27,7 @@ export function LineChart({ series, title, unit = '', height = 260, zero = false
   if (ymax === ymin) ymax = ymin + 1;
   const X = (x: number) => padL + ((x - xmin) / Math.max(1, xmax - xmin)) * (W - padL - padR);
   const Y = (y: number) => padT + (1 - (y - ymin) / (ymax - ymin)) * (H - padT - padB);
-  const colors = [C.blue, C.light, C.gray, '#B03A2E'];
+  const colors = [C.blue, C.light, C.gray, '#D07A2E'];
   const xTicks = xs.filter((v, i, a) => a.indexOf(v) === i).sort((a, b) => a - b);
   const step = xTicks.length > 9 ? Math.ceil(xTicks.length / 8) : 1;
   return (
@@ -80,7 +80,7 @@ export function BarChart({ items, title, unit = '', highlight }:
           return (
             <g key={it.label}>
               <text x={labelW - 8} y={y + 15} textAnchor="end" fontSize={12} fill={C.text} fontWeight={hl ? 700 : 400}>{it.label}</text>
-              <rect x={labelW} y={y + 3} width={w} height={rowH - 8} fill={hl ? C.blue : C.light} opacity={hl ? 1 : 0.75} />
+              <rect x={labelW} y={y + 3} width={w} height={rowH - 8} rx={3} fill={hl ? C.blue : "#9DB4EF"} />
               <text x={labelW + w + 6} y={y + 15} fontSize={12} fill={C.gray}>{it.value == null ? '—' : it.value.toLocaleString('ja-JP') + unit}</text>
             </g>
           );
