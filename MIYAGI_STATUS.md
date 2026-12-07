@@ -1,7 +1,7 @@
 # miyagi-data 引き継ぎ（2026-12-07 時点・Claude Code で続きをやる用）
 
 iwate-data（岩手33市町村の統計サイト）を複製して、宮城35市町村版 miyagi-data.com に組み直している途中。
-**このブランチ（beakoda/iwate-data の miyagi-site）が作業の正本**。beakoda/miyagi-data リポジトリはまだ使えない（作成されていないか、Claude の GitHub アプリに未許可）。できたらそちらへ移す。
+**作業の正本は beakoda/miyagi-data の main**（2026-12-07 作成・private）。beakoda/iwate-data の miyagi-site ブランチは移行元。
 
 ## 方針（運営者決定）
 - CV（問い合わせ獲得）は狙わない「補助魔法」サイト。問い合わせ導線は置かない。データの使いやすさで勝負
@@ -47,7 +47,7 @@ iwate-data（岩手33市町村の統計サイト）を複製して、宮城35市
 3. ~~表記の宮城化~~ 済み
 4. ~~地図・隣接を miyagi_map.geojson に~~ 済み
 5. ~~build / links / スクショ~~ 済み
-6. 公開：beakoda/miyagi-data リポジトリ（private で作成済みなら main に push 済み）→ Cloudflare Pages に GitHub 連携でプロジェクト作成（ビルドコマンド `npm run build`、出力 `out`、NODE 20）→ ドメイン miyagi-data.com（取得は小田島さん）
+6. 公開：beakoda/miyagi-data（2026-12-07 に private で作成し、miyagi-site を main として push 済み。以後はこちらが正本）→ Cloudflare Pages に GitHub 連携でプロジェクト作成（ビルドコマンド `npm run build`、出力 `out`、NODE 20）→ ドメイン miyagi-data.com（取得は小田島さん）
    - 注意：functions/_middleware.js は *.pages.dev を miyagi-data.com へ 301 で飛ばす。ドメインを付ける前に Pages を公開すると pages.dev が存在しないドメインに飛ぶので、**ドメイン取得→カスタムドメイン設定を先に**やる（確認だけならブランチのプレビュー URL は飛ばない）
    - 月次更新（scripts/update.sh を n8n から呼ぶ）を宮城でも回すなら、宮城用の e-Stat appId を ESTAT_APP_ID で渡す。住基人口（population）は e-Stat API に無いので update.sh では更新されない（毎年7月ごろ公開の Excel を scripts/import_population_mg.py で手で取り込む）
 
