@@ -2,9 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { MUNIS, muniBySlug, schoolCodeAt, schoolCodePref, closedAt, closedPref, closedShare, popAt, fmt, fmtSigned, pct, rank, SCHOOL_KINDS, CLOSED_YEARS, FIRST_CLOSED, LATEST_CLOSED, LATEST_POP } from '@/lib/data';
 import { BarChart } from '@/components/Chart';
-import { Breadcrumb, SourceBox, CiteBox, DatasetJsonLd, Nearby, Cta } from '@/components/Shell';
+import { Breadcrumb, SourceBox, CiteBox, DatasetJsonLd, Nearby } from '@/components/Shell';
 
-const HAIKOU_CTA = '廃校を使ったカフェ・宿泊施設・サテライトオフィス・体験施設などは、開業の前から「場所を知ってもらう」準備が要ります。場所と始めたい事業を送っていただければ、ホームページ・Googleマップ・告知と広告を開業日から逆算した段取りにして、1枚でお返しします。本サイトを運営する盛岡市のビークプロモーションが承ります。';
 
 export function generateStaticParams() { return MUNIS.map(m => ({ slug: m.slug })); }
 
@@ -85,7 +84,6 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         <li><Link href={`/city/${m.slug}/`}>{m.name}の統計まとめ</Link></li>
       </ul>
       <Nearby code={m.code} label="廃校" href={x => `/haikou/${x.slug}/`} />
-      <Cta campaign="haikou" slug={m.slug} muni={m.name} topic="学校数" heading={`${m.name}の廃校の活用を考えている方へ`} body={HAIKOU_CTA} action="開業までの段取りをもらう" />
       <CiteBox title={title} path={`/haikou/${m.slug}/`} sentence={sentence} />
       <SourceBox keys={['schoolcode']} extra={[
         `学校コード制度は2020年12月に始まったため、記録されているのは${FIRST_CLOSED}年以降の廃校に限られる。それ以前の廃校は含まれない。`,

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { MUNIS, farmAt, farmPrefAt, totalFarms, fmt, fmtSigned, pct, rank, FARM_YEARS, LATEST_FARM, FIRST_FARM, LAST_ABANDONED_YEAR } from '@/lib/data';
 import { LineChart, BarChart } from '@/components/Chart';
-import { Breadcrumb, SourceBox, CiteBox, DatasetJsonLd, MuniStrip, Tools, Cta } from '@/components/Shell';
+import { Breadcrumb, SourceBox, CiteBox, DatasetJsonLd, MuniStrip, Tools } from '@/components/Shell';
 import { IwateMap } from '@/components/Map';
 
 const TITLE = `岩手県33市町村の農家数・耕作放棄地（${FIRST_FARM}〜${LATEST_FARM}年）`;
@@ -65,7 +65,6 @@ export default function Page() {
       </div>
       <h2>市町村別ページ</h2>
       <ul className="grid-links">{MUNIS.map(m => { const r = farmAt(m.code, LATEST_FARM)!; return <li key={m.code}><Link href={`/farm/${m.slug}/`}>{m.name}の農家数<small>{LATEST_FARM}年 販売農家{fmt(r.sales_farms)}戸・総農家{fmt(totalFarms(r))}戸</small></Link></li>; })}</ul>
-      <Cta campaign="farm-hub" topic="農家数" />
       <CiteBox title={TITLE} path="/farm/" sentence={sentence} />
       <SourceBox keys={['farm']} extra={[
         '販売農家＝経営耕地30a以上、または農産物販売金額50万円以上の農家。自給的農家はそれ未満。総農家数＝販売農家＋自給的農家（本サイトの計算値）。',

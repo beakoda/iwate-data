@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { MUNIS, PREF, muniBySlug, popSeries, popAt, fmt, fmtSigned, pct, rank, LATEST_POP } from '@/lib/data';
 import { LineChart, BarChart } from '@/components/Chart';
-import { Breadcrumb, SourceBox, CiteBox, DatasetJsonLd, MuniStrip, Tools, Cta, Nearby } from '@/components/Shell';
+import { Breadcrumb, SourceBox, CiteBox, DatasetJsonLd, MuniStrip, Tools, Nearby } from '@/components/Shell';
 
 export function generateStaticParams() { return MUNIS.map(m => ({ slug: m.slug })); }
 
@@ -53,7 +53,6 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       <p>他の市町村：{MUNIS.filter(x => x.code !== m.code).map((x, i) => <span key={x.code}>{i ? '・' : ''}<Link href={`/population/${x.slug}/`}>{x.name}</Link></span>)}</p>
       <p>関連：<Link href={`/city/${m.slug}/`}>{m.name}の統計まとめ</Link>・<Link href={`/dental/${m.slug}/`}>{m.name}の歯科診療所数</Link></p>
       <Nearby code={m.code} label="人口" href={x => `/population/${x.slug}/`} />
-      <Cta campaign="population" slug={m.slug} muni={m.name} topic="人口" />
       <CiteBox title={title} path={`/population/${m.slug}/`} sentence={sentence} />
       <SourceBox keys={['population']} extra={['出生・死亡・転入・転出は各年の前年1月1日〜12月31日の1年間。転入・転出は国内・国外の合計。', ...(m.code === '03216' ? ['2013年は滝沢村（2014年1月に市制施行）の数値。'] : [])]} />
     </>

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""販売用 Excel データ集を作る。`npm run build` 後に実行する（out/csv/*/all.csv を読むので、
-サイトのCSVと中身が必ず一致する）。出力はリポジトリに含めない（有料商品）。
-  python3 scripts/build_xlsx.py  →  dist/iwate-data_YYYY-MM-DD.xlsx
+"""全分野まとめ Excel（無料配布）を作る。`npm run build` 後に実行する（out/csv/*/all.csv を読むので、
+サイトのCSVと中身が必ず一致する）。出力 public/files/iwate-data.xlsx はコミットして配信する。
+データを更新したら  npm run build && npm run xlsx  → もう一度 npm run build（out/ に載せ直す）→ コミット。
 """
 import csv, io, json, os, re, datetime
 from openpyxl import Workbook
@@ -11,7 +11,7 @@ from openpyxl.utils import get_column_letter
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, '..')
 OUT_DIR = os.path.join(ROOT, 'out', 'csv')
-DIST = os.path.join(ROOT, 'dist')
+DIST = os.path.join(ROOT, 'public', 'files')
 os.makedirs(DIST, exist_ok=True)
 today = datetime.date.today().isoformat()
 ds = json.load(open(os.path.join(ROOT, 'data', 'dataset.json'), encoding='utf-8'))
@@ -127,6 +127,6 @@ for row in so.iter_rows(min_row=2):
     for c in row: c.font = body_font; c.alignment = Alignment(wrap_text=True, vertical='top')
 for col, w in zip('ABCDE', (18, 50, 40, 70, 60)): so.column_dimensions[col].width = w
 
-out = os.path.join(DIST, f'iwate-data_{today}.xlsx')
+out = os.path.join(DIST, 'iwate-data.xlsx')
 wb.save(out)
 print('ok', out, os.path.getsize(out), 'bytes', total_rows, 'rows', len(FAM), 'sheets')

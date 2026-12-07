@@ -17,14 +17,14 @@
 - `scripts/update.sh` — 月次更新の本体（fetch → 検算 → build → commit/push → MCP deploy）。`n8n/` に n8n ワークフローと VPS 側の手順
 - `scripts/build_data.py` — raw → `data/dataset.json`（合併前自治体の合算、市町村33計＝県値の assert。SSDS 10系列は年を raw から自動判定）
 - `app/` — Next.js 15 App Router、`output: 'export'` の完全静的サイト（クライアントJSほぼ無し、SVGチャートはビルド時描画）
-- ページ: 歯科 / 人口・世帯 / 高齢化率 / 就業・昼夜間 / 産業・事業所（業種×市町村クロス522本）/ 住宅着工 / 病院・医師 / 介護施設 / 学校 / 完全失業率 / 最終学歴 / 農家・耕作放棄地 / 所得・製造業 / ごみ / 出生・死亡 / 世帯 / 市町村別 / データ集 = 1086ページ（＋CSV 510本、埋め込み33本）
+- ページ: 歯科 / 人口・世帯 / 高齢化率 / 就業・昼夜間 / 産業・事業所（業種×市町村クロス522本）/ 住宅着工 / 病院・医師 / 介護施設 / 学校 / 完全失業率 / 最終学歴 / 農家・耕作放棄地 / 所得・製造業 / ごみ / 出生・死亡 / 世帯 / 市町村別 / 一括ダウンロード = 1086ページ（＋CSV 510本、埋め込み33本）
 
 ## ビルド
 ```
 npm install
 npm run data       # raw/ → data/dataset.json, data/map.json（データ更新時のみ。生成物はコミットする）
 ESTAT_APP_ID=xxxx bash scripts/update.sh --check   # e-Stat に新しい年が出ているか（VPS/ローカルで。appId はファイルに書かない）
-npm run xlsx       # build後に out/csv → dist/*.xlsx（販売用Excel。コミットしない）
+npm run xlsx       # build後に out/csv → public/files/iwate-data.xlsx（無料配布。コミットしてもう一度build）
 npm run build      # next build → out/（Cloudflare Pagesが叩くのはこれ）
 npx serve out
 ```

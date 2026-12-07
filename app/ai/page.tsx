@@ -63,15 +63,6 @@ export default function Page() {
         <li><strong>「自社サイトが1件も読まれていない」業種・地域がある。</strong>盛岡市の歯科・外壁塗装・美容室、奥州市の歯科では、推薦された事業者の根拠に自社サイトが1件もありませんでした。AIは融資機関の資料や業界団体のPDF、比較サイトなどから、手に入る情報で選んでいます。</li>
       </ol>
 
-      <section className="cta" aria-label="お問い合わせ">
-        <h2>御社はAIに紹介されているか</h2>
-        <p>調査のとおり、AIは手に入る資料だけで事業者を選んでいて、自社サイトが根拠に使われていない業種もあります。御社の業種と地域で、ChatGPTに実際に質問し、<strong>御社が挙がるか・何番目か・AIが何を根拠にしているか</strong>をお伝えします。この調査を行った盛岡のビークプロモーションが担当します。</p>
-        <div className="tools">
-          <a className="btn primary" href={`${SITE.publisherUrl}contact/?ref=iwate-data-ai`} rel="noopener">AIでの紹介のされ方を調べてもらう</a>
-          <a className="btn" href={SITE.publisherUrl} rel="noopener">ビークプロモーションについて</a>
-        </div>
-      </section>
-
       <CiteBox title={TITLE} path="/ai/" sentence={sentence} />
 
       <section className="sources" id="sources">

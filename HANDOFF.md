@@ -2,7 +2,7 @@
 
 > Claude Code / Codex / Gemini CLI を切り替えて開発する。作業開始時にこのファイルと `git status` / `git diff` を読み、末尾の「次にやること」から続行する。作業内容が変わったらこのファイルを更新してからコミットする。
 
-最終更新: 2026-12-07（相談導線から「無料」をやめて「送ると何が返るか」に・検索で表示が多いのにクリックが無いページのタイトル修正）/ 更新者: Claude Code
+最終更新: 2026-12-07（運営者方針で問い合わせ導線を全廃し「本当に使えるデータサイト」へ。Excel一括を無料配布・/city/ を33市町村比較表に）/ 更新者: Claude Code
 
 ---
 
@@ -13,6 +13,8 @@
 
 1. 統計・記者キーワードで検索流入を取り、被リンクを自然に集める
 2. 集めた権威を顧客サイト（歯科・工務店など）へ参照リンクで配給する
+
+**2026-12-07 運営者決定：このサイトはCV（問い合わせ獲得）を狙わない「補助魔法」。** 相談・診断・購入などの問い合わせ導線は置かない。価値はデータの使いやすさそのもので出す。運営会社名の表記・関連メディア（LocalMedia/RelatedMedia）・誤り報告の窓口は残してよい
 
 したがって **数字の正確さが商品価値そのもの**。推定・補完・丸めによる捏造は絶対に禁止（§4）。
 
@@ -71,7 +73,7 @@ Cloudflare Pages の設定値:
 | `/education/` `/education/[slug]/` | 1+33 | 最終学歴人口と構成比（大卒率など）（国勢調査 2010/2020） |
 | `/farm/` `/farm/[slug]/` | 1+33 | 販売農家・自給的農家・専業兼業・耕作放棄地（農林業センサス 2009/2014/2019） |
 | `/city/` `/city/[slug]/` | 1+33 | 市町村ごとの全指標まとめ。埋め込みコード付き |
-| `/data/` | 1 | Excelデータ集の販売ページ |
+| `/data/` | 1 | 全分野まとめExcel（`/files/iwate-data.xlsx`）と分野別CSVの無料一括ダウンロード |
 | `/csv/{family}/{slug}.csv` `/csv/{family}/all.csv` | 15×34 | 各ページと同じ内容のCSV（BOM付きUTF-8、Excelで開ける）。sitemapには載せない |
 | `/crime/` `/crime/[slug]/` | 1+33 | 街頭犯罪7手口の発生件数（岩手県警オープンデータ 2016–2025）。**e-Stat 由来ではない** |
 | `/kaigo/` `/kaigo/[slug]/` | 1+33 | 介護サービス事業所数・定員をサービス種別×市町村で（介護サービス情報公表システム 2024-12／2026-06）。**e-Stat 由来ではない** |
@@ -103,7 +105,7 @@ app/**/page.tsx        ビルド時に全ページを静的生成（output: 'exp
 app/csv/[family]/[file]/route.ts    CSV（/csv/{family}/{slug}.csv, all.csv）を静的生成
 app/embed/city/[slug]/[file]/route.ts  埋め込みHTML（layoutを通さない素のHTML）を静的生成
   ↓ npm run build → out/
-scripts/build_xlsx.py  out/csv/*/all.csv → dist/iwate-data_日付.xlsx（販売用、リポジトリに含めない）
+scripts/build_xlsx.py  out/csv/*/all.csv → public/files/iwate-data.xlsx（無料配布、コミットする）
 mcp/                   MCPサーバー（Cloudflare Worker）。data/dataset.json を同梱。詳細は mcp/README.md
 ```
 
@@ -120,10 +122,10 @@ mcp/                   MCPサーバー（Cloudflare Worker）。data/dataset.jso
 | `scripts/build_data.py` | raw→JSON。`MUNI`（33市町村の code/name/slug/kind/gun）、`LEGACY`（合併前コード対応）、`IND`（産業大分類18件）、`SOURCES`（出典文言とURL）を定義。末尾で市町村合計＝県計を assert |
 | `lib/data.ts` | `SITE` / `MUNIS` / `INDUSTRIES` / `SOURCES` / 年定数、`muniBySlug` `dentalSeries` `popAt` `econAt` `per100k` `fmt` `rank` などのヘルパ |
 | `components/Chart.tsx` | `LineChart` / `BarChart`（純SVG、依存なし） |
-| `components/Shell.tsx` | `Breadcrumb` `Stat` `SourceBox` `CiteBox` `DatasetJsonLd` `MuniStrip`（33市町村ジャンプ帯）`Tools`（CSVボタン）`Cta`（運営会社への相談導線。`heading`＋`body` を渡すとその読者向けの文面になり「相談する」が主ボタンになる。2026-12-02 から `/haikou/` 系は廃校活用向け。2026-12-07 から「無料」の診断ボタンは廃止（運営者の方針：「無料で〜」で人は動かない、送ると何が返るかで理由づける）。通常版は「見込み客の数を出してもらう」→ `/contact/?type=marketing`、廃校版は「開業までの段取りをもらう」→ `/contact/`。`/ai/` `/web/` の診断ボタンも「無料」を外した）`EmbedBox`（埋め込みコード） |
+| `components/Shell.tsx` | `Breadcrumb` `Stat` `SourceBox` `CiteBox` `DatasetJsonLd` `MuniStrip`（33市町村ジャンプ帯）`Tools`（CSVボタン）`EmbedBox`（埋め込みコード） |
 | `components/Map.tsx` | `IwateMap` — 静的SVGのコロプレス。値の5分位で塗り、各市町村が個別ページへの `<a>`。JSなし |
 | `lib/csv.ts` | `FAMILIES`（15ファミリーの列定義）と `familyCsv()`。CSVルートと `/data/` と `build_xlsx.py` がここを見る。**列を足すときはここ** |
-| `app/data/page.tsx` | Excelデータ集の販売ページ。購入ボタンの向き先は環境変数 `NEXT_PUBLIC_BUY_URL`（未設定なら運営会社の問い合わせフォームへ） |
+| `app/data/page.tsx` | 一括ダウンロード。Excelは `scripts/build_xlsx.py` が `public/files/iwate-data.xlsx` に出力しコミットして配信（データ更新時は `npm run build && npm run xlsx && npm run build`） |
 | `app/layout.tsx` | ヘッダーナビ・フッター・共通メタ |
 
 ### データソース（e-Stat が主力。2026-09-09 から非e-Statも収録）
@@ -398,8 +400,8 @@ e-Stat の国勢調査「都道府県・市区町村別の主な結果」statInf
 - **岩手県マップ（コロプレス）** を15ハブ＋トップに。市町村クリックで個別ページ。指標はハブごとに `app/{family}/page.tsx` の `<IwateMap values=…>` で決めている
 - **市町村ジャンプ帯** を全ハブ・全個別ページ・cityページの h1 直下に
 - **CSVダウンロード**（ページ単位・全市町村・Excel案内の3ボタン）を stats の直下に
-- **問い合わせCTA**（`Cta`）を全ページの CiteBox 直前に。リンク先は `https://beak-promo.jp/contact/?ref=iwate-data`。**GA4/Search Console 側で `ref=iwate-data` の流入を見れば効果が測れる**
-- **`/data/` 販売ページ**＋`npm run xlsx` で作る販売用Excel（¥3,300税込・買い切り、年1回更新）。`NEXT_PUBLIC_BUY_URL` に Stripe Payment Link 等を入れると購入ボタンがそこを向く。未設定の間は問い合わせフォーム経由（請求書払い）
+~~- **問い合わせCTA**（`Cta`）を全ページの CiteBox 直前に。リンク先は `https://beak-promo.jp/contact/?ref=iwate-data`。**GA4/Search Console 側で `ref=iwate-data` の流入を見れば効果が測れる**~~ **（2026-12-07 全廃）**
+~~- **`/data/` 販売ページ**＋`npm run xlsx` で作る販売用Excel（¥3,300税込・買い切り、年1回更新）。`NEXT_PUBLIC_BUY_URL` に Stripe Payment Link 等を入れると購入ボタンがそこを向く。未設定の間は問い合わせフォーム経由（請求書払い）~~ **（2026-12-07 無料配布に変更）**
 - **埋め込みウィジェット** `/embed/city/{slug}/` と、cityページの埋め込みコード表示
 - モバイルのヘッダーナビを横スクロール1行に（5行→1行）。印刷CSS
 
@@ -408,7 +410,7 @@ e-Stat の国勢調査「都道府県・市区町村別の主な結果」statInf
 残っている手作業（コードでは出来ない）:
 7. ~~MCPのデプロイとカスタムドメイン~~ **完了（2026-09-07）**: https://mcp.iwate-data.com/mcp が稼働（tools/list で6ツール応答を実測確認）。main への push で自動再デプロイされるので、月次のデータ更新がそのまま MCP にも反映される。~~残り: サイトに MCP の案内を足す~~ **完了（2026-09-10）**: `/mcp/` ページを追加し、ヘッダーナビとフッターから導線を張った。残り: Claude.ai のコネクタに登録して動作確認（ユーザー本人の操作が要る）
 8. **`NEXT_PUBLIC_BUY_URL` を Cloudflare Pages の環境変数に設定**（Stripe Payment Link が最短。BOOTH/noteでも可）。設定して再デプロイするまで /data/ の購入ボタンは問い合わせフォームに向く
-9. 販売用Excelは `npm run build && npm run xlsx` で `dist/` に出る。**リポジトリには入れない**（`.gitignore` 済み）。決済サービス側にファイルを置く
+9. ~~販売用Excel~~ **廃止（2026-12-07）**：Excelは無料配布に変更。`npm run build && npm run xlsx && npm run build` で `public/files/iwate-data.xlsx` を更新してコミットする
 10. beak-promo.jp 側で `?ref=iwate-data` の流入をGA4のイベント／探索で追えるようにする
 11. ~~月次更新を VPS で有効化~~ **完了（2026-09-07）**。ホスト cron で稼働中。ログは `~/iwate-update.log`
 12. PC-2 のローカルLLMで各ページに「地元の一言」（2〜3文）をバッチ生成 → `data/notes/*.md` として差し込み（大規模テンプレ判定を避ける意味でも、主要5市から）

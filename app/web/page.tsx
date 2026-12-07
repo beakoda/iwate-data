@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { fmt, rank, SITE } from '@/lib/data';
 import { BarChart } from '@/components/Chart';
-import { Breadcrumb, SourceBox, CiteBox, DatasetJsonLd, Cta } from '@/components/Shell';
+import { Breadcrumb, SourceBox, CiteBox, DatasetJsonLd } from '@/components/Shell';
 import { WEB_CATS, WEB_META, WEB_CHECKS, WEB_ASOF_LABEL, CHECK_LABEL, WEB_ALL, webAt, webPref, passRate, share, webMunis } from '@/lib/web';
 
 const P = webPref();
@@ -75,12 +75,6 @@ export default function Page() {
         </table>
       </div>
 
-      <section className="cta" aria-label="自分のサイトを診断する">
-        <h2>自分のサイトは何点か</h2>
-        <p>この調査と同じ25項目で、お手持ちのサイトをその場で診断できます（登録不要）。</p>
-        <div className="tools"><a className="btn primary" href={`${SITE.publisherUrl}solution/assessment/?ref=iwate-data-web`} rel="noopener">25項目で自分のサイトを診断する</a></div>
-      </section>
-
       <h2>調べ方</h2>
       <ul>
         <li>対象：医療情報ネット（病院・診療所・歯科診療所・薬局・助産所）、介護サービス情報公表システム、障害福祉サービス等情報公表システム、gBizINFO（法人基本情報）の各オープンデータと、Googleマップの事業者情報（DataForSEO経由で取得）に、岩手県内の事業所として登録されているWebサイトのURL。同じサイト（同じドメイン）を登録している事業所が複数ある場合は1サイトとして数えた。SNS・地図サービス・官公庁や市町村のサイトと、Googleマップで同じURLを10か所以上が登録しているもの（全国チェーンなど）は除いた</li>
@@ -92,7 +86,6 @@ export default function Page() {
       </ul>
 
       <CiteBox title={TITLE} path="/web/" sentence={sentence} />
-      <Cta campaign="web" topic="Webサイトの対応状況" />
       <SourceBox keys={['websurvey', 'iryou', 'kaigo', 'shofuku']} extra={[
         'Webサイトを公的データかGoogleマップに登録している事業所が母集団のため、サイトを持たない事業所や、どちらにもURLを載せていない事業所は含まれない。県内のサイト全体の無作為標本ではない。業種は母集団ごとの分類（医療・介護の届出種別、法人の業種、Googleマップのカテゴリ）をおおまかにまとめたもので、どれにも当てはまらないものは「その他の事業所・団体」とした。',
         '市町村別・業種別の件数は、そのサイトを公表している事業所のうち最初に見つかったものの所在地・種別で数えている。法人の本部サイトを複数市町村の事業所が公表している場合も、1つの市町村に計上される。',

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { MUNIS, envAt, envPrefAt, envPrefPerDay, fmt, fmtSigned, pct, rank, ENV_YEARS, LATEST_ENV, FIRST_ENV } from '@/lib/data';
 import { LineChart, BarChart } from '@/components/Chart';
-import { Breadcrumb, SourceBox, CiteBox, DatasetJsonLd, MuniStrip, Tools, Cta } from '@/components/Shell';
+import { Breadcrumb, SourceBox, CiteBox, DatasetJsonLd, MuniStrip, Tools } from '@/components/Shell';
 import { IwateMap } from '@/components/Map';
 
 const TITLE = `岩手県33市町村のごみ排出量・リサイクル率（${FIRST_ENV}〜${LATEST_ENV}年度）`;
@@ -59,7 +59,6 @@ export default function Page() {
       </div>
       <h2>市町村別ページ</h2>
       <ul className="grid-links">{MUNIS.map(m => { const r = envAt(m.code, LATEST_ENV)!; return <li key={m.code}><Link href={`/garbage/${m.slug}/`}>{m.name}のごみ<small>{LATEST_ENV}年度 {fmt(r.gomi_total)}t・1人1日{fmt(r.gomi_per_day)}g</small></Link></li>; })}</ul>
-      <Cta campaign="garbage-hub" topic="ごみ排出量" />
       <CiteBox title={TITLE} path="/garbage/" sentence={sentence} />
       <SourceBox keys={['env']} extra={[
         '「ごみ総排出量」は計画収集量＋直接搬入量＋自家処理量＋集団回収量。年度の値。',

@@ -21,7 +21,7 @@ export default function Home() {
         <p className="lead">{SITE.name}は、岩手県33市町村について公開されているデータを、一つの数字・一つのグラフ・一つの出典にまとめて公開するデータサイトです。政府統計（e-Stat）に加え、岩手県警のオープンデータのように県内でしか出ていない一次資料も収録しています。記者・行政・研究・事業者の方が、そのまま引用できる形にしています。</p>
         <div className="tools">
           <Link className="btn primary" href="/city/">市町村を選んで見る</Link>
-          <Link className="btn" href="/data/">全データをExcelで入手する</Link>
+          <Link className="btn" href="/data/">全データを一括ダウンロード（Excel・CSV）</Link>
         </div>
       </section>
       <IwateMap title={`高齢化率（${LATEST_CENSUS}年、%）— 市町村をクリックすると統計まとめへ`} unit="%" decimals={1} family="city"
@@ -67,7 +67,7 @@ export default function Home() {
         <div className="card"><h2>交通事故（警察庁）</h2><p>警察庁が公開する人身事故1件ごとの記録から、市町村別の事故件数・死者数・負傷者数を{FIRST_TRAFFIC}〜{LATEST_TRAFFIC}年で。人口1万人当たりと県内順位つき。</p><Link className="more" href="/jiko/">市町村別の交通事故を見る →</Link></div>
         <div className="card"><h2>街頭犯罪（岩手県警）</h2><p>岩手県警が公開する事件1件ごとの発生記録から、市町村別の自転車盗・車上ねらいなど7手口の件数を{CRIME_FULL_FROM}〜{LATEST_CRIME}年で。人口千人当たりと県内順位つき。e-Stat以外の岩手県独自データ。</p><Link className="more" href="/crime/">市町村別の街頭犯罪を見る →</Link></div>
         <div className="card"><h2>出生・死亡・婚姻・離婚</h2><p>人口動態調査から、市町村別の出生数・死亡数・自然増減・婚姻件数・離婚件数を{FIRST_VITAL}〜{LATEST_VITAL}年で。人口千人当たりと県内順位つき。</p><Link className="more" href="/vital/">市町村別の人口動態を見る →</Link></div>
-        <div className="card"><h2>全データを一括で（Excel）</h2><p>上の全ファミリーを1つのExcelにまとめたデータ集。33市町村×全年・出典シート付き。各ページからはCSVを無料でダウンロードできます。</p><Link className="more" href="/data/">データ集について →</Link></div>
+        <div className="card"><h2>全データを一括で（Excel・CSV）</h2><p>上の全分野を1つのExcelにまとめたファイルと、分野ごとのCSV。33市町村×全年・出典シート付き。登録不要。</p><Link className="more" href="/data/">ダウンロードする →</Link></div>
         <div className="card"><h2>世帯・高齢者単身世帯</h2><p>国勢調査から、市町村別の一般世帯数・単独世帯・65歳以上の単独世帯・高齢夫婦のみの世帯・核家族世帯を{FIRST_HOUSE}〜{LATEST_HOUSE}年で。</p><Link className="more" href="/household/">世帯の内訳を見る →</Link></div>
       </div>
       <h2>市町村から探す</h2>

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { MUNIS, SITE, SOURCES, GENERATED } from '@/lib/data';
 import { DATASETS, DERIVED } from '@/mcp/src/catalog';
-import { Breadcrumb, Cta } from '@/components/Shell';
+import { Breadcrumb } from '@/components/Shell';
 
 const ENDPOINT = 'https://mcp.iwate-data.com/mcp';
 const TITLE = '岩手データMCPサーバー（AIから直接引ける統計データ）';
@@ -76,11 +76,10 @@ export default function Page() {
 
       <h2>データを別の形で使いたい場合</h2>
       <ul className="grid-links">
-        <li><Link href="/data/">Excelデータ集<small>全分野を1ファイルにまとめたもの（出典シート付き）</small></Link></li>
+        <li><Link href="/data/">一括ダウンロード（Excel・CSV）<small>全分野を1ファイルにまとめたもの（出典シート付き）</small></Link></li>
         <li><Link href="/city/">市町村別のまとめ<small>33市町村それぞれの主要指標</small></Link></li>
       </ul>
       <p><small>収録データの版: {GENERATED}。対象は岩手県{MUNIS.length}市町村。</small></p>
-      <Cta campaign="mcp" muni="岩手県" topic="データ活用" />
     </>
   );
 }

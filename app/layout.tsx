@@ -45,7 +45,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Link href="/vital/">出生・死亡</Link>
               <Link href="/household/">世帯</Link>
               <Link href="/city/">市町村別</Link>
-              <Link href="/data/">データ集</Link>
+              <Link href="/data/">一括ダウンロード</Link>
               <Link href="/mcp/">MCP</Link>
               <Link href="/ai/">AI推薦調査</Link>
               <Link href="/web/">Webサイト調査</Link>

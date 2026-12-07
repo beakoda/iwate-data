@@ -1,26 +1,85 @@
 import type { Metadata } from 'next';
+import { Fragment } from 'react';
 import Link from 'next/link';
-import { MUNIS, popAt, econAt, dentalAt, fmt, LATEST_POP, LATEST_DENTAL } from '@/lib/data';
+import { MUNIS, PREF, popAt, econAt, dentalAt, censusAt, agingRate, per100k, fmt, fmtSigned, pct, LATEST_POP, LATEST_DENTAL, LATEST_CENSUS } from '@/lib/data';
 import { Breadcrumb } from '@/components/Shell';
 
-export const metadata: Metadata = { title: '岩手県33市町村の統計データ一覧', description: '岩手県の14市15町4村それぞれの人口・事業所数・歯科診療所数と、産業別・人口動態の詳細ページへの入口。', alternates: { canonical: '/city/' } };
+const TITLE = '岩手県33市町村の主要統計 比較表（人口・高齢化率・事業所・医療）';
+
+export const metadata: Metadata = {
+  title: TITLE,
+  description: `岩手県の14市15町4村を1つの表で比較。人口（${LATEST_POP}年）と2013年比、世帯数、高齢化率・平均年齢・昼夜間人口比率（国勢調査${LATEST_CENSUS}年）、民営事業所数・従業者数（2021年）、歯科診療所数と人口10万対（${LATEST_DENTAL}年）。各市町村の詳細ページへの入口。`,
+  alternates: { canonical: '/city/' },
+};
+
+type Row = { name: string; href?: string; kind?: string; vals: (number | null)[] };
+
+const r1 = (v: number | null | undefined) => (v == null ? null : Math.round(v * 10) / 10);
+
+function rowFor(code: string): (number | null)[] {
+  const p = popAt(code, LATEST_POP), p0 = popAt(code, 2013);
+  const c = censusAt(code, LATEST_CENSUS);
+  const e = econAt(code, 'AR')?.['2021'];
+  const d = dentalAt(code, LATEST_DENTAL);
+  return [
+    p?.total ?? null,
+    pct(p?.total, p0?.total),
+    p?.households ?? null,
+    agingRate(c),
+    r1(c?.avg_age),
+    r1(c?.dn_ratio),
+    e?.estab ?? null,
+    e?.workers ?? null,
+    d?.dent ?? null,
+    per100k(d?.dent, code, LATEST_DENTAL),
+  ];
+}
+
+const COLS: [string, (v: number | null) => string][] = [
+  [`人口（${LATEST_POP}年）`, v => fmt(v)],
+  ['2013年比', v => fmtSigned(v, '%')],
+  ['世帯数', v => fmt(v)],
+  [`高齢化率（${LATEST_CENSUS}年）`, v => (v == null ? '—' : fmt(v) + '%')],
+  ['平均年齢', v => fmt(v)],
+  ['昼夜間人口比率', v => fmt(v)],
+  ['民営事業所（2021年）', v => fmt(v)],
+  ['従業者数', v => fmt(v)],
+  [`歯科診療所（${LATEST_DENTAL}年）`, v => fmt(v)],
+  ['歯科 人口10万対', v => fmt(v)],
+];
 
 export default function Page() {
-  const groups = [['市', MUNIS.filter(m => m.kind === '市')], ['町', MUNIS.filter(m => m.kind === '町')], ['村', MUNIS.filter(m => m.kind === '村')]] as const;
+  const rows: Row[] = MUNIS.map(m => ({ name: (m.gun ? m.gun + ' ' : '') + m.name, href: `/city/${m.slug}/`, kind: m.kind, vals: rowFor(m.code) }));
+  const pref: Row = { name: '岩手県 計', vals: rowFor(PREF.code) };
+  const groups = [['市', 14], ['町', 15], ['村', 4]] as const;
   return (
     <>
       <Breadcrumb items={[{ name: '市町村別' }]} />
-      <h1>岩手県33市町村の統計データ</h1>
-      <p className="lead">14市・15町・4村。各ページに人口、産業別の事業所数・従業者数・売上、歯科診療所数をまとめています。</p>
-      {groups.map(([k, list]) => (
-        <section key={k}>
-          <h2>{k}（{list.length}）</h2>
-          <div className="table-wrap"><table>
-            <thead><tr><th>市町村</th><th>人口（{LATEST_POP}年）</th><th>世帯数</th><th>民営事業所（2021年）</th><th>従業者数</th><th>歯科診療所（{LATEST_DENTAL}年）</th></tr></thead>
-            <tbody>{list.map(m => { const p = popAt(m.code, LATEST_POP)!, e = econAt(m.code, 'AR')!['2021'], d = dentalAt(m.code, LATEST_DENTAL)!; return <tr key={m.code}><td><Link href={`/city/${m.slug}/`}>{m.gun ? m.gun + ' ' : ''}{m.name}</Link></td><td>{fmt(p.total)}</td><td>{fmt(p.households)}</td><td>{fmt(e.estab)}</td><td>{fmt(e.workers)}</td><td>{fmt(d.dent)}</td></tr>; })}</tbody>
-          </table></div>
-        </section>
-      ))}
+      <h1>{TITLE}</h1>
+      <p className="lead">14市・15町・4村の主要な数字を1つの表に並べました。市町村名から、産業・人口動態・医療・福祉など全分野をまとめた個別ページに進めます。各分野の細かい数字と時系列は、上のメニューの分野別ページと<Link href="/data/">一括ダウンロード</Link>にあります。</p>
+      <div className="table-wrap">
+        <table>
+          <thead><tr><th>市町村</th>{COLS.map(([h]) => <th key={h}>{h}</th>)}</tr></thead>
+          <tbody>
+            <tr className="hl"><td>{pref.name}</td>{pref.vals.map((v, i) => <td key={i}>{COLS[i][1](v)}</td>)}</tr>
+            {groups.map(([k]) => (
+              <Fragment key={k}>
+                <tr><td colSpan={COLS.length + 1}><strong>{k}</strong></td></tr>
+                {rows.filter(r => r.kind === k).map(r => (
+                  <tr key={r.name}><td><Link href={r.href!}>{r.name}</Link></td>{r.vals.map((v, i) => <td key={i}>{COLS[i][1](v)}</td>)}</tr>
+                ))}
+              </Fragment>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <h2>表の見方</h2>
+      <ul>
+        <li>人口・世帯数は住民基本台帳（各年1月1日）。高齢化率・平均年齢・昼夜間人口比率は国勢調査（{LATEST_CENSUS}年10月1日）。高齢化率は年齢不詳を除いた人口に占める65歳以上の割合</li>
+        <li>民営事業所・従業者数は令和3年経済センサス‐活動調査（2021年6月1日）</li>
+        <li>歯科診療所は医療施設調査（{LATEST_DENTAL}年10月1日）。人口10万対は翌年1月1日の住民基本台帳人口で割った本サイトの計算値</li>
+        <li>昼夜間人口比率が100を超える市町村は、通勤・通学で昼間に人が集まる側です</li>
+      </ul>
     </>
   );
 }
