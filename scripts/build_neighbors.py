@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""raw/iwate_map.geojson → data/neighbors.json（隣接する市町村の対応表）
+"""raw/miyagi_map.geojson → data/neighbors.json（隣接する市町村の対応表）。仙台市の区（04101〜04105）は 04100 として扱う
    境界の頂点を共有している市町村どうしを「隣接」とみなす（1%簡素化版でも境界の線は共有されている）。
-   並びは共有頂点の多い順（＝境界が長い順）、同数ならコード順。県外（宮城・秋田・青森）は対象外。
+   並びは共有頂点の多い順（＝境界が長い順）、同数ならコード順。県外（岩手・秋田・山形・福島）は対象外。
    月次 cron（scripts/update.sh）は触らない。地図データを差し替えたときだけ `npm run data` で作り直す。"""
 import json, os
 from collections import defaultdict, Counter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = os.path.join(HERE, '..', 'raw', 'iwate_map.geojson')
+SRC = os.path.join(HERE, '..', 'raw', 'miyagi_map.geojson')
 DS = os.path.join(HERE, '..', 'data', 'dataset.json')
 OUT = os.path.join(HERE, '..', 'data', 'neighbors.json')
 
@@ -17,6 +17,7 @@ codes = {m['code'] for m in json.load(open(DS, encoding='utf-8'))['municipalitie
 owners = defaultdict(set)
 for f in g['features']:
     code = f['properties']['N03_007']
+    code = '04100' if code.startswith('0410') else code   # 仙台市の区 → 仙台市
     geom = f['geometry']
     polys = geom['coordinates'] if geom['type'] == 'MultiPolygon' else [geom['coordinates']]
     for poly in polys:

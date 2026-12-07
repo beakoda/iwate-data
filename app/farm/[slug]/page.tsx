@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { MUNIS, muniBySlug, farmAt, farmSeries, farmPrefAt, totalFarms, fmt, fmtSigned, pct, rank, LATEST_FARM, FIRST_FARM, LAST_ABANDONED_YEAR } from '@/lib/data';
+import { MUNIS, muniBySlug, farmAt, farmSeries, farmPrefAt, totalFarms, fmt, fmtSigned, pct, rank, LATEST_FARM, FIRST_FARM, LAST_ABANDONED_YEAR, legacyNote } from '@/lib/data';
 import { LineChart } from '@/components/Chart';
 import { Breadcrumb, SourceBox, CiteBox, DatasetJsonLd, MuniStrip, Tools, Nearby } from '@/components/Shell';
 
@@ -10,7 +10,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params; const m = muniBySlug(slug)!; const r = farmAt(m.code, LATEST_FARM)!;
   return {
     title: `${m.name}の農家数・耕作放棄地の推移（${FIRST_FARM}〜${LATEST_FARM}年）`,
-    description: `${m.name}（岩手県）の販売農家は${LATEST_FARM}年に${fmt(r.sales_farms)}戸、自給的農家${fmt(r.self_farms)}戸、総農家数${fmt(totalFarms(r))}戸。県内33市町村の順位つきで農林業センサスから集計。`,
+    description: `${m.name}（宮城県）の販売農家は${LATEST_FARM}年に${fmt(r.sales_farms)}戸、自給的農家${fmt(r.self_farms)}戸、総農家数${fmt(totalFarms(r))}戸。県内35市町村の順位つきで農林業センサスから集計。`,
     alternates: { canonical: `/farm/${m.slug}/` },
   };
 }
@@ -24,17 +24,17 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const rS = rank(rows, x => x.s), rT = rank(rows, x => x.t), rA = rank(rows, x => x.a);
   const me = rows.find(x => x.m.code === m.code)!;
   const title = `${m.name}の農家数・耕作放棄地の推移（${FIRST_FARM}〜${LATEST_FARM}年）`;
-  const sentence = `${m.name}の販売農家は${LATEST_FARM}年に${fmt(r.sales_farms)}戸で、岩手県内33市町村中${rS.get(me) ?? '—'}位。${FIRST_FARM}年の${fmt(r0.sales_farms)}戸から${fmtSigned(pct(r.sales_farms, r0.sales_farms), '%')}。自給的農家${fmt(r.self_farms)}戸を合わせた総農家数は${fmt(totalFarms(r))}戸。耕作放棄地面積は${LAST_ABANDONED_YEAR}年に${fmt(ra.abandoned)}haで県内${rA.get(me) ?? '—'}位。`;
+  const sentence = `${m.name}の販売農家は${LATEST_FARM}年に${fmt(r.sales_farms)}戸で、宮城県内35市町村中${rS.get(me) ?? '—'}位。${FIRST_FARM}年の${fmt(r0.sales_farms)}戸から${fmtSigned(pct(r.sales_farms, r0.sales_farms), '%')}。自給的農家${fmt(r.self_farms)}戸を合わせた総農家数は${fmt(totalFarms(r))}戸。耕作放棄地面積は${LAST_ABANDONED_YEAR}年に${fmt(ra.abandoned)}haで県内${rA.get(me) ?? '—'}位。`;
   const merged = [...new Set(s.flatMap(x => x.merged || []))];
   return (
     <>
       <Breadcrumb items={[{ name: '農家数・耕作放棄地', href: '/farm/' }, { name: m.name }]} />
       <DatasetJsonLd name={title} description={sentence} path={`/farm/${m.slug}/`}
-        keywords={[m.name, '農家数', '販売農家', '自給的農家', '専業農家', '兼業農家', '耕作放棄地', '農林業センサス', '岩手県']} temporal={`${FIRST_FARM}/${LATEST_FARM}`} sourceKeys={['farm']} />
+        keywords={[m.name, '農家数', '販売農家', '自給的農家', '専業農家', '兼業農家', '耕作放棄地', '農林業センサス', '宮城県']} temporal={`${FIRST_FARM}/${LATEST_FARM}`} sourceKeys={['farm']} />
       <h1>{title}</h1>
       <MuniStrip family="farm" current={m.code} />
       <p className="key-fact">
-        {m.name}の販売農家は{LATEST_FARM}年に<strong>{fmt(r.sales_farms)}戸</strong>で岩手県内<strong>{rS.get(me) ?? '—'}位</strong>。{FIRST_FARM}年（{fmt(r0.sales_farms)}戸）から<strong>{fmtSigned(pct(r.sales_farms, r0.sales_farms), '%')}</strong>。
+        {m.name}の販売農家は{LATEST_FARM}年に<strong>{fmt(r.sales_farms)}戸</strong>で宮城県内<strong>{rS.get(me) ?? '—'}位</strong>。{FIRST_FARM}年（{fmt(r0.sales_farms)}戸）から<strong>{fmtSigned(pct(r.sales_farms, r0.sales_farms), '%')}</strong>。
         自給的農家{fmt(r.self_farms)}戸を合わせた総農家数は{fmt(totalFarms(r))}戸（県内{rT.get(me) ?? '—'}位）。耕作放棄地は{LAST_ABANDONED_YEAR}年に{fmt(ra.abandoned)}ha。
       </p>
       <div className="stats">
@@ -65,7 +65,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       <ul className="grid-links">
         <li><Link href={`/economy/${m.slug}/`}>{m.name}の所得・製造業・耕地面積</Link></li>
         <li><Link href={`/work/${m.slug}/`}>{m.name}の産業別就業者</Link></li>
-        <li><Link href={`/industry/agriculture-fishery/`}>岩手県の農林漁業の事業所</Link></li>
+        <li><Link href={`/industry/agriculture-fishery/`}>宮城県の農林漁業の事業所</Link></li>
         <li><Link href={`/city/${m.slug}/`}>{m.name}の統計まとめ</Link></li>
       </ul>
       <Nearby code={m.code} label="農家数" href={x => `/farm/${x.slug}/`} />
@@ -74,7 +74,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         '販売農家＝経営耕地30a以上、または農産物販売金額50万円以上の農家。自給的農家はそれ未満。総農家数＝販売農家＋自給的農家（本サイトの計算値）。',
         `専業・兼業の区分と耕作放棄地面積は2015年農林業センサス（表章年${LAST_ABANDONED_YEAR}年）までの調査項目で、2020年センサスでは調査されていない。`,
         '農林業センサスは5年ごとの調査のため、値は5年刻みになる。農業経営体（法人を含む）の統計とは集計単位が異なる。',
-        ...(merged.length ? [`合併前の${merged.join('・')}の値を合算している。`] : []),
+        ...legacyNote(merged),
       ]} />
     </>
   );

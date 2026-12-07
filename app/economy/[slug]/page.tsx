@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { MUNIS, muniBySlug, econAt2, econSeries, econPrefAt, incomePerTaxpayer, popAt, fmt, fmtSigned, pct, rank, ECON_YEARS, LATEST_ECON, LATEST_MFG, FIRST_ECON, MFG_GAP_YEAR } from '@/lib/data';
+import { MUNIS, muniBySlug, econAt2, econSeries, econPrefAt, incomePerTaxpayer, popAt, fmt, fmtSigned, pct, rank, ECON_YEARS, LATEST_ECON, LATEST_MFG, FIRST_ECON, MFG_GAP_YEAR, legacyNote } from '@/lib/data';
 import { LineChart } from '@/components/Chart';
 import { Breadcrumb, SourceBox, CiteBox, DatasetJsonLd, MuniStrip, Tools, Nearby } from '@/components/Shell';
 
@@ -10,7 +10,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params; const m = muniBySlug(slug)!; const r = econAt2(m.code, LATEST_ECON)!, rm = econAt2(m.code, LATEST_MFG)!;
   return {
     title: `${m.name}の課税対象所得・製造品出荷額・耕地面積（${FIRST_ECON}〜${LATEST_ECON}年）`,
-    description: `${m.name}（岩手県）の納税義務者1人当たり課税対象所得は${LATEST_ECON}年に${fmt(incomePerTaxpayer(r))}円、製造品出荷額等は${LATEST_MFG}年に${fmt(rm.mfg_shipment)}百万円、耕地面積は${fmt(r.farmland)}ha。県内33市町村の順位つき。`,
+    description: `${m.name}（宮城県）の納税義務者1人当たり課税対象所得は${LATEST_ECON}年に${fmt(incomePerTaxpayer(r))}円、製造品出荷額等は${LATEST_MFG}年に${fmt(rm.mfg_shipment)}百万円、耕地面積は${fmt(r.farmland)}ha。県内35市町村の順位つき。`,
     alternates: { canonical: `/economy/${m.slug}/` },
   };
 }
@@ -26,17 +26,17 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const rI = rank(rows, x => x.per), rM = rank(rows, x => x.mfg), rF = rank(rows, x => x.farm), rW = rank(rows, x => x.w);
   const me = rows.find(x => x.m.code === m.code)!;
   const title = `${m.name}の課税対象所得・製造品出荷額・耕地面積（${FIRST_ECON}〜${LATEST_ECON}年）`;
-  const sentence = `${m.name}の納税義務者1人当たり課税対象所得は${LATEST_ECON}年に${fmt(per)}円で、岩手県内33市町村中${rI.get(me) ?? '—'}位（県平均${fmt(prefPer)}円）。製造品出荷額等は${LATEST_MFG}年に${fmt(rm.mfg_shipment)}百万円（県内${rM.get(me) ?? '—'}位）、耕地面積は${fmt(r.farmland)}ha（県内${rF.get(me) ?? '—'}位）。`;
+  const sentence = `${m.name}の納税義務者1人当たり課税対象所得は${LATEST_ECON}年に${fmt(per)}円で、宮城県内35市町村中${rI.get(me) ?? '—'}位（県平均${fmt(prefPer)}円）。製造品出荷額等は${LATEST_MFG}年に${fmt(rm.mfg_shipment)}百万円（県内${rM.get(me) ?? '—'}位）、耕地面積は${fmt(r.farmland)}ha（県内${rF.get(me) ?? '—'}位）。`;
   const merged = [...new Set(s.flatMap(x => x.merged || []))];
   return (
     <>
       <Breadcrumb items={[{ name: '所得・製造業・農地', href: '/economy/' }, { name: m.name }]} />
       <DatasetJsonLd name={title} description={sentence} path={`/economy/${m.slug}/`}
-        keywords={[m.name, '課税対象所得', '納税義務者', '製造品出荷額', '製造業', '耕地面積', '岩手県']} temporal={`${FIRST_ECON}/${LATEST_ECON}`} sourceKeys={['economy']} />
+        keywords={[m.name, '課税対象所得', '納税義務者', '製造品出荷額', '製造業', '耕地面積', '宮城県']} temporal={`${FIRST_ECON}/${LATEST_ECON}`} sourceKeys={['economy']} />
       <h1>{title}</h1>
       <MuniStrip family="economy" current={m.code} />
       <p className="key-fact">
-        {m.name}の納税義務者1人当たり課税対象所得は{LATEST_ECON}年に<strong>{fmt(per)}円</strong>（{FIRST_ECON}年比{fmtSigned(pct(per, per0), '%')}）で、岩手県内<strong>{rI.get(me) ?? '—'}位</strong>（県平均{fmt(prefPer)}円）。
+        {m.name}の納税義務者1人当たり課税対象所得は{LATEST_ECON}年に<strong>{fmt(per)}円</strong>（{FIRST_ECON}年比{fmtSigned(pct(per, per0), '%')}）で、宮城県内<strong>{rI.get(me) ?? '—'}位</strong>（県平均{fmt(prefPer)}円）。
         製造品出荷額等は{LATEST_MFG}年に<strong>{fmt(rm.mfg_shipment)}百万円</strong>で県内{rM.get(me) ?? '—'}位、耕地面積は{fmt(r.farmland)}haで県内{rF.get(me) ?? '—'}位。
       </p>
       <div className="stats">
@@ -51,7 +51,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       <LineChart title={`${m.name}の納税義務者1人当たり課税対象所得（${FIRST_ECON}〜${LATEST_ECON}年、円）`} unit="円"
         series={[
           { label: m.name, points: s.map(x => ({ x: x.year, y: incomePerTaxpayer(x) ?? 0 })) },
-          { label: '岩手県33市町村平均', points: ECON_YEARS.map(y => ({ x: y, y: incomePerTaxpayer(econPrefAt(y)) ?? 0 })) },
+          { label: '宮城県35市町村平均', points: ECON_YEARS.map(y => ({ x: y, y: incomePerTaxpayer(econPrefAt(y)) ?? 0 })) },
         ]} />
       <LineChart title={`${m.name}の製造品出荷額等と耕地面積（${FIRST_ECON}〜${LATEST_ECON}年）`} zero
         series={[
@@ -82,9 +82,9 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         '「課税対象所得」は市町村民税の所得割の課税対象となった前年の所得の合計（千円）で、住民の平均年収ではない。「1人当たり」は課税対象所得÷納税義務者数（所得割）で本サイトの計算値。所得のない人・課税されない人は分母に入らない。',
         `製造業の事業所数・従業者数は${MFG_GAP_YEAR}年が空欄（工業統計調査が経済センサス‐活動調査に統合された年で、市区町村別の収録がない）。製造業は従業者4人以上の事業所が対象。`,
         '耕地面積は有効3桁で丸められた値。',
-        ...(ECON_YEARS.includes(2024) ? ['2024年（令和6年度）は納税義務者数（所得割）が前年比で大きく減っており（33市町村計で約7%減）、1人当たり課税対象所得は前年までと連続しない可能性がある。令和6年度は個人住民税の定額減税が実施された年。'] : []),
+        ...(ECON_YEARS.includes(2024) ? ['2024年（令和6年度）は納税義務者数（所得割）が前年比で大きく減っており（35市町村計で約6%減）、1人当たり課税対象所得は前年までと連続しない可能性がある。令和6年度は個人住民税の定額減税が実施された年。'] : []),
         ...(LATEST_MFG < LATEST_ECON ? [`製造品出荷額等は${LATEST_MFG}年が最新（${LATEST_ECON}年分は未公表）。`] : []),
-        ...(merged.length ? [`合併前の${merged.join('・')}の値を合算している。`] : []),
+        ...legacyNote(merged),
       ]} />
     </>
   );

@@ -4,11 +4,11 @@ import Link from 'next/link';
 import { MUNIS, PREF, popAt, econAt, dentalAt, censusAt, agingRate, per100k, fmt, fmtSigned, pct, LATEST_POP, LATEST_DENTAL, LATEST_CENSUS } from '@/lib/data';
 import { Breadcrumb } from '@/components/Shell';
 
-const TITLE = '岩手県33市町村の主要統計 比較表（人口・高齢化率・事業所・医療）';
+const TITLE = '宮城県35市町村の主要統計 比較表（人口・高齢化率・事業所・医療）';
 
 export const metadata: Metadata = {
   title: TITLE,
-  description: `岩手県の14市15町4村を1つの表で比較。人口（${LATEST_POP}年）と2013年比、世帯数、高齢化率・平均年齢・昼夜間人口比率（国勢調査${LATEST_CENSUS}年）、民営事業所数・従業者数（2021年）、歯科診療所数と人口10万対（${LATEST_DENTAL}年）。各市町村の詳細ページへの入口。`,
+  description: `宮城県の14市20町1村を1つの表で比較。人口（${LATEST_POP}年）と2013年比、世帯数、高齢化率・平均年齢・昼夜間人口比率（国勢調査${LATEST_CENSUS}年）、民営事業所数・従業者数（2021年）、歯科診療所数と人口10万対（${LATEST_DENTAL}年）。各市町村の詳細ページへの入口。`,
   alternates: { canonical: '/city/' },
 };
 
@@ -50,7 +50,7 @@ const COLS: [string, (v: number | null) => string][] = [
 
 export default function Page() {
   const rows: Row[] = MUNIS.map(m => ({ name: (m.gun ? m.gun + ' ' : '') + m.name, href: `/city/${m.slug}/`, kind: m.kind, vals: rowFor(m.code) }));
-  const pref: Row = { name: '岩手県 計', vals: rowFor(PREF.code) };
+  const pref: Row = { name: '宮城県 計', vals: rowFor(PREF.code) };
   const groups = [['市', 14], ['町', 15], ['村', 4]] as const;
   return (
     <>

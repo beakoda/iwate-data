@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { MUNIS, muniBySlug, medAt, medSeries, medPrefAt, per100kMed, popAt, dentalAt, fmt, fmtSigned, pct, rank, MED_YEARS, LATEST_MED, FIRST_MED, LATEST_DOC_YEAR } from '@/lib/data';
+import { MUNIS, muniBySlug, medAt, medSeries, medPrefAt, per100kMed, popAt, dentalAt, fmt, fmtSigned, pct, rank, MED_YEARS, LATEST_MED, FIRST_MED, LATEST_DOC_YEAR, legacyNote } from '@/lib/data';
 import { LineChart } from '@/components/Chart';
 import { Breadcrumb, SourceBox, CiteBox, DatasetJsonLd, MuniStrip, Tools, Nearby } from '@/components/Shell';
 
@@ -10,7 +10,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params; const m = muniBySlug(slug)!; const r = medAt(m.code, LATEST_MED)!; const rd = medAt(m.code, LATEST_DOC_YEAR)!;
   return {
     title: `${m.name}の病院数・病床数・医師数（${FIRST_MED}〜${LATEST_MED}年）`,
-    description: `${m.name}（岩手県）の病院は${LATEST_MED}年に${fmt(r.hospitals)}施設・病床${fmt(r.hosp_beds)}床、医師数は${LATEST_DOC_YEAR}年に${fmt(rd.doctors)}人。人口10万人当たりと県内33市町村の順位を医療施設調査・医師歯科医師薬剤師統計から集計。`,
+    description: `${m.name}（宮城県）の病院は${LATEST_MED}年に${fmt(r.hospitals)}施設・病床${fmt(r.hosp_beds)}床、医師数は${LATEST_DOC_YEAR}年に${fmt(rd.doctors)}人。人口10万人当たりと県内35市町村の順位を医療施設調査・医師歯科医師薬剤師統計から集計。`,
     alternates: { canonical: `/medical/${m.slug}/` },
   };
 }
@@ -33,20 +33,20 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const title = `${m.name}の病院数・病床数・医師数（${FIRST_MED}〜${LATEST_MED}年）`;
   const noHosp = (r.hospitals ?? 0) === 0;
   const sentence = noHosp
-    ? `${m.name}には${LATEST_MED}年時点で病院（病床20床以上）が1つもなく、一般診療所が${fmt(r.clinics)}施設・歯科診療所が${fmt(r.dental_clinics)}施設。医師数は${LATEST_DOC_YEAR}年に${fmt(rd.doctors)}人で、人口10万人当たり${fmt(docK)}人（岩手県平均${fmt(prefDocK)}人）。`
-    : `${m.name}の病院は${LATEST_MED}年に${fmt(r.hospitals)}施設・病床${fmt(r.hosp_beds)}床で、人口10万人当たり${fmt(bedsK)}床（岩手県内33市町村中${rBK.get(me) ?? '—'}位、県平均${fmt(prefBedsK)}床）。医師数は${LATEST_DOC_YEAR}年に${fmt(rd.doctors)}人で、人口10万人当たり${fmt(docK)}人。`;
+    ? `${m.name}には${LATEST_MED}年時点で病院（病床20床以上）が1つもなく、一般診療所が${fmt(r.clinics)}施設・歯科診療所が${fmt(r.dental_clinics)}施設。医師数は${LATEST_DOC_YEAR}年に${fmt(rd.doctors)}人で、人口10万人当たり${fmt(docK)}人（宮城県平均${fmt(prefDocK)}人）。`
+    : `${m.name}の病院は${LATEST_MED}年に${fmt(r.hospitals)}施設・病床${fmt(r.hosp_beds)}床で、人口10万人当たり${fmt(bedsK)}床（宮城県内35市町村中${rBK.get(me) ?? '—'}位、県平均${fmt(prefBedsK)}床）。医師数は${LATEST_DOC_YEAR}年に${fmt(rd.doctors)}人で、人口10万人当たり${fmt(docK)}人。`;
   const merged = [...new Set(s.flatMap(x => x.merged || []))];
   return (
     <>
       <Breadcrumb items={[{ name: '病院・病床・医師', href: '/medical/' }, { name: m.name }]} />
       <DatasetJsonLd name={title} description={sentence} path={`/medical/${m.slug}/`}
-        keywords={[m.name, '病院数', '病床数', '医師数', '歯科医師数', '薬剤師数', '医療施設調査', '岩手県']} temporal={`${FIRST_MED}/${LATEST_MED}`} sourceKeys={['medical']} />
+        keywords={[m.name, '病院数', '病床数', '医師数', '歯科医師数', '薬剤師数', '医療施設調査', '宮城県']} temporal={`${FIRST_MED}/${LATEST_MED}`} sourceKeys={['medical']} />
       <h1>{title}</h1>
       <MuniStrip family="medical" current={m.code} />
       <p className="key-fact">
         {noHosp
           ? <>{m.name}には{LATEST_MED}年時点で<strong>病院（病床20床以上）が1つもない</strong>。一般診療所{fmt(r.clinics)}施設・歯科診療所{fmt(r.dental_clinics)}施設で、一般診療所の病床は{fmt(r.clinic_beds)}床。</>
-          : <>{m.name}の病院は{LATEST_MED}年に<strong>{fmt(r.hospitals)}施設</strong>・病床<strong>{fmt(r.hosp_beds)}床</strong>（{FIRST_MED}年比{fmtSigned(pct(r.hosp_beds, r0.hosp_beds), '%')}）。人口10万人当たり<strong>{fmt(bedsK)}床</strong>で岩手県内<strong>{rBK.get(me) ?? '—'}位</strong>（県平均{fmt(prefBedsK)}床）。</>}
+          : <>{m.name}の病院は{LATEST_MED}年に<strong>{fmt(r.hospitals)}施設</strong>・病床<strong>{fmt(r.hosp_beds)}床</strong>（{FIRST_MED}年比{fmtSigned(pct(r.hosp_beds, r0.hosp_beds), '%')}）。人口10万人当たり<strong>{fmt(bedsK)}床</strong>で宮城県内<strong>{rBK.get(me) ?? '—'}位</strong>（県平均{fmt(prefBedsK)}床）。</>}
         {' '}医師数は{LATEST_DOC_YEAR}年に<strong>{fmt(rd.doctors)}人</strong>（人口10万人当たり{fmt(docK)}人・県内{rDK.get(me) ?? '—'}位）。
       </p>
       <div className="stats">
@@ -90,8 +90,8 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         '病院は病床20床以上、一般診療所は19床以下（無床を含む）。病床は所在地の市町村に計上され、その市町村の住民が使う病床数ではない。',
         `医師数・歯科医師数・薬剤師数は隔年調査のため直近は${LATEST_DOC_YEAR}年。従業地（勤務先の所在地）別で、住所地別ではない。`,
         '人口10万人当たりは住民基本台帳人口（各年1月1日）を分母にした本サイトの計算値。',
-        '病院の開設・廃止や移転があると、病床はその年から所在地の市町村に計上される。2019〜2020年に盛岡市の病院病床が減り矢巾町が増えているのは、この所在地ベースの集計によるもの。市町村をまたぐ比較・時系列の解釈では注意すること。',
-        ...(merged.length ? [`合併前の${merged.join('・')}の値を合算している。`] : []),
+        '病院の開設・廃止や移転があると、病床はその年から所在地の市町村に計上される。市町村をまたぐ比較・時系列の解釈では注意すること。',
+        ...legacyNote(merged),
       ]} />
     </>
   );

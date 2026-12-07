@@ -31,15 +31,7 @@ export function Stat({ label, value, sub }: { label: string; value: string; sub?
  *  「編集・加工したことの記載」と「国・自治体が作成したかのような公表の禁止」が条件に入っているため、
  *  該当キーを使うページには必ずこの一文を出す。出典キーを足したらここも見直すこと。 */
 const PROCESSING: Record<string, string> = {
-  crime: '本ページの数値は「オープンデータ（街頭犯罪等の発生状況）」（岩手県警察）を本サイトが市町村×年×手口に集計して作成したもので、岩手県警察が作成・公表した表ではない。原データの利用条件は公共データ利用規約（第1.0版・PDL1.0）。',
-  kaigo: '本ページの数値は「介護サービス情報公表システム オープンデータ」（厚生労働省）の事業所個票を本サイトが市町村×サービス種別に集計して作成したもので、厚生労働省が作成・公表した表ではない。原データの利用条件は公共データ利用規約（第1.0版・PDL1.0）。',
-  iryou: '本ページの数値は「医療情報ネット（ナビイ）」（厚生労働省・各都道府県）の施設個票を本サイトが市町村×施設種別に集計して作成したもので、厚生労働省・各都道府県が作成・公表した表ではない。',
-  schoolcode: '本ページの数値は「学校コード」一覧（文部科学省）を本サイトが市町村×学校種に集計して作成したもので、文部科学省が作成・公表した表ではない。',
-  traffic: '本ページの数値は「交通事故統計情報のオープンデータ」本票（警察庁）の事故個票を本サイトが市町村×年に集計して作成したもので、警察庁が作成・公表した表ではない。原データの利用条件は公共データ利用規約（第1.0版・PDL1.0）。',
-  houjin: '本ページの数値は「法人番号公表サイト」全件データ（国税庁）を本サイトが市町村×法人種別に集計して作成したもので、国税庁が作成・公表した表ではない。原データの利用条件は公共データ利用規約（第1.0版・PDL1.0）。',
-  hoiku: '本ページの数値は「保育所等関連状況取りまとめ」（こども家庭庁）を本サイトが市町村別に整理して作成したもので、こども家庭庁が作成・公表した表ではない。原データの利用条件は公共データ利用規約（第1.0版・PDL1.0）。',
-  websurvey: '本ページの数値は、医療情報ネット（厚生労働省・各都道府県）、介護サービス情報公表システム オープンデータ（厚生労働省）、障害福祉サービス等情報公表システム オープンデータ（WAM NET）、gBizINFO（経済産業省）、Googleマップの事業者情報に登録されたURLをもとに、本サイトが各Webサイトを取得・判定して作成した独自調査の結果で、これらの機関が作成・公表したものではない。',
-  shofuku: '本ページの数値は「障害福祉サービス等情報公表システム」オープンデータ（独立行政法人福祉医療機構 WAM NET）の事業所個票を本サイトが市町村×サービス種別に集計して作成したもので、同機構が作成・公表した表ではない。',
+  // 宮城版の出典はすべて政府統計の公表値（加工の明示が要る個票集計の出典は無い）。足したらここに書く
 };
 
 export function SourceBox({ keys, extra }: { keys: string[]; extra?: string[] }) {
@@ -73,14 +65,6 @@ export function CiteBox({ title, path, sentence }: { title: string; path: string
   );
 }
 
-// 同じ運営会社（ビークプロモーション）の地域メディアへの案内。統計の先にある「実際の手続き・費用」を探す人向け。
-const MEDIA = {
-  machishika: { name: 'MACHISHIKA（マチシカ）岩手版', url: 'https://machi-shika.com/iwate/', desc: '岩手県内の歯科医院が公式サイトで公表している歯列矯正・インプラントの料金を、出典と調査日つきで整理しています。' },
-  okuri: { name: 'おくりの段取り帖', url: 'https://okuri-dandori.com/iwate/iwate-okuyami-madoguchi/', desc: '岩手県の市町村別に、亡くなったあとの手続き窓口・火葬場・葬祭費を、公的機関の情報をもとに確認日つきでまとめています。' },
-  kazai: { name: '実家じまいガイド 岩手版', url: 'https://kazai-seiri.com/iwate/', desc: '実家じまい・遺品整理の順番と、自治体の公開資料で一般廃棄物収集運搬の許可を確認できた業者を掲載しています。' },
-  gaiheki: { name: '塗装の相場帳', url: 'https://gaiheki-tosou.net/', desc: '外壁塗装の相場・助成金・見積書の見方を、自治体公式を一次ソースに、調査日つきで掲載しています（岩手県33市町村）。' },
-  homyhome: { name: 'HomyHome.jp', url: 'https://homyhome.jp/', desc: '外構・エクステリア・お庭づくりの費用相場と助成金を、地域版ごとにレンジと出典つきで整理しています。' },
-} as const;
 // 同じ市町村の、姉妹メディアのページ（data/local-links.json。検索に出しているページだけを載せる）
 const LOCAL_LABEL = {
   gaiheki: (n: string) => ({ site: '塗装の相場帳', text: `${n}の外壁塗装に使える助成金・補助金`, note: '制度名・補助率・上限額・申請のタイミングを、市町村の公式情報で確認日つきで整理' }),
@@ -103,19 +87,6 @@ export function LocalMedia({ slug, name, keys, lead }: { slug: string; name: str
   );
 }
 
-export function RelatedMedia({ keys, lead }: { keys: (keyof typeof MEDIA)[]; lead: string }) {
-  return (
-    <section className="sources" aria-label="関連メディア">
-      <h2>関連メディア</h2>
-      <p>{lead}</p>
-      <ul>
-        {keys.map(k => <li key={k}><a href={MEDIA[k].url} rel="noopener">{MEDIA[k].name}</a> — {MEDIA[k].desc}</li>)}
-      </ul>
-      <p><small>いずれも本サイトと同じビークプロモーション株式会社が運営しています。</small></p>
-    </section>
-  );
-}
-
 /** /{family}/{slug}/ → /csv/{family}/{slug}.csv、/{family}/ → /csv/{family}/all.csv（CSVが生成されている分野だけ）。 */
 function csvFor(path: string): string | null {
   const mm = path.match(/^\/([a-z]+)\/(?:([a-z0-9-]+)\/)?$/);
@@ -130,7 +101,7 @@ export function DatasetJsonLd({ name, description, path, keywords, temporal, sou
   const csv = csvFor(path);
   const json = {
     '@context': 'https://schema.org', '@type': 'Dataset', name, description, url: SITE.url + path,
-    keywords, temporalCoverage: temporal, spatialCoverage: { '@type': 'Place', name: '岩手県' },
+    keywords, temporalCoverage: temporal, spatialCoverage: { '@type': 'Place', name: '宮城県' },
     license: 'https://creativecommons.org/licenses/by/4.0/', inLanguage: 'ja',
     creator: { '@type': 'Organization', name: SITE.publisher, url: SITE.publisherUrl },
     isBasedOn: sourceKeys.map(k => ({ '@type': 'Dataset', name: SOURCES[k].name, url: SOURCES[k].url })),
@@ -140,7 +111,7 @@ export function DatasetJsonLd({ name, description, path, keywords, temporal, sou
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(json) }} />;
 }
 
-/** 33市町村へのジャンプ帯。current は市町村コード。family はパス先頭（例: 'jobless'）。 */
+/** 35市町村へのジャンプ帯。current は市町村コード。family はパス先頭（例: 'jobless'）。 */
 export function MuniStrip({ family, current }: { family: string; current?: string }) {
   return (
     <nav aria-label="市町村を選ぶ">
@@ -156,7 +127,7 @@ export function Tools({ family, slug, label }: { family: string; slug: string; l
   return (
     <div className="tools">
       <a className="btn" href={`/csv/${family}/${slug}.csv`} download>⬇ {label ?? 'このページのデータ'}をCSVで保存</a>
-      {slug !== 'all' && <a className="btn" href={`/csv/${family}/all.csv`} download>⬇ 33市町村すべてのCSV</a>}
+      {slug !== 'all' && <a className="btn" href={`/csv/${family}/all.csv`} download>⬇ 35市町村すべてのCSV</a>}
       <Link className="btn" href="/data/">📊 全分野まとめ（Excel・CSV）</Link>
     </div>
   );
@@ -174,7 +145,7 @@ export function Nearby({ code, label, href, exists }: { code: string; label: str
 /** 埋め込みコードの表示 */
 export function EmbedBox({ slug, name }: { slug: string; name: string }) {
   const src = `${SITE.url}/embed/city/${slug}/`;
-  const code = `<iframe src="${src}" width="100%" height="320" style="border:1px solid #D8D8DB;border-radius:8px" loading="lazy" title="${name}の主要統計（いわてデータ）"></iframe>`;
+  const code = `<iframe src="${src}" width="100%" height="320" style="border:1px solid #D8D8DB;border-radius:8px" loading="lazy" title="${name}の主要統計（みやぎデータ）"></iframe>`;
   return (
     <section className="embed-box">
       <h2>{name}の統計をサイトに埋め込む</h2>

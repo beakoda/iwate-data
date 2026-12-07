@@ -68,23 +68,27 @@ export function BarChart({ items, title, unit = '', highlight }:
   { items: { label: string; value: number | null; href?: string }[]; title: string; unit?: string; highlight?: string }) {
   const vals = items.map(i => i.value).filter((v): v is number => v != null);
   if (!vals.length) return null;
-  const max = Math.max(...vals);
+  // マイナスを含むとき（社会増減など）はゼロを基準に左右へ伸ばす
+  const max = Math.max(0, ...vals), min = Math.min(0, ...vals), span = (max - min) || 1;
   const rowH = 22, labelW = 120, W = 720, H = items.length * rowH + 8;
+  const plotW = W - labelW - 80 - (min < 0 ? 70 : 0), zeroX = labelW + (min < 0 ? 70 : 0) + (-min / span) * plotW;
   return (
     <figure className="chart">
       <figcaption>{title}</figcaption>
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={title} width="100%">
         {items.map((it, i) => {
-          const y = 4 + i * rowH; const w = it.value == null ? 0 : ((it.value / max) * (W - labelW - 80));
+          const y = 4 + i * rowH; const v = it.value ?? 0; const w = Math.abs(v) / span * plotW;
+          const x = v < 0 ? zeroX - w : zeroX;
           const hl = it.label === highlight;
           return (
             <g key={it.label}>
               <text x={labelW - 8} y={y + 15} textAnchor="end" fontSize={12} fill={C.text} fontWeight={hl ? 700 : 400}>{it.label}</text>
-              <rect x={labelW} y={y + 3} width={w} height={rowH - 8} rx={3} fill={hl ? C.blue : "#9DB4EF"} />
-              <text x={labelW + w + 6} y={y + 15} fontSize={12} fill={C.gray}>{it.value == null ? '—' : it.value.toLocaleString('ja-JP') + unit}</text>
+              <rect x={x} y={y + 3} width={w} height={rowH - 8} rx={3} fill={hl ? C.blue : "#9DB4EF"} />
+              <text x={v < 0 ? x - 6 : x + w + 6} y={y + 15} textAnchor={v < 0 ? 'end' : 'start'} fontSize={12} fill={C.gray}>{it.value == null ? '—' : it.value.toLocaleString('ja-JP') + unit}</text>
             </g>
           );
         })}
+        {min < 0 && <line x1={zeroX} x2={zeroX} y1={0} y2={H} stroke="#BDBDC2" strokeWidth={1} />}
       </svg>
     </figure>
   );

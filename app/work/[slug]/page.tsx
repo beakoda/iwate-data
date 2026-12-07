@@ -10,7 +10,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params; const m = muniBySlug(slug)!; const c = censusAt(m.code, LATEST_CENSUS)!;
   return {
     title: `${m.name}の就業者数・産業別就業者・昼夜間人口比率（${LATEST_CENSUS}年国勢調査）`,
-    description: `${m.name}（岩手県）の就業者数は${fmt(c.workers)}人、労働力率${fmt(c.labor_rate != null ? Math.round(c.labor_rate * 10) / 10 : null)}%、昼夜間人口比率${fmt(c.dn_ratio != null ? Math.round(c.dn_ratio * 10) / 10 : null)}（${LATEST_CENSUS}年国勢調査）。産業大分類別の就業者数と第1〜3次産業の構成、${PREV_CENSUS}年比を掲載。`,
+    description: `${m.name}（宮城県）の就業者数は${fmt(c.workers)}人、労働力率${fmt(c.labor_rate != null ? Math.round(c.labor_rate * 10) / 10 : null)}%、昼夜間人口比率${fmt(c.dn_ratio != null ? Math.round(c.dn_ratio * 10) / 10 : null)}（${LATEST_CENSUS}年国勢調査）。産業大分類別の就業者数と第1〜3次産業の構成、${PREV_CENSUS}年比を掲載。`,
     alternates: { canonical: `/work/${m.slug}/` },
   };
 }
@@ -37,7 +37,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     <>
       <Breadcrumb items={[{ name: '就業・昼夜間人口', href: '/work/' }, { name: m.name }]} />
       <DatasetJsonLd name={title} description={sentence} path={`/work/${m.slug}/`}
-        keywords={[m.name, '就業者数', '産業別就業者', '昼夜間人口比率', '労働力率', '国勢調査', '岩手県']} temporal={`${PREV_CENSUS}/${LATEST_CENSUS}`} sourceKeys={['census']} />
+        keywords={[m.name, '就業者数', '産業別就業者', '昼夜間人口比率', '労働力率', '国勢調査', '宮城県']} temporal={`${PREV_CENSUS}/${LATEST_CENSUS}`} sourceKeys={['census']} />
       <h1>{title}</h1>
       <MuniStrip family="work" current={m.code} />
       <p className="key-fact">

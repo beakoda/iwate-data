@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { MUNIS, muniBySlug, schoolAt, schoolSeries, schoolPrefAt, pupilsPerSchool, censusAt, fmt, fmtSigned, pct, rank, SCHOOL_YEARS, LATEST_SCHOOL, FIRST_SCHOOL } from '@/lib/data';
+import { MUNIS, muniBySlug, schoolAt, schoolSeries, schoolPrefAt, pupilsPerSchool, censusAt, fmt, fmtSigned, pct, rank, SCHOOL_YEARS, LATEST_SCHOOL, FIRST_SCHOOL, legacyNote } from '@/lib/data';
 import { LineChart } from '@/components/Chart';
 import { Breadcrumb, SourceBox, CiteBox, DatasetJsonLd, MuniStrip, Tools, Nearby } from '@/components/Shell';
 
@@ -10,7 +10,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params; const m = muniBySlug(slug)!; const r = schoolAt(m.code, LATEST_SCHOOL)!;
   return {
     title: `${m.name}の小中学校数・児童生徒数の推移（${FIRST_SCHOOL}〜${LATEST_SCHOOL}年）`,
-    description: `${m.name}（岩手県）の小学校は${LATEST_SCHOOL}年に${fmt(r.es)}校・児童${fmt(r.es_pupils)}人、中学校は${fmt(r.jhs)}校・生徒${fmt(r.jhs_students)}人。1校当たり児童数と県内33市町村の順位を学校基本調査から集計。`,
+    description: `${m.name}（宮城県）の小学校は${LATEST_SCHOOL}年に${fmt(r.es)}校・児童${fmt(r.es_pupils)}人、中学校は${fmt(r.jhs)}校・生徒${fmt(r.jhs_students)}人。1校当たり児童数と県内35市町村の順位を学校基本調査から集計。`,
     alternates: { canonical: `/school/${m.slug}/` },
   };
 }
@@ -26,18 +26,18 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const me = rows.find(x => x.m.code === m.code)!;
   const closed = (r0.es ?? 0) - (r.es ?? 0);
   const title = `${m.name}の小中学校数・児童生徒数の推移（${FIRST_SCHOOL}〜${LATEST_SCHOOL}年）`;
-  const sentence = `${m.name}の小学校は${LATEST_SCHOOL}年に${fmt(r.es)}校・児童${fmt(r.es_pupils)}人で、${FIRST_SCHOOL}年（${fmt(r0.es)}校・${fmt(r0.es_pupils)}人）から学校は${fmtSigned((r.es ?? 0) - (r0.es ?? 0), '校')}、児童は${fmtSigned(pct(r.es_pupils, r0.es_pupils), '%')}。1校当たりの児童数は${fmt(pps)}人（岩手県内33市町村中${rP.get(me) ?? '—'}位、県平均${fmt(prefPps)}人）。`;
+  const sentence = `${m.name}の小学校は${LATEST_SCHOOL}年に${fmt(r.es)}校・児童${fmt(r.es_pupils)}人で、${FIRST_SCHOOL}年（${fmt(r0.es)}校・${fmt(r0.es_pupils)}人）から学校は${fmtSigned((r.es ?? 0) - (r0.es ?? 0), '校')}、児童は${fmtSigned(pct(r.es_pupils, r0.es_pupils), '%')}。1校当たりの児童数は${fmt(pps)}人（宮城県内35市町村中${rP.get(me) ?? '—'}位、県平均${fmt(prefPps)}人）。`;
   const merged = [...new Set(s.flatMap(x => x.merged || []))];
   return (
     <>
       <Breadcrumb items={[{ name: '学校・児童生徒', href: '/school/' }, { name: m.name }]} />
       <DatasetJsonLd name={title} description={sentence} path={`/school/${m.slug}/`}
-        keywords={[m.name, '小学校', '中学校', '幼稚園', '児童数', '生徒数', '教員数', '学校基本調査', '岩手県']} temporal={`${FIRST_SCHOOL}/${LATEST_SCHOOL}`} sourceKeys={['school']} />
+        keywords={[m.name, '小学校', '中学校', '幼稚園', '児童数', '生徒数', '教員数', '学校基本調査', '宮城県']} temporal={`${FIRST_SCHOOL}/${LATEST_SCHOOL}`} sourceKeys={['school']} />
       <h1>{title}</h1>
       <MuniStrip family="school" current={m.code} />
       <p className="key-fact">
         {m.name}の小学校は{LATEST_SCHOOL}年に<strong>{fmt(r.es)}校・児童{fmt(r.es_pupils)}人</strong>。{FIRST_SCHOOL}年（{fmt(r0.es)}校・{fmt(r0.es_pupils)}人）から学校は<strong>{fmtSigned((r.es ?? 0) - (r0.es ?? 0), '校')}</strong>、児童は<strong>{fmtSigned(pct(r.es_pupils, r0.es_pupils), '%')}</strong>。
-        1校当たり<strong>{fmt(pps)}人</strong>で岩手県内{rP.get(me) ?? '—'}位（県平均{fmt(prefPps)}人）。中学校は{fmt(r.jhs)}校・生徒{fmt(r.jhs_students)}人。
+        1校当たり<strong>{fmt(pps)}人</strong>で宮城県内{rP.get(me) ?? '—'}位（県平均{fmt(prefPps)}人）。中学校は{fmt(r.jhs)}校・生徒{fmt(r.jhs_students)}人。
       </p>
       <div className="stats">
         <div className="stat"><div className="stat-label">小学校（{LATEST_SCHOOL}年）</div><div className="stat-value">{fmt(r.es)}</div><div className="stat-sub">校・{FIRST_SCHOOL}年から {fmtSigned((r.es ?? 0) - (r0.es ?? 0), '校')}</div></div>
@@ -84,7 +84,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         '学校の所在地でカウントしており、その市町村に住む子どもの数ではない。高校は県立・私立を含み、通学区域は市町村をまたぐ。',
         '「1校当たり児童数」「教員1人当たり児童数」は本サイトの計算値。',
         ...(closed > 0 ? [`${FIRST_SCHOOL}年から${LATEST_SCHOOL}年までに小学校が${closed}校減っている。統廃合と学校の新設の差し引きであり、内訳は本統計からは分からない。`] : []),
-        ...(merged.length ? [`合併前の${merged.join('・')}の値を合算している。`] : []),
+        ...legacyNote(merged),
       ]} />
     </>
   );

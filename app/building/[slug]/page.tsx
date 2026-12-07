@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { MUNIS, muniBySlug, buildAt, buildSeries, buildPrefAt, popAt, fmt, fmtSigned, pct, rank, BUILD_YEARS, LATEST_BUILD, FIRST_BUILD, LAST_COST_YEAR } from '@/lib/data';
+import { MUNIS, muniBySlug, buildAt, buildSeries, buildPrefAt, popAt, fmt, fmtSigned, pct, rank, BUILD_YEARS, LATEST_BUILD, FIRST_BUILD, LAST_COST_YEAR, legacyNote } from '@/lib/data';
 import { LineChart, BarChart } from '@/components/Chart';
 import { Breadcrumb, SourceBox, CiteBox, DatasetJsonLd, MuniStrip, Tools, LocalMedia, Nearby } from '@/components/Shell';
 
@@ -10,7 +10,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params; const m = muniBySlug(slug)!; const b = buildAt(m.code, LATEST_BUILD)!;
   return {
     title: `${m.name}の住宅着工・建築着工の推移（${FIRST_BUILD}〜${LATEST_BUILD}年）`,
-    description: `${m.name}（岩手県）の居住専用住宅の着工は${LATEST_BUILD}年に${fmt(b.bldg_house)}棟・床面積${fmt(b.floor_house)}m²。建築物全体の着工棟数、1棟当たり床面積、人口千人当たり着工、県内33市町村の順位を建築着工統計から集計。`,
+    description: `${m.name}（宮城県）の居住専用住宅の着工は${LATEST_BUILD}年に${fmt(b.bldg_house)}棟・床面積${fmt(b.floor_house)}m²。建築物全体の着工棟数、1棟当たり床面積、人口千人当たり着工、県内35市町村の順位を建築着工統計から集計。`,
     alternates: { canonical: `/building/${m.slug}/` },
   };
 }
@@ -31,19 +31,19 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const peak = s.reduce((a, r) => (r.bldg_house > a.bldg_house ? r : a));
   const perHouse = b.bldg_house ? Math.round(b.floor_house / b.bldg_house * 10) / 10 : null;
   const title = `${m.name}の住宅着工・建築着工の推移（${FIRST_BUILD}〜${LATEST_BUILD}年）`;
-  const sentence = `${m.name}の居住専用住宅の着工は${LATEST_BUILD}年に${fmt(b.bldg_house)}棟（床面積${fmt(b.floor_house)}m²、1棟当たり${fmt(perHouse)}m²）。岩手県内33市町村中${rH.get(me) ?? '—'}位で、${FIRST_BUILD}年（${fmt(b0.bldg_house)}棟）からの14年間の累計は${fmt(total14)}棟。`;
+  const sentence = `${m.name}の居住専用住宅の着工は${LATEST_BUILD}年に${fmt(b.bldg_house)}棟（床面積${fmt(b.floor_house)}m²、1棟当たり${fmt(perHouse)}m²）。宮城県内35市町村中${rH.get(me) ?? '—'}位で、${FIRST_BUILD}年（${fmt(b0.bldg_house)}棟）からの14年間の累計は${fmt(total14)}棟。`;
   const costYears = s.filter(r => r.cost_house != null && r.cost_house > 0);
   const merged = [...new Set(s.flatMap(r => r.merged || []))];
   return (
     <>
       <Breadcrumb items={[{ name: '住宅着工・建築着工', href: '/building/' }, { name: m.name }]} />
       <DatasetJsonLd name={title} description={sentence} path={`/building/${m.slug}/`}
-        keywords={[m.name, '住宅着工', '建築着工', '着工棟数', '床面積', '工務店', '岩手県']} temporal={`${FIRST_BUILD}/${LATEST_BUILD}`} sourceKeys={['building']} />
+        keywords={[m.name, '住宅着工', '建築着工', '着工棟数', '床面積', '工務店', '宮城県']} temporal={`${FIRST_BUILD}/${LATEST_BUILD}`} sourceKeys={['building']} />
       <h1>{title}</h1>
       <MuniStrip family="building" current={m.code} />
       <p className="key-fact">
         {m.name}の居住専用住宅の着工は{LATEST_BUILD}年に<strong>{fmt(b.bldg_house)}棟</strong>（床面積{fmt(b.floor_house)}m²）。
-        前年比{fmtSigned(pct(b.bldg_house, bp.bldg_house), '%')}、岩手県内<strong>{rH.get(me) ?? '—'}位</strong>（県全体{fmt(pref.bldg_house)}棟の{Math.round(b.bldg_house / pref.bldg_house * 1000) / 10}%）。
+        前年比{fmtSigned(pct(b.bldg_house, bp.bldg_house), '%')}、宮城県内<strong>{rH.get(me) ?? '—'}位</strong>（県全体{fmt(pref.bldg_house)}棟の{Math.round(b.bldg_house / pref.bldg_house * 1000) / 10}%）。
         ピークは{peak.year}年の{fmt(peak.bldg_house)}棟。
       </p>
       <div className="stats">
@@ -94,7 +94,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         '棟数は建築物の数であり、共同住宅の戸数（新設住宅着工戸数）とは異なる。',
         '人口千人当たりは同年1月1日の住民基本台帳人口で算出。',
         `工事費予定額は${LAST_COST_YEAR}年までの統計表にのみ収録。着工時点の予定額で、実際の工事費とは異なる。`,
-        ...(merged.length ? ['合併前の旧自治体（滝沢村・藤沢町）の数値は現行の市町村に合算。'] : []),
+        ...legacyNote(merged),
       ]} />
     </>
   );

@@ -10,7 +10,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params; const m = muniBySlug(slug)!; const p = popAt(m.code, LATEST_POP)!, p0 = popAt(m.code, 2013)!;
   // 検索語「◯◯市 人口」に合わせ、最新の人口（住基 1月1日）を title に出す。数値は dataset.json の値そのまま
   const title = `${m.name}の人口は${fmt(p.total)}人（${LATEST_POP}年1月1日）｜世帯数・人口推移`;
-  return { title, description: `${m.name}（岩手県）の人口は${LATEST_POP}年1月1日に${fmt(p.total)}人（2013年${fmt(p0.total)}人、${fmtSigned(pct(p.total, p0.total), '%')}）。世帯数、出生・死亡、転入・転出の推移と県内順位を住民基本台帳から集計。`, alternates: { canonical: `/population/${m.slug}/` } };
+  return { title, description: `${m.name}（宮城県）の人口は${LATEST_POP}年1月1日に${fmt(p.total)}人（2013年${fmt(p0.total)}人、${fmtSigned(pct(p.total, p0.total), '%')}）。世帯数、出生・死亡、転入・転出の推移と県内順位を住民基本台帳から集計。`, alternates: { canonical: `/population/${m.slug}/` } };
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
@@ -22,15 +22,15 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const pref = popAt(PREF.code, LATEST_POP)!, pref0 = popAt(PREF.code, 2013)!;
   const title = `${m.name}の人口・世帯数の推移（2013〜${LATEST_POP}年）`;
   const cum = s.slice(1).reduce((a, x) => ({ nat: a.nat + x.births - x.deaths, soc: a.soc + x.in - x.out }), { nat: 0, soc: 0 });
-  const sentence = `${m.name}の人口は${LATEST_POP}年1月1日時点で${fmt(latest.total)}人。2013年（${fmt(first.total)}人）比${fmtSigned(pct(latest.total, first.total), '%')}（岩手県全体は${fmtSigned(pct(pref.total, pref0.total), '%')}）。${LATEST_POP - 1}年の自然増減${fmtSigned(latest.births - latest.deaths, '人')}、社会増減${fmtSigned(latest.in - latest.out, '人')}。`;
+  const sentence = `${m.name}の人口は${LATEST_POP}年1月1日時点で${fmt(latest.total)}人。2013年（${fmt(first.total)}人）比${fmtSigned(pct(latest.total, first.total), '%')}（宮城県全体は${fmtSigned(pct(pref.total, pref0.total), '%')}）。${LATEST_POP - 1}年の自然増減${fmtSigned(latest.births - latest.deaths, '人')}、社会増減${fmtSigned(latest.in - latest.out, '人')}。`;
   const bySocial = [...MUNIS].map(mm => ({ label: mm.name, value: popAt(mm.code, LATEST_POP)!.in - popAt(mm.code, LATEST_POP)!.out })).sort((a, b) => b.value - a.value);
   return (
     <>
       <Breadcrumb items={[{ name: '人口・世帯', href: '/population/' }, { name: m.name }]} />
-      <DatasetJsonLd name={title} description={sentence} path={`/population/${m.slug}/`} keywords={[m.name, '人口', '推移', '世帯数', '転入', '転出', '出生', '死亡', '岩手県']} temporal={`2013/${LATEST_POP}`} sourceKeys={['population']} />
+      <DatasetJsonLd name={title} description={sentence} path={`/population/${m.slug}/`} keywords={[m.name, '人口', '推移', '世帯数', '転入', '転出', '出生', '死亡', '宮城県']} temporal={`2013/${LATEST_POP}`} sourceKeys={['population']} />
       <h1>{title}</h1>
       <MuniStrip family="population" current={m.code} />
-      <p className="key-fact"><strong>{m.name}の人口は{fmt(latest.total)}人</strong>（{LATEST_POP}年1月1日）。県内33市町村中<strong>{rPop.get(me)}位</strong>。2013年比<strong>{fmtSigned(pct(latest.total, first.total), '%')}</strong>（増減率は県内{rChg.get(me)}位、県全体{fmtSigned(pct(pref.total, pref0.total), '%')}）。</p>
+      <p className="key-fact"><strong>{m.name}の人口は{fmt(latest.total)}人</strong>（{LATEST_POP}年1月1日）。県内35市町村中<strong>{rPop.get(me)}位</strong>。2013年比<strong>{fmtSigned(pct(latest.total, first.total), '%')}</strong>（増減率は県内{rChg.get(me)}位、県全体{fmtSigned(pct(pref.total, pref0.total), '%')}）。</p>
       <div className="stats">
         <div className="stat"><div className="stat-label">人口（{LATEST_POP}年1月1日）</div><div className="stat-value">{fmt(latest.total)}</div><div className="stat-sub">前年比 {fmtSigned(latest.total - prev.total)}（{fmtSigned(pct(latest.total, prev.total), '%')}）</div></div>
         <div className="stat"><div className="stat-label">世帯数</div><div className="stat-value">{fmt(latest.households)}</div><div className="stat-sub">1世帯 {(latest.total / latest.households).toFixed(2)}人</div></div>
@@ -54,7 +54,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       <p>関連：<Link href={`/city/${m.slug}/`}>{m.name}の統計まとめ</Link>・<Link href={`/dental/${m.slug}/`}>{m.name}の歯科診療所数</Link></p>
       <Nearby code={m.code} label="人口" href={x => `/population/${x.slug}/`} />
       <CiteBox title={title} path={`/population/${m.slug}/`} sentence={sentence} />
-      <SourceBox keys={['population']} extra={['出生・死亡・転入・転出は各年の前年1月1日〜12月31日の1年間。転入・転出は国内・国外の合計。', ...(m.code === '03216' ? ['2013年は滝沢村（2014年1月に市制施行）の数値。'] : [])]} />
+      <SourceBox keys={['population']} extra={['出生・死亡・転入・転出は各年の前年1月1日〜12月31日の1年間。転入・転出は国内・国外の合計。', ...(m.code === '04216' ? ['2013〜2016年は富谷町（2016年10月に市制施行）の数値。'] : []), '2013年は3月31日現在、出生・死亡・転入・転出は平成24年度。']} />
     </>
   );
 }

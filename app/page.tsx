@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { IwateMap } from '@/components/Map';
+import { PrefMap } from '@/components/Map';
 import { NAV_GROUPS } from '@/lib/nav';
 import { FAMILIES } from '@/lib/csv';
-import { MUNIS, INDUSTRIES, PREF, dentalAt, popAt, econAt, fmt, fmtSigned, LATEST_DENTAL, LATEST_POP, SITE, censusAt, agingRate, LATEST_CENSUS, buildPrefAt, LATEST_BUILD, FIRST_BUILD, vitalPrefAt, LATEST_VITAL, FIRST_VITAL, naturalChange, housePrefAt, LATEST_HOUSE, FIRST_HOUSE, hhShare, medPrefAt, LATEST_MED, FIRST_MED, LATEST_DOC_YEAR, welPrefAt, LATEST_WEL, FIRST_WEL, schoolPrefAt, LATEST_SCHOOL, FIRST_SCHOOL, econPrefAt, LATEST_ECON, FIRST_ECON, incomePerTaxpayer, envPrefAt, envPrefPerDay, LATEST_ENV, FIRST_ENV, joblessPrefAt, joblessRate, LATEST_JOBLESS, FIRST_JOBLESS, eduPrefAt, eduShare, LATEST_EDU, FIRST_EDU, farmPrefAt, totalFarms, LATEST_FARM, FIRST_FARM, LAST_ABANDONED_YEAR, CRIME_FULL_FROM, LATEST_CRIME, KAIGO_SERVICES, IRYOU_ASOF_LABEL, FIRST_CLOSED, SHOFUKU_SERVICES, SHOFUKU_ASOF_LABEL, FIRST_TRAFFIC, LATEST_TRAFFIC, HOUJIN_ASOF_LABEL, FIRST_HOUJIN_YEAR, HOIKU_ASOF_LABEL } from '@/lib/data';
+import { MUNIS, INDUSTRIES, PREF, dentalAt, popAt, econAt, fmt, fmtSigned, LATEST_DENTAL, LATEST_POP, SITE, censusAt, agingRate, LATEST_CENSUS, buildPrefAt, LATEST_BUILD, FIRST_BUILD, vitalPrefAt, LATEST_VITAL, FIRST_VITAL, naturalChange, housePrefAt, LATEST_HOUSE, FIRST_HOUSE, hhShare, medPrefAt, LATEST_MED, FIRST_MED, LATEST_DOC_YEAR, welPrefAt, LATEST_WEL, FIRST_WEL, schoolPrefAt, LATEST_SCHOOL, FIRST_SCHOOL, econPrefAt, LATEST_ECON, FIRST_ECON, incomePerTaxpayer, envPrefAt, envPrefPerDay, LATEST_ENV, FIRST_ENV, joblessPrefAt, joblessRate, LATEST_JOBLESS, FIRST_JOBLESS, eduPrefAt, eduShare, LATEST_EDU, FIRST_EDU, farmPrefAt, totalFarms, LATEST_FARM, FIRST_FARM, LAST_ABANDONED_YEAR } from '@/lib/data';
 
 export const metadata: Metadata = { alternates: { canonical: '/' } };
 
@@ -28,7 +28,7 @@ export default function Home() {
     [`住宅着工（${LATEST_BUILD}年）`, fmt(buildPrefAt(LATEST_BUILD).bldg_house), '棟', `居住専用・床面積 ${fmt(buildPrefAt(LATEST_BUILD).floor_house)}m²`],
     [`販売農家（${LATEST_FARM}年）`, fmt(farmPrefAt(LATEST_FARM).sales_farms), '戸', `総農家 ${fmt(totalFarms(farmPrefAt(LATEST_FARM)), '戸')}`],
   ];
-  const kinds = [['市', '14市'], ['町', '15町'], ['村', '4村']] as const;
+  const kinds = (['市', '町', '村'] as const).map(k => [k, `${MUNIS.filter(m => m.kind === k).length}${k}`] as const);
   const famCount = Object.keys(FAMILIES).length;
   const crossCount = INDUSTRIES.filter(i => i.code !== 'AR').reduce((a, i) => a + MUNIS.filter(m => econAt(m.code, i.code)?.['2021']?.estab != null).length, 0);
   return (
@@ -36,20 +36,20 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(json) }} />
       <section className="home-hero">
         <div className="home-hero-text">
-          <h1>岩手の33市町村を、<br />数字で比べる。</h1>
-          <p className="lead">人口、医療、介護、産業、学校、事故まで。政府統計と県内の公開データを市町村ごとに集め直し、出典つきで載せています。グラフも表もそのまま引用でき、CSVとExcelは登録なしで落とせます。</p>
+          <h1>宮城の35市町村を、<br />数字で比べる。</h1>
+          <p className="lead">人口、医療、福祉、産業、学校まで。政府統計を市町村ごとに集め直し、出典つきで載せています。グラフも表もそのまま引用でき、CSVとExcelは登録なしで落とせます。</p>
           <div className="tools">
-            <Link className="btn primary" href="/city/">33市町村の比較表</Link>
+            <Link className="btn primary" href="/city/">35市町村の比較表</Link>
             <Link className="btn" href="/data/">一括ダウンロード</Link>
           </div>
           <dl className="hero-facts">
-            <div><dt>市町村</dt><dd>33</dd></div>
+            <div><dt>市町村</dt><dd>{MUNIS.length}</dd></div>
             <div><dt>データ分野</dt><dd>{famCount}</dd></div>
             <div><dt>業種×市町村</dt><dd>{crossCount}</dd></div>
           </dl>
         </div>
         <div className="home-hero-map">
-          <IwateMap title={`高齢化率（${LATEST_CENSUS}年）`} unit="%" decimals={1} family="city"
+          <PrefMap title={`高齢化率（${LATEST_CENSUS}年）`} unit="%" decimals={1} family="city"
             values={MUNIS.map(m => ({ code: m.code, value: agingRate(censusAt(m.code, LATEST_CENSUS)) ?? null }))} />
         </div>
       </section>
@@ -67,7 +67,7 @@ export default function Home() {
       </section>
 
       <section className="home-sec">
-        <h2>岩手県全体の主な数字</h2>
+        <h2>宮城県全体の主な数字</h2>
         <div className="stats stats-home">
           {kpis.map(([label, v, unit, sub]) => (
             <div key={label} className="stat"><div className="stat-label">{label}</div><div className="stat-value">{v}<span className="unit">{unit}</span></div><div className="stat-sub">{sub}</div></div>

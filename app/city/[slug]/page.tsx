@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { INDUSTRIES, MUNIS, PREF, muniBySlug, econAt, popAt, dentalAt, per100k, fmt, fmtSigned, pct, rank, LATEST_DENTAL, LATEST_POP, censusAt, agingRate, LATEST_CENSUS, FIRST_BUILD, LATEST_BUILD, FIRST_MED, LATEST_MED, FIRST_WEL, LATEST_WEL, FIRST_SCHOOL, LATEST_SCHOOL, FIRST_JOBLESS, LATEST_JOBLESS, EDU_YEARS, FIRST_FARM, LATEST_FARM, FIRST_ECON, LATEST_ECON, FIRST_ENV, LATEST_ENV, FIRST_VITAL, LATEST_VITAL, CRIME_FULL_FROM, LATEST_CRIME, kaigoLabel, LATEST_KAIGO, IRYOU_ASOF_LABEL, FIRST_CLOSED, SHOFUKU_ASOF_LABEL, FIRST_TRAFFIC, LATEST_TRAFFIC, HOUJIN_ASOF_LABEL, HOIKU_ASOF_LABEL } from '@/lib/data';
+import { INDUSTRIES, MUNIS, PREF, muniBySlug, econAt, popAt, dentalAt, per100k, fmt, fmtSigned, pct, rank, LATEST_DENTAL, LATEST_POP, censusAt, agingRate, LATEST_CENSUS, FIRST_BUILD, LATEST_BUILD, FIRST_MED, LATEST_MED, FIRST_WEL, LATEST_WEL, FIRST_SCHOOL, LATEST_SCHOOL, FIRST_JOBLESS, LATEST_JOBLESS, EDU_YEARS, FIRST_FARM, LATEST_FARM, FIRST_ECON, LATEST_ECON, FIRST_ENV, LATEST_ENV, FIRST_VITAL, LATEST_VITAL } from '@/lib/data';
 import { BarChart } from '@/components/Chart';
 import { Breadcrumb, SourceBox, CiteBox, DatasetJsonLd, MuniStrip, LocalMedia, EmbedBox, Nearby } from '@/components/Shell';
 
@@ -9,7 +9,7 @@ export function generateStaticParams() { return MUNIS.map(m => ({ slug: m.slug }
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params; const m = muniBySlug(slug)!;
   const title = `${m.name}の人口は${fmt(popAt(m.code, LATEST_POP)!.total)}人（${LATEST_POP}年）｜事業所・産業・歯科診療所の統計まとめ`;
-  return { title, description: `${m.name}（岩手県）の人口${fmt(popAt(m.code, LATEST_POP)!.total)}人、民営事業所${fmt(econAt(m.code, 'AR')!['2021'].estab)}、歯科診療所${fmt(dentalAt(m.code, LATEST_DENTAL)!.dent)}施設。産業大分類別の事業所数・従業者数・売上、人口動態、医療施設を政府統計から一覧。`, alternates: { canonical: `/city/${m.slug}/` } };
+  return { title, description: `${m.name}（宮城県）の人口${fmt(popAt(m.code, LATEST_POP)!.total)}人、民営事業所${fmt(econAt(m.code, 'AR')!['2021'].estab)}、歯科診療所${fmt(dentalAt(m.code, LATEST_DENTAL)!.dent)}施設。産業大分類別の事業所数・従業者数・売上、人口動態、医療施設を政府統計から一覧。`, alternates: { canonical: `/city/${m.slug}/` } };
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
@@ -28,10 +28,10 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   return (
     <>
       <Breadcrumb items={[{ name: '市町村別', href: '/city/' }, { name: m.name }]} />
-      <DatasetJsonLd name={title} description={sentence} path={`/city/${m.slug}/`} keywords={[m.name, '統計', '人口', '事業所数', '産業', '歯科診療所', '岩手県']} temporal={`2009/${LATEST_POP}`} sourceKeys={['population', 'econ2021', 'econ2016', 'dental', 'census']} />
+      <DatasetJsonLd name={title} description={sentence} path={`/city/${m.slug}/`} keywords={[m.name, '統計', '人口', '事業所数', '産業', '歯科診療所', '宮城県']} temporal={`2009/${LATEST_POP}`} sourceKeys={['population', 'econ2021', 'econ2016', 'dental', 'census']} />
       <h1>{title}</h1>
       <MuniStrip family="city" current={m.code} />
-      <p className="lead">{m.gun ? `${m.gun}` : '岩手県'}{m.name}の公的統計を1ページに。各項目の詳細ページに推移グラフと年次表があります。</p>
+      <p className="lead">{m.gun ? `${m.gun}` : '宮城県'}{m.name}の公的統計を1ページに。各項目の詳細ページに推移グラフと年次表があります。</p>
       <p className="key-fact">{sentence}</p>
       <div className="stats">
         <div className="stat"><div className="stat-label">人口（{LATEST_POP}年）</div><div className="stat-value">{fmt(p.total)}</div><div className="stat-sub">2013年比 {fmtSigned(pct(p.total, p0.total), '%')}・<Link href={`/population/${m.slug}/`}>推移</Link></div></div>
@@ -70,14 +70,6 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         <li><Link href={`/farm/${m.slug}/`}>{m.name}の農家数<small>販売農家・自給的農家・耕作放棄地 {FIRST_FARM}〜{LATEST_FARM}年</small></Link></li>
         <li><Link href={`/economy/${m.slug}/`}>{m.name}の所得・製造業・農地<small>課税対象所得・製造品出荷額・耕地面積 {FIRST_ECON}〜{LATEST_ECON}年</small></Link></li>
         <li><Link href={`/garbage/${m.slug}/`}>{m.name}のごみ・生活インフラ<small>ごみ排出量・リサイクル率・水洗化率 {FIRST_ENV}〜{LATEST_ENV}年度</small></Link></li>
-        <li><Link href={`/hoiku/${m.slug}/`}>{m.name}の保育所等<small>利用定員・申込者・待機児童（{HOIKU_ASOF_LABEL}時点）</small></Link></li>
-        <li><Link href={`/haikou/${m.slug}/`}>{m.name}の廃校<small>{FIRST_CLOSED}年以降に廃止された学校の一覧（文科省 学校コード）</small></Link></li>
-        <li><Link href={`/iryou/${m.slug}/`}>{m.name}の病院・歯科・薬局<small>施設数とホームページ公表率（{IRYOU_ASOF_LABEL}時点）</small></Link></li>
-        <li><Link href={`/kaigo/${m.slug}/`}>{m.name}の介護サービス事業所<small>訪問介護・通所介護など種別ごとの事業所数（{kaigoLabel(LATEST_KAIGO)}時点）</small></Link></li>
-        <li><Link href={`/shofuku/${m.slug}/`}>{m.name}の障害福祉サービス事業所<small>就労継続支援・放課後等デイなど種別ごとの事業所数（{SHOFUKU_ASOF_LABEL}時点）</small></Link></li>
-        <li><Link href={`/houjin/${m.slug}/`}>{m.name}の法人数<small>株式会社・有限会社・合同会社の登記数（{HOUJIN_ASOF_LABEL}時点）</small></Link></li>
-        <li><Link href={`/jiko/${m.slug}/`}>{m.name}の交通事故<small>人身事故件数・死者数・負傷者数 {FIRST_TRAFFIC}〜{LATEST_TRAFFIC}年（警察庁）</small></Link></li>
-        <li><Link href={`/crime/${m.slug}/`}>{m.name}の街頭犯罪<small>自転車盗・車上ねらいほか7手口 {CRIME_FULL_FROM}〜{LATEST_CRIME}年（岩手県警）</small></Link></li>
         <li><Link href={`/vital/${m.slug}/`}>{m.name}の出生・死亡・婚姻・離婚<small>人口動態調査 {FIRST_VITAL}〜{LATEST_VITAL}年・自然増減つき</small></Link></li>
         <li><Link href={`/household/${m.slug}/`}>{m.name}の世帯・高齢世帯<small>一般世帯・単独世帯・65歳以上の単独世帯 国勢調査</small></Link></li>
       </ul>
@@ -86,7 +78,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       <LocalMedia slug={m.slug} name={m.name} keys={['gaiheki', 'kazai', 'okuri']} />
       <EmbedBox slug={m.slug} name={m.name} />
       <CiteBox title={title} path={`/city/${m.slug}/`} sentence={sentence} />
-      <SourceBox keys={['population', 'econ2021', 'econ2016', 'dental', 'census']} extra={['特化係数＝当該市町村の産業別事業所構成比 ÷ 岩手県の産業別事業所構成比（事業所5以上の産業のみ表示）。']} />
+      <SourceBox keys={['population', 'econ2021', 'econ2016', 'dental', 'census']} extra={['特化係数＝当該市町村の産業別事業所構成比 ÷ 宮城県の産業別事業所構成比（事業所5以上の産業のみ表示）。']} />
     </>
   );
 }

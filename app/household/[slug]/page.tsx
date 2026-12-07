@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { MUNIS, muniBySlug, houseAt, housePrefAt, censusAt, hhShare, fmt, fmtSigned, pct, rank, HOUSE_YEARS, LATEST_HOUSE, PREV_HOUSE, FIRST_HOUSE, FIRST_POP75_YEAR } from '@/lib/data';
+import { MUNIS, muniBySlug, houseAt, housePrefAt, censusAt, hhShare, fmt, fmtSigned, pct, rank, HOUSE_YEARS, LATEST_HOUSE, PREV_HOUSE, FIRST_HOUSE, FIRST_POP75_YEAR, legacyNote } from '@/lib/data';
 import { LineChart } from '@/components/Chart';
 import { Breadcrumb, SourceBox, CiteBox, DatasetJsonLd, MuniStrip, Tools, LocalMedia, Nearby } from '@/components/Shell';
 
@@ -10,7 +10,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params; const m = muniBySlug(slug)!; const h = houseAt(m.code, LATEST_HOUSE)!;
   return {
     title: `${m.name}の世帯数・高齢者単身世帯・単独世帯（${FIRST_HOUSE}〜${LATEST_HOUSE}年）`,
-    description: `${m.name}（岩手県）の一般世帯数は${LATEST_HOUSE}年に${fmt(h.general_hh)}世帯、うち単独世帯${fmt(h.single_hh)}世帯、65歳以上の単独世帯${fmt(h.eld_single_hh)}世帯（${fmt(hhShare(h.eld_single_hh, h.general_hh))}%）。県内33市町村の順位を国勢調査から集計。`,
+    description: `${m.name}（宮城県）の一般世帯数は${LATEST_HOUSE}年に${fmt(h.general_hh)}世帯、うち単独世帯${fmt(h.single_hh)}世帯、65歳以上の単独世帯${fmt(h.eld_single_hh)}世帯（${fmt(hhShare(h.eld_single_hh, h.general_hh))}%）。県内35市町村の順位を国勢調査から集計。`,
     alternates: { canonical: `/household/${m.slug}/` },
   };
 }
@@ -29,18 +29,18 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const singleP = hhShare(h.single_hh, h.general_hh), eldSP = hhShare(h.eld_single_hh, h.general_hh), eldCP = hhShare(h.eld_couple_hh, h.general_hh), nucP = hhShare(h.nuclear_hh, h.general_hh);
   const hhSize = h.general_hh && cen ? Math.round((cen.total / h.general_hh) * 100) / 100 : null;
   const title = `${m.name}の世帯数・高齢者単身世帯・単独世帯（${FIRST_HOUSE}〜${LATEST_HOUSE}年）`;
-  const sentence = `${m.name}の一般世帯数は${LATEST_HOUSE}年に${fmt(h.general_hh)}世帯で、65歳以上の単独世帯は${fmt(h.eld_single_hh)}世帯（一般世帯の${fmt(eldSP)}%、岩手県内33市町村中${rE.get(me) ?? '—'}位）。単独世帯は${fmt(h.single_hh)}世帯（${fmt(singleP)}%）で、${FIRST_HOUSE}年（${fmt(h0.single_hh)}世帯）から${fmtSigned(pct(h.single_hh, h0.single_hh), '%')}。`;
+  const sentence = `${m.name}の一般世帯数は${LATEST_HOUSE}年に${fmt(h.general_hh)}世帯で、65歳以上の単独世帯は${fmt(h.eld_single_hh)}世帯（一般世帯の${fmt(eldSP)}%、宮城県内35市町村中${rE.get(me) ?? '—'}位）。単独世帯は${fmt(h.single_hh)}世帯（${fmt(singleP)}%）で、${FIRST_HOUSE}年（${fmt(h0.single_hh)}世帯）から${fmtSigned(pct(h.single_hh, h0.single_hh), '%')}。`;
   const merged = [...new Set(HOUSE_YEARS.flatMap(y => houseAt(m.code, y)?.merged || []))];
   return (
     <>
       <Breadcrumb items={[{ name: '世帯・高齢世帯', href: '/household/' }, { name: m.name }]} />
       <DatasetJsonLd name={title} description={sentence} path={`/household/${m.slug}/`}
-        keywords={[m.name, '世帯数', '単独世帯', '高齢者単身世帯', '核家族', '国勢調査', '岩手県']} temporal={`${FIRST_HOUSE}/${LATEST_HOUSE}`} sourceKeys={['household']} />
+        keywords={[m.name, '世帯数', '単独世帯', '高齢者単身世帯', '核家族', '国勢調査', '宮城県']} temporal={`${FIRST_HOUSE}/${LATEST_HOUSE}`} sourceKeys={['household']} />
       <h1>{title}</h1>
       <MuniStrip family="household" current={m.code} />
       <p className="key-fact">
         {m.name}の一般世帯数は{LATEST_HOUSE}年に<strong>{fmt(h.general_hh)}世帯</strong>（{PREV_HOUSE}年比{fmtSigned(pct(h.general_hh, hp.general_hh), '%')}）。
-        65歳以上の単独世帯は<strong>{fmt(h.eld_single_hh)}世帯</strong>で一般世帯の<strong>{fmt(eldSP)}%</strong>、岩手県内<strong>{rE.get(me) ?? '—'}位</strong>（県平均{fmt(hhShare(pref.eld_single_hh, pref.general_hh))}%）。
+        65歳以上の単独世帯は<strong>{fmt(h.eld_single_hh)}世帯</strong>で一般世帯の<strong>{fmt(eldSP)}%</strong>、宮城県内<strong>{rE.get(me) ?? '—'}位</strong>（県平均{fmt(hhShare(pref.eld_single_hh, pref.general_hh))}%）。
         単独世帯は{fmt(h.single_hh)}世帯（{fmt(singleP)}%）。
       </p>
       <div className="stats">
@@ -94,7 +94,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         '「一般世帯」は施設等の世帯を除く世帯。割合の分母は一般世帯数。',
         '「高齢夫婦のみの世帯」は夫65歳以上・妻60歳以上の夫婦1組のみの一般世帯。',
         `75歳以上人口は${FIRST_POP75_YEAR}年以降のみ収録。`,
-        ...(merged.length ? [`合併前の${merged.join('・')}の値を合算している。`] : []),
+        ...legacyNote(merged),
       ]} />
     </>
   );

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { MUNIS, muniBySlug, joblessAt, joblessSeries, joblessPrefAt, joblessRate, elderWorkerShare, fmt, fmtSigned, pct, rank, LATEST_JOBLESS, FIRST_JOBLESS } from '@/lib/data';
+import { MUNIS, muniBySlug, joblessAt, joblessSeries, joblessPrefAt, joblessRate, elderWorkerShare, fmt, fmtSigned, pct, rank, LATEST_JOBLESS, FIRST_JOBLESS, legacyNote } from '@/lib/data';
 import { LineChart } from '@/components/Chart';
 import { Breadcrumb, SourceBox, CiteBox, DatasetJsonLd, MuniStrip, Tools, Nearby } from '@/components/Shell';
 
@@ -10,7 +10,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params; const m = muniBySlug(slug)!; const r = joblessAt(m.code, LATEST_JOBLESS)!;
   return {
     title: `${m.name}の完全失業率・就業者数の推移（${FIRST_JOBLESS}〜${LATEST_JOBLESS}年）`,
-    description: `${m.name}（岩手県）の完全失業率は${LATEST_JOBLESS}年に${fmt(joblessRate(r))}%、完全失業者${fmt(r.jobless)}人、就業者${fmt(r.workers)}人。県内33市町村の順位つきで国勢調査から集計。`,
+    description: `${m.name}（宮城県）の完全失業率は${LATEST_JOBLESS}年に${fmt(joblessRate(r))}%、完全失業者${fmt(r.jobless)}人、就業者${fmt(r.workers)}人。県内35市町村の順位つきで国勢調査から集計。`,
     alternates: { canonical: `/jobless/${m.slug}/` },
   };
 }
@@ -26,17 +26,17 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const rR = rank(rows, x => x.rate), rW = rank(rows, x => x.w), rE = rank(rows, x => x.e);
   const me = rows.find(x => x.m.code === m.code)!;
   const title = `${m.name}の完全失業率・就業者数の推移（${FIRST_JOBLESS}〜${LATEST_JOBLESS}年）`;
-  const sentence = `${m.name}の完全失業率は${LATEST_JOBLESS}年に${fmt(rate)}%（完全失業者${fmt(r.jobless)}人、労働力人口${fmt(r.labor)}人）で、岩手県内33市町村中${rR.get(me) ?? '—'}位（県平均${fmt(prefRate)}%）。${FIRST_JOBLESS}年の${fmt(rate0)}%から${fmtSigned(Math.round(((rate ?? 0) - (rate0 ?? 0)) * 10) / 10, 'ポイント')}。就業者は${fmt(r.workers)}人で、うち65歳以上が${fmt(r.workers65)}人（${fmt(e65)}%）。`;
+  const sentence = `${m.name}の完全失業率は${LATEST_JOBLESS}年に${fmt(rate)}%（完全失業者${fmt(r.jobless)}人、労働力人口${fmt(r.labor)}人）で、宮城県内35市町村中${rR.get(me) ?? '—'}位（県平均${fmt(prefRate)}%）。${FIRST_JOBLESS}年の${fmt(rate0)}%から${fmtSigned(Math.round(((rate ?? 0) - (rate0 ?? 0)) * 10) / 10, 'ポイント')}。就業者は${fmt(r.workers)}人で、うち65歳以上が${fmt(r.workers65)}人（${fmt(e65)}%）。`;
   const merged = [...new Set(s.flatMap(x => x.merged || []))];
   return (
     <>
       <Breadcrumb items={[{ name: '完全失業率・労働力', href: '/jobless/' }, { name: m.name }]} />
       <DatasetJsonLd name={title} description={sentence} path={`/jobless/${m.slug}/`}
-        keywords={[m.name, '完全失業率', '失業率', '労働力人口', '就業者数', '高齢者就業', '国勢調査', '岩手県']} temporal={`${FIRST_JOBLESS}/${LATEST_JOBLESS}`} sourceKeys={['jobless']} />
+        keywords={[m.name, '完全失業率', '失業率', '労働力人口', '就業者数', '高齢者就業', '国勢調査', '宮城県']} temporal={`${FIRST_JOBLESS}/${LATEST_JOBLESS}`} sourceKeys={['jobless']} />
       <h1>{title}</h1>
       <MuniStrip family="jobless" current={m.code} />
       <p className="key-fact">
-        {m.name}の完全失業率は{LATEST_JOBLESS}年に<strong>{fmt(rate)}%</strong>で岩手県内<strong>{rR.get(me) ?? '—'}位</strong>（県平均{fmt(prefRate)}%）。
+        {m.name}の完全失業率は{LATEST_JOBLESS}年に<strong>{fmt(rate)}%</strong>で宮城県内<strong>{rR.get(me) ?? '—'}位</strong>（県平均{fmt(prefRate)}%）。
         完全失業者{fmt(r.jobless)}人、労働力人口{fmt(r.labor)}人で、{FIRST_JOBLESS}年の{fmt(rate0)}%から<strong>{fmtSigned(Math.round(((rate ?? 0) - (rate0 ?? 0)) * 10) / 10, 'ポイント')}</strong>。就業者{fmt(r.workers)}人のうち65歳以上は{fmt(r.workers65)}人（{fmt(e65)}%）。
       </p>
       <div className="stats">
@@ -78,7 +78,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         '完全失業者＝仕事がなく、仕事を探していて、すぐ就ける状態にあった人（調査週間中）。ハローワークの求職者数とは別の概念。',
         '「完全失業率」「就業者に占める65歳以上の割合」は本サイトの計算値。労働力人口＝就業者＋完全失業者。',
         '国勢調査は5年ごとの調査のため、値は5年刻みになる。市町村に住む人の状態であり、その市町村で働く人の数ではない（後者は/industry/を参照）。',
-        ...(merged.length ? [`合併前の${merged.join('・')}の値を合算している。`] : []),
+        ...legacyNote(merged),
       ]} />
     </>
   );

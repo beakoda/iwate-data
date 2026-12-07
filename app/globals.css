@@ -1,4 +1,4 @@
-/* いわてデータ デザイン。インク色＋藍の1色アクセント、数字は等幅数字（tabular-nums）。クライアントJSなし。 */
+/* みやぎデータ デザイン。インク色＋藍の1色アクセント、数字は等幅数字（tabular-nums）。クライアントJSなし。 */
 :root {
   --ink: #13161C; --ink-2: #3A404C; --muted: #646B78; --line: #E3E6EB; --line-2: #CDD2DA;
   --bg: #FFFFFF; --surface: #F4F6F9; --surface-2: #EAEEF4;
@@ -131,6 +131,7 @@ td.wrap { white-space: normal; text-align: left; min-width: 22em; max-width: 34e
 /* 地図 */
 .map-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 170px; gap: var(--sp-3); align-items: end; }
 .map-wrap svg { width: 100%; max-width: 520px; height: auto; }
+.map-wrap svg a { text-decoration: none; }  /* SVG のラベル文字にリンク下線が付くのを消す */
 .map-wrap svg a path { transition: filter .15s; }
 .map-wrap svg a:hover path, .map-wrap svg a:focus path { filter: brightness(.88); stroke: var(--focus); stroke-width: 2.5; }
 .map-legend { list-style: none; padding: 0; margin: 0; font-size: 12.5px; display: grid; gap: 6px; color: var(--ink-2); font-variant-numeric: tabular-nums; }

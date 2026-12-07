@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""raw/iwate_map.geojson（国土数値情報 行政区域を1%簡素化したもの）→ data/map.json
+"""raw/miyagi_map.geojson（国土数値情報 行政区域 N03-21_04_210101 を簡素化したもの。smartnews-smri/japan-topography）→ data/map.json
+   仙台市は5区（04101〜04105）に分かれているので、区境を消して 04100 の1つの輪郭に融合する。
    等角図法（緯度方向をcos補正）で 600x640 のviewBoxに投影し、Douglas-Peuckerで間引く。
    出典表記: 「国土数値情報（行政区域データ）（国土交通省）」を加工"""
 import json, math, os
 HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = os.path.join(HERE, '..', 'raw', 'iwate_map.geojson')
+SRC = os.path.join(HERE, '..', 'raw', 'miyagi_map.geojson')
 OUT = os.path.join(HERE, '..', 'data', 'map.json')
 W, H, PAD = 600, 640, 8
 TOL = 0.6  # px
@@ -23,13 +24,48 @@ def dp(pts, tol):
         return dp(pts[:imax + 1], tol)[:-1] + dp(pts[imax:], tol)
     return [pts[0], pts[-1]]
 
+def city_code(code):
+    return '04100' if code.startswith('0410') and code != '04100' else code   # 仙台市の区 → 仙台市
+
+
+def dissolve(polys):
+    """区の外周リングを融合する。2つの区が共有する辺（区境）を消し、残った辺を輪につなぎ直す（穴は扱わない）。"""
+    key = lambda p: (round(p[0], 6), round(p[1], 6))
+    cnt = {}
+    for poly in polys:
+        ring = [key(p) for p in poly[0]]
+        for a, b in zip(ring, ring[1:]):
+            e = frozenset((a, b))
+            cnt[e] = cnt.get(e, 0) + 1
+    nxt = {}
+    for poly in polys:
+        ring = [key(p) for p in poly[0]]
+        for a, b in zip(ring, ring[1:]):
+            if cnt[frozenset((a, b))] == 1:
+                nxt.setdefault(a, []).append(b)
+    rings, used = [], set()
+    for start in list(nxt):
+        for b0 in nxt[start]:
+            if (start, b0) in used: continue
+            ring, a, b = [start], start, b0
+            while True:
+                used.add((a, b)); ring.append(b)
+                if b == start: break
+                cand = [c for c in nxt.get(b, []) if (b, c) not in used]
+                assert cand, ('dissolve: 輪が閉じない', b)
+                a, b = b, cand[0]
+            rings.append(ring)
+    return [[[list(p) for p in r]] for r in rings]
+
+
 g = json.load(open(SRC, encoding='utf-8'))
 rings_by_code = {}
 for f in g['features']:
-    code = f['properties']['N03_007']
+    code = city_code(f['properties']['N03_007'])
     geom = f['geometry']
     polys = geom['coordinates'] if geom['type'] == 'MultiPolygon' else [geom['coordinates']]
     rings_by_code.setdefault(code, []).extend(polys)
+rings_by_code['04100'] = dissolve(rings_by_code['04100'])
 
 lons = [p[0] for polys in rings_by_code.values() for poly in polys for ring in poly for p in ring]
 lats = [p[1] for polys in rings_by_code.values() for poly in polys for ring in poly for p in ring]
@@ -73,7 +109,10 @@ for code, polys in rings_by_code.items():
     centroids[code] = [round(best[1], 1), round(best[2], 1)]
 
 # ラベル位置の手動補正（重心が県境に寄る細長い自治体）
-ADJ = {}
+ADJ = {'04404': (24, 8),    # 七ヶ浜町 → 海側へ
+       '04203': (16, -8),   # 塩竈市 → 右上（松島湾側）
+       '04209': (-16, 9),   # 多賀城市 → 左下
+       '04406': (-6, -7)}  # 利府町 → 左上
 for c, (dx, dy) in ADJ.items():
     centroids[c][0] += dx; centroids[c][1] += dy
 

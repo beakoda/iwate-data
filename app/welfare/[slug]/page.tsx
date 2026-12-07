@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { MUNIS, muniBySlug, welAt, welSeries, welPrefAt, capPerElderly, censusAt, popAt, fmt, fmtSigned, pct, rank, WEL_YEARS, LATEST_WEL, FIRST_WEL, WEL_SWITCH_YEAR, LATEST_CENSUS } from '@/lib/data';
+import { MUNIS, muniBySlug, welAt, welSeries, welPrefAt, capPerElderly, censusAt, popAt, fmt, fmtSigned, pct, rank, WEL_YEARS, LATEST_WEL, FIRST_WEL, WEL_SWITCH_YEAR, LATEST_CENSUS, legacyNote } from '@/lib/data';
 import { LineChart } from '@/components/Chart';
 import { Breadcrumb, SourceBox, CiteBox, DatasetJsonLd, MuniStrip, Tools, Nearby } from '@/components/Shell';
 
@@ -10,7 +10,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params; const m = muniBySlug(slug)!; const r = welAt(m.code, LATEST_WEL)!;
   return {
     title: `${m.name}の特別養護老人ホーム・有料老人ホームの定員（${FIRST_WEL}〜${LATEST_WEL}年）`,
-    description: `${m.name}（岩手県）の介護老人福祉施設（特別養護老人ホーム）は${LATEST_WEL}年に${fmt(r.tokuyo)}施設・定員${fmt(r.tokuyo_cap)}人、有料老人ホームは${fmt(r.yuryo)}施設・定員${fmt(r.yuryo_cap)}人。高齢者千人当たりと県内33市町村の順位を社会福祉施設等調査から集計。`,
+    description: `${m.name}（宮城県）の介護老人福祉施設（特別養護老人ホーム）は${LATEST_WEL}年に${fmt(r.tokuyo)}施設・定員${fmt(r.tokuyo_cap)}人、有料老人ホームは${fmt(r.yuryo)}施設・定員${fmt(r.yuryo_cap)}人。高齢者千人当たりと県内35市町村の順位を社会福祉施設等調査から集計。`,
     alternates: { canonical: `/welfare/${m.slug}/` },
   };
 }
@@ -30,18 +30,18 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const capE = capPerElderly(r.tokuyo_cap, m.code, LATEST_CENSUS);
   const prefE = pref.tokuyo_cap != null ? Math.round((pref.tokuyo_cap / MUNIS.reduce((a, x) => a + (censusAt(x.code, LATEST_CENSUS)?.age_65_ ?? 0), 0)) * 1000 * 10) / 10 : null;
   const title = `${m.name}の特別養護老人ホーム・有料老人ホームの定員（${FIRST_WEL}〜${LATEST_WEL}年）`;
-  const sentence = `${m.name}の介護老人福祉施設（特別養護老人ホーム）は${LATEST_WEL}年に${fmt(r.tokuyo)}施設・定員${fmt(r.tokuyo_cap)}人で、65歳以上人口千人当たり${fmt(capE)}人（岩手県内33市町村中${rE.get(me) ?? '—'}位、県平均${fmt(prefE)}人）。有料老人ホームは${fmt(r.yuryo)}施設・定員${fmt(r.yuryo_cap)}人。`;
+  const sentence = `${m.name}の介護老人福祉施設（特別養護老人ホーム）は${LATEST_WEL}年に${fmt(r.tokuyo)}施設・定員${fmt(r.tokuyo_cap)}人で、65歳以上人口千人当たり${fmt(capE)}人（宮城県内35市町村中${rE.get(me) ?? '—'}位、県平均${fmt(prefE)}人）。有料老人ホームは${fmt(r.yuryo)}施設・定員${fmt(r.yuryo_cap)}人。`;
   const merged = [...new Set(s.flatMap(x => x.merged || []))];
   return (
     <>
       <Breadcrumb items={[{ name: '介護施設・国保', href: '/welfare/' }, { name: m.name }]} />
       <DatasetJsonLd name={title} description={sentence} path={`/welfare/${m.slug}/`}
-        keywords={[m.name, '特別養護老人ホーム', '介護老人福祉施設', '有料老人ホーム', '定員', '国民健康保険', '岩手県']} temporal={`${FIRST_WEL}/${LATEST_WEL}`} sourceKeys={['welfare']} />
+        keywords={[m.name, '特別養護老人ホーム', '介護老人福祉施設', '有料老人ホーム', '定員', '国民健康保険', '宮城県']} temporal={`${FIRST_WEL}/${LATEST_WEL}`} sourceKeys={['welfare']} />
       <h1>{title}</h1>
       <MuniStrip family="welfare" current={m.code} />
       <p className="key-fact">
         {m.name}の介護老人福祉施設（特別養護老人ホーム）は{LATEST_WEL}年に<strong>{fmt(r.tokuyo)}施設・定員{fmt(r.tokuyo_cap)}人</strong>（{FIRST_WEL}年比{fmtSigned(pct(r.tokuyo_cap, r0.tokuyo_cap), '%')}）。
-        65歳以上人口千人当たり<strong>{fmt(capE)}人</strong>で岩手県内<strong>{rE.get(me) ?? '—'}位</strong>（県平均{fmt(prefE)}人）。
+        65歳以上人口千人当たり<strong>{fmt(capE)}人</strong>で宮城県内<strong>{rE.get(me) ?? '—'}位</strong>（県平均{fmt(prefE)}人）。
         有料老人ホームは{fmt(r.yuryo)}施設・定員{fmt(r.yuryo_cap)}人。
       </p>
       <div className="stats">
@@ -85,7 +85,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         '「介護老人福祉施設」は特別養護老人ホームのこと。介護老人保健施設（老健）は含まれない。',
         `高齢者千人当たりは、${LATEST_WEL}年の定員を${LATEST_CENSUS}年国勢調査の65歳以上人口で割った本サイトの計算値。時点が異なる点に注意。`,
         '国民健康保険被保険者数は各年度末。後期高齢者医療制度（75歳以上）の対象者は含まれない。',
-        ...(merged.length ? [`合併前の${merged.join('・')}の値を合算している。`] : []),
+        ...legacyNote(merged),
       ]} />
     </>
   );

@@ -11,7 +11,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const c = censusAt(m.code, LATEST_CENSUS)!;
   return {
     title: `${m.name}の高齢化率・年齢構成（${LATEST_CENSUS}年国勢調査）`,
-    description: `${m.name}（岩手県）の高齢化率は${fmt(agingRate(c))}%（${LATEST_CENSUS}年国勢調査）。65歳以上${fmt(c.age_65_)}人、15歳未満${fmt(c.age_0_14)}人、平均年齢${fmt(c.avg_age && Math.round(c.avg_age * 10) / 10)}歳。${PREV_CENSUS}年からの変化と県内33市町村の順位。`,
+    description: `${m.name}（宮城県）の高齢化率は${fmt(agingRate(c))}%（${LATEST_CENSUS}年国勢調査）。65歳以上${fmt(c.age_65_)}人、15歳未満${fmt(c.age_0_14)}人、平均年齢${fmt(c.avg_age && Math.round(c.avg_age * 10) / 10)}歳。${PREV_CENSUS}年からの変化と県内35市町村の順位。`,
     alternates: { canonical: `/aging/${m.slug}/` },
   };
 }
@@ -29,7 +29,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const prefAging = agingRate(p);
   const title = `${m.name}の高齢化率・年齢構成（${LATEST_CENSUS}年国勢調査）`;
   const diff = me.aging != null && me.prevAging != null ? Math.round((me.aging - me.prevAging) * 10) / 10 : null;
-  const sentence = `${m.name}の高齢化率は${LATEST_CENSUS}年国勢調査で${fmt(me.aging)}%（65歳以上${fmt(c.age_65_)}人）。岩手県平均${fmt(prefAging)}%、県内33市町村中${rA.get(me) ?? '—'}位で、${PREV_CENSUS}年（${fmt(me.prevAging)}%）から${fmtSigned(diff)}ポイント。`;
+  const sentence = `${m.name}の高齢化率は${LATEST_CENSUS}年国勢調査で${fmt(me.aging)}%（65歳以上${fmt(c.age_65_)}人）。宮城県平均${fmt(prefAging)}%、県内35市町村中${rA.get(me) ?? '—'}位で、${PREV_CENSUS}年（${fmt(me.prevAging)}%）から${fmtSigned(diff)}ポイント。`;
   const byAging = [...rows].sort((a, b) => (b.aging ?? -1) - (a.aging ?? -1));
   const cF = censusAt(m.code, FIRST_CENSUS)!;
   const ages = [
@@ -41,11 +41,11 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     <>
       <Breadcrumb items={[{ name: '高齢化率・年齢構成', href: '/aging/' }, { name: m.name }]} />
       <DatasetJsonLd name={title} description={sentence} path={`/aging/${m.slug}/`}
-        keywords={[m.name, '高齢化率', '年齢構成', '人口ピラミッド', '国勢調査', '岩手県']} temporal={`${FIRST_CENSUS}/${LATEST_CENSUS}`} sourceKeys={['census']} />
+        keywords={[m.name, '高齢化率', '年齢構成', '人口ピラミッド', '国勢調査', '宮城県']} temporal={`${FIRST_CENSUS}/${LATEST_CENSUS}`} sourceKeys={['census']} />
       <h1>{title}</h1>
       <MuniStrip family="aging" current={m.code} />
       <p className="key-fact">
-        {m.name}の高齢化率は<strong>{fmt(me.aging)}%</strong>（{LATEST_CENSUS}年10月1日）。岩手県平均{fmt(prefAging)}%、県内33市町村中<strong>{rA.get(me) ?? '—'}位</strong>。
+        {m.name}の高齢化率は<strong>{fmt(me.aging)}%</strong>（{LATEST_CENSUS}年10月1日）。宮城県平均{fmt(prefAging)}%、県内35市町村中<strong>{rA.get(me) ?? '—'}位</strong>。
         {PREV_CENSUS}年の{fmt(me.prevAging)}%から<strong>{fmtSigned(diff)}ポイント</strong>。
       </p>
       <div className="stats">
@@ -73,21 +73,21 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         </table>
       </div>
 
-      <LineChart title={`${m.name}と岩手県の高齢化率（${FIRST_CENSUS}〜${LATEST_CENSUS}年、国勢調査）`} unit="%"
+      <LineChart title={`${m.name}と宮城県の高齢化率（${FIRST_CENSUS}〜${LATEST_CENSUS}年、国勢調査）`} unit="%"
         series={[
           { label: m.name, points: CENSUS_YEARS.map(y => ({ x: y, y: agingRate(censusAt(m.code, y)) })) },
-          { label: '岩手県', points: CENSUS_YEARS.map(y => ({ x: y, y: agingRate(censusAt(PREF.code, y)) })), color: '#949494' },
+          { label: '宮城県', points: CENSUS_YEARS.map(y => ({ x: y, y: agingRate(censusAt(PREF.code, y)) })), color: '#949494' },
         ]} />
       <LineChart title={`${m.name}の国勢調査人口（${FIRST_CENSUS}〜${LATEST_CENSUS}年、人）`} zero
         series={[{ label: m.name, points: CENSUS_YEARS.map(y => ({ x: y, y: censusAt(m.code, y)!.total })) }]} />
 
-      <h2>県内33市町村の高齢化率（{LATEST_CENSUS}年）</h2>
+      <h2>県内35市町村の高齢化率（{LATEST_CENSUS}年）</h2>
       <BarChart title="高齢化率の市町村別比較（％）" items={byAging.map(r => ({ label: r.m.name, value: r.aging }))} unit="%" highlight={m.name} />
       <div className="table-wrap">
         <table>
           <thead><tr><th>市町村</th><th>高齢化率</th><th>順位</th><th>{PREV_CENSUS}年</th><th>変化</th><th>年少人口割合</th><th>平均年齢</th><th>人口</th></tr></thead>
           <tbody>
-            <tr className="hl"><td>岩手県</td><td>{fmt(prefAging)}%</td><td>—</td><td>{fmt(agingRate(censusAt(PREF.code, PREV_CENSUS)))}%</td><td>—</td><td>{fmt(youthRate(p))}%</td><td>{fmt(p.avg_age != null ? Math.round(p.avg_age * 10) / 10 : null)}歳</td><td>{fmt(p.total)}</td></tr>
+            <tr className="hl"><td>宮城県</td><td>{fmt(prefAging)}%</td><td>—</td><td>{fmt(agingRate(censusAt(PREF.code, PREV_CENSUS)))}%</td><td>—</td><td>{fmt(youthRate(p))}%</td><td>{fmt(p.avg_age != null ? Math.round(p.avg_age * 10) / 10 : null)}歳</td><td>{fmt(p.total)}</td></tr>
             {byAging.map(r => { const dd = r.aging != null && r.prevAging != null ? Math.round((r.aging - r.prevAging) * 10) / 10 : null; return (
               <tr key={r.m.code} className={r.m.code === m.code ? 'hl' : ''}>
                 <td><Link href={`/aging/${r.m.slug}/`}>{r.m.name}</Link></td>
@@ -105,7 +105,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       <SourceBox keys={['census']} extra={[
         '高齢化率・年少人口割合・生産年齢人口割合は、年齢3区分（15歳未満／15〜64歳／65歳以上）の合計を分母として算出。総人口には年齢「不詳」が含まれるため、総人口を分母にした値とは一致しない。',
         `${LATEST_CENSUS}年の年齢別人口は「令和2年国勢調査に関する不詳補完結果」の数値。`,
-        `${FIRST_CENSUS}年は市町村合併前の旧自治体を現行の市町村に合算している（藤沢町→一関市、滝沢村→滝沢市）。2005年以前は合併前の自治体が多く対応表が必要なため未収録。`,
+        `${FIRST_CENSUS}年・${PREV_CENSUS}年の富谷町（2016年10月に市制施行）の値は富谷市として表示している。2005年以前は平成の合併前の自治体が多く対応表が必要なため未収録。`,
       ]} />
     </>
   );

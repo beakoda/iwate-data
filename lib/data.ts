@@ -8,12 +8,12 @@ export type PopRec = { total: number; households: number; births: number; deaths
 export type EconRec = { estab: number | null; workers: number | null; sales?: number | null; sales_raw?: string };
 
 export const SITE = {
-  name: 'いわてデータ',
-  nameEn: 'iwate-data',
-  url: process.env.NEXT_PUBLIC_SITE_URL || 'https://iwate-data.com',
+  name: 'みやぎデータ',
+  nameEn: 'miyagi-data',
+  url: process.env.NEXT_PUBLIC_SITE_URL || 'https://miyagi-data.com',
   publisher: 'ビークプロモーション株式会社',
   publisherUrl: 'https://beak-promo.jp/',
-  description: '岩手県33市町村の公開データを、市町村×業種の粒度で整理して公開するデータサイト。政府統計（e-Stat）に加え、岩手県警のオープンデータなど岩手固有の一次資料も収録。',
+  description: '宮城県35市町村の公開統計を、市町村×業種の粒度で整理して公開するデータサイト。政府統計（e-Stat）を出典つきで再集計し、CSV・Excelで配布。',
 };
 
 export const PREF = ds.pref;
@@ -52,6 +52,16 @@ export function per100k(count: number | null | undefined, code: string, dentalYe
   const p = popAt(code, dentalYear + 1);
   if (!p || count == null) return null;
   return Math.round((count / p.total) * 100000 * 10) / 10;
+}
+
+/** 旧自治体コード・名称 → 出典注記の文。build_data.py の LEGACY と対にする（宮城は富谷町の市制施行と本吉町の編入）。 */
+const LEGACY_NOTE: Record<string, string> = {
+  '04423': '2016年10月の市制施行より前の富谷町（旧コード04423）の値を、富谷市の値として表示している。',
+  '04604': '2009年9月に気仙沼市へ編入した本吉町（旧コード04604）の値を、気仙沼市に合算している。',
+};
+const LEGACY_BY_NAME: Record<string, string> = { '富谷町': '04423', '本吉町': '04604' };
+export function legacyNote(merged: string[]): string[] {
+  return [...new Set(merged.map(x => LEGACY_BY_NAME[x] ?? x))].map(c => LEGACY_NOTE[c] ?? `旧自治体（${c}）の値を合算している。`);
 }
 
 export function fmt(n: number | null | undefined, unit = ''): string {
@@ -149,7 +159,7 @@ export function buildAt(code: string, year: number): BuildRec | undefined { retu
 export function buildSeries(code: string) {
   return BUILD_YEARS.map(y => ({ year: y, ...(building[code]?.[String(y)] as BuildRec) })).filter(r => r.bldg_all != null);
 }
-/** 33市町村の合計（県の公表値と一致することを build_data.py で検算済み） */
+/** 35市町村の合計（県の公表値と一致することを build_data.py で検算済み） */
 export function buildPrefAt(year: number): BuildRec {
   const acc: any = { bldg_all: 0, floor_all: 0, bldg_house: 0, floor_house: 0, bldg_mixed: 0, floor_mixed: 0, cost_all: 0, cost_house: 0, merged: [] };
   for (const m of MUNIS) {
@@ -187,7 +197,7 @@ export function socialChange(v: VitalRec | undefined): number | null {
   if (!v || v.in_migr == null || v.out_migr == null) return null;
   return v.in_migr - v.out_migr;
 }
-/** 33市町村の合計（県公表値と一致することを build_data.py で検算済み） */
+/** 35市町村の合計（県公表値と一致することを build_data.py で検算済み） */
 export function vitalPrefAt(year: number): VitalRec {
   const acc: any = { births: 0, deaths: 0, marriages: 0, divorces: 0, in_migr: 0, out_migr: 0, merged: [] };
   for (const m of MUNIS) {
@@ -248,7 +258,7 @@ export function medAt(code: string, year: number): MedRec | undefined { return m
 export function medSeries(code: string) {
   return MED_YEARS.map(y => ({ year: y, ...(medical[code]?.[String(y)] as MedRec) })).filter(r => r.hospitals != null);
 }
-/** 33市町村の合計（県公表値と一致することを build_data.py で検算済み） */
+/** 35市町村の合計（県公表値と一致することを build_data.py で検算済み） */
 export function medPrefAt(year: number): MedRec {
   const acc: any = { hospitals: 0, gen_hospitals: 0, clinics: 0, dental_clinics: 0, hosp_beds: 0, clinic_beds: 0, doctors: 0, dentists: 0, pharmacists: 0, merged: [] };
   for (const m of MUNIS) {
@@ -321,7 +331,7 @@ export function envPrefAt(year: number): EnvRec {
   }
   return acc as EnvRec;
 }
-/** 33市町村計から計算した1人1日当たり排出量（g）。ごみ総排出量t ÷ 計画収集人口 ÷ 365 */
+/** 35市町村計から計算した1人1日当たり排出量（g）。ごみ総排出量t ÷ 計画収集人口 ÷ 365 */
 export function envPrefPerDay(year: number): number | null {
   const p = envPrefAt(year);
   if (!p.gomi_total || !p.gomi_collect_pop) return null;
@@ -338,7 +348,7 @@ export const ECON_YEARS: number[] = (ds as any).econYears;
 export const LATEST_ECON = ECON_YEARS[ECON_YEARS.length - 1];
 export const FIRST_ECON = ECON_YEARS[0];
 export function econAt2(code: string, year: number): TaxRec | undefined { return economy[code]?.[String(year)]; }
-/** 製造品出荷額等が33市町村すべてで公表されている最新年。課税対象所得より公表が1年遅れるため LATEST_ECON と異なることがある */
+/** 製造品出荷額等が35市町村すべてで公表されている最新年。課税対象所得より公表が1年遅れるため LATEST_ECON と異なることがある */
 export const LATEST_MFG: number = [...ECON_YEARS].reverse().find(y => MUNIS.every(m => econAt2(m.code, y)?.mfg_shipment != null))!;
 /** 工業統計の事業所数・従業者数が欠測の年（2015年は経済センサスに統合され市区町村別が無い） */
 export const MFG_GAP_YEAR = 2015;
@@ -475,307 +485,3 @@ export function totalFarms(r: { sales_farms: number | null; self_farms: number |
   return r.sales_farms + r.self_farms;
 }
 
-/* ===== 街頭犯罪（岩手県警オープンデータ 2016〜2025） ===== */
-export type CrimeRec = { total: number } & Record<string, number>;
-const crime = (ds as any).crime as Record<string, Record<string, CrimeRec>>;
-export const CRIME_YEARS: number[] = (ds as any).crimeYears;
-export const CRIME_TYPES: string[] = (ds as any).crimeTypes;
-export const LATEST_CRIME = CRIME_YEARS[CRIME_YEARS.length - 1];
-export const FIRST_CRIME = CRIME_YEARS[0];
-/** 県警が7手口すべてを通年で公開している最初の年。2016・2017年は一部手口・一部期間しかない */
-export const CRIME_FULL_FROM = 2018;
-
-export function crimeAt(code: string, year: number): CrimeRec | undefined { return crime[code]?.[String(year)]; }
-export function crimeSeries(code: string): ({ year: number } & CrimeRec)[] {
-  return CRIME_YEARS.map(y => ({ year: y, ...(crime[code]?.[String(y)] as CrimeRec) }));
-}
-/** 33市町村の合計（総件数が原データと一致することを build_data.py で検算済み） */
-export function crimePrefAt(year: number): CrimeRec {
-  const acc: any = { total: 0 };
-  for (const t of CRIME_TYPES) acc[t] = 0;
-  for (const m of MUNIS) {
-    const r = crimeAt(m.code, year); if (!r) continue;
-    for (const t of CRIME_TYPES) acc[t] += r[t] ?? 0;
-    acc.total += r.total;
-  }
-  return acc as CrimeRec;
-}
-/** 人口千人当たりの件数。分母は翌年1月1日の住民基本台帳人口（その年の発生に最も近い確定人口） */
-export function crimePerKpop(count: number | null | undefined, code: string, year: number): number | null {
-  if (count == null) return null;
-  const p = popAt(code, Math.min(year + 1, LATEST_POP));
-  if (!p || !p.total) return null;
-  return Math.round((count / p.total) * 1000 * 100) / 100;
-}
-/** 33市町村の人口合計を分母にした県平均（千人当たり） */
-export function crimePrefPerKpop(year: number): number | null {
-  const t = MUNIS.reduce((a, m) => a + (popAt(m.code, Math.min(year + 1, LATEST_POP))?.total ?? 0), 0);
-  return t ? Math.round((crimePrefAt(year).total / t) * 1000 * 100) / 100 : null;
-}
-
-/* ===== 介護サービス事業所（介護サービス情報公表システム 2024-12 / 2026-06） ===== */
-export type KaigoCell = { offices: number; capacity: number };
-const kaigo = (ds as any).kaigo as Record<string, Record<string, Record<string, KaigoCell>>>;
-export const KAIGO_SNAPS: string[] = (ds as any).kaigoSnaps;
-export const KAIGO_SERVICES: string[] = (ds as any).kaigoServices;
-export const LATEST_KAIGO = KAIGO_SNAPS[KAIGO_SNAPS.length - 1];
-export const FIRST_KAIGO = KAIGO_SNAPS[0];
-/** 時点ラベル（"2026-06" → "2026年6月末"） */
-export function kaigoLabel(snap: string): string {
-  const [y, m] = snap.split('-');
-  return `${y}年${Number(m)}月末`;
-}
-/** サービス種別ごとの事業所数・定員。service を省くと全種別の合計 */
-export function kaigoAt(code: string, snap: string, service?: string): KaigoCell | undefined {
-  const d = kaigo[code]?.[snap]; if (!d) return undefined;
-  return service ? d[service] : d['_total'];
-}
-/** 33市町村の合計 */
-export function kaigoPrefAt(snap: string, service?: string): KaigoCell {
-  const acc = { offices: 0, capacity: 0 };
-  for (const m of MUNIS) {
-    const r = kaigoAt(m.code, snap, service); if (!r) continue;
-    acc.offices += r.offices; acc.capacity += r.capacity;
-  }
-  return acc;
-}
-/** その市町村に1件以上ある種別だけを、事業所数の多い順で返す */
-export function kaigoServicesOf(code: string, snap: string): { service: string; cell: KaigoCell }[] {
-  const d = kaigo[code]?.[snap] ?? {};
-  return Object.entries(d).filter(([k]) => !k.startsWith('_'))
-    .map(([service, cell]) => ({ service, cell: cell as KaigoCell }))
-    .sort((a, b) => b.cell.offices - a.cell.offices);
-}
-/** 65歳以上人口千人当たりの事業所数（分母は国勢調査の65歳以上人口） */
-export function officesPerElderly(offices: number | null | undefined, code: string, censusYear: number): number | null {
-  if (offices == null) return null;
-  const c = censusAt(code, censusYear);
-  if (!c || !c.age_65_) return null;
-  return Math.round((offices / c.age_65_) * 1000 * 100) / 100;
-}
-
-/* ===== 医療機関・薬局の届出情報（医療情報ネット 2025-12-01） ===== */
-export type IryouCell = { facilities: number; with_url: number };
-const iryou = (ds as any).iryou as Record<string, Record<string, IryouCell>>;
-export const IRYOU_TYPES: string[] = (ds as any).iryouTypes;
-export const IRYOU_ASOF: string = (ds as any).iryouAsOf;
-/** 表示用の時点ラベル（"2025-12-01" → "2025年12月1日"） */
-export const IRYOU_ASOF_LABEL = (() => {
-  const [y, m, d] = IRYOU_ASOF.split('-');
-  return `${y}年${Number(m)}月${Number(d)}日`;
-})();
-
-/** 施設種別ごとの施設数・HP公表数。type を省くと全種別の合計 */
-export function iryouAt(code: string, type?: string): IryouCell | undefined {
-  const d = iryou[code]; if (!d) return undefined;
-  return type ? d[type] : d['_total'];
-}
-/** 33市町村の合計 */
-export function iryouPref(type?: string): IryouCell {
-  const acc = { facilities: 0, with_url: 0 };
-  for (const m of MUNIS) {
-    const r = iryouAt(m.code, type); if (!r) continue;
-    acc.facilities += r.facilities; acc.with_url += r.with_url;
-  }
-  return acc;
-}
-/** ホームページを届け出ている施設の割合（%、小数1桁）。施設が0なら null */
-export function urlRate(c: IryouCell | undefined): number | null {
-  if (!c || !c.facilities) return null;
-  return Math.round((c.with_url / c.facilities) * 1000) / 10;
-}
-/** 人口1万人当たりの施設数（住民基本台帳。医療情報ネットの時点に最も近い年を分母にする） */
-export function facPer10k(facilities: number | null | undefined, code: string): number | null {
-  if (facilities == null) return null;
-  const y = Math.min(Number(IRYOU_ASOF.slice(0, 4)) + 1, LATEST_POP);
-  const p = popAt(code, y);
-  if (!p || !p.total) return null;
-  return Math.round((facilities / p.total) * 10000 * 100) / 100;
-}
-
-/* ===== 学校コード（現存校・2021年以降の廃校／文科省 2026-05-20） ===== */
-export type ClosedSchool = { kind: string; year: number; name: string };
-const schoolActive = (ds as any).schoolActive as Record<string, Record<string, number>>;
-const schoolClosed = (ds as any).schoolClosed as Record<string, ClosedSchool[]>;
-export const SCHOOL_KINDS: string[] = (ds as any).schoolKinds;
-export const SCHOOL_ASOF: string = (ds as any).schoolAsOf;
-export const CLOSED_YEARS: number[] = (ds as any).closedYears;
-export const FIRST_CLOSED = CLOSED_YEARS[0];
-export const LATEST_CLOSED = CLOSED_YEARS[CLOSED_YEARS.length - 1];
-
-/** 現存校数。kind を省くと全種別の合計 */
-export function schoolCodeAt(code: string, kind?: string): number {
-  const d = schoolActive[code]; if (!d) return 0;
-  return kind ? (d[kind] ?? 0) : (d['_total'] ?? 0);
-}
-/** その市町村で2021年以降に廃止された学校（年→種別→名前の順） */
-export function closedAt(code: string): ClosedSchool[] { return schoolClosed[code] ?? []; }
-/** 33市町村の現存校合計 */
-export function schoolCodePref(kind?: string): number {
-  return MUNIS.reduce((a, m) => a + schoolCodeAt(m.code, kind), 0);
-}
-/** 33市町村の廃校をまとめて返す */
-export function closedPref(): (ClosedSchool & { code: string })[] {
-  return MUNIS.flatMap(m => closedAt(m.code).map(x => ({ ...x, code: m.code })));
-}
-/** 廃校数 ÷（現存校＋廃校）。この5年でどれだけ減ったかの目安（%、小数1桁） */
-export function closedShare(code: string): number | null {
-  const c = closedAt(code).length, a = schoolCodeAt(code);
-  if (!(a + c)) return null;
-  return Math.round((c / (a + c)) * 1000) / 10;
-}
-
-/* ===== 障害福祉サービス事業所（WAM 障害福祉サービス等情報公表 2026-03） ===== */
-export type ShofukuCell = { offices: number; with_url: number };
-const shofuku = (ds as any).shofuku as Record<string, Record<string, ShofukuCell>>;
-export const SHOFUKU_SERVICES: string[] = (ds as any).shofukuServices;
-export const SHOFUKU_ASOF: string = (ds as any).shofukuAsOf;
-export const SHOFUKU_ASOF_LABEL = (() => {
-  const [y, m] = SHOFUKU_ASOF.split('-');
-  return `${y}年${Number(m)}月末`;
-})();
-
-/** サービス種別ごとの事業所数・HP公表数。service を省くと全種別の合計 */
-export function shofukuAt(code: string, service?: string): ShofukuCell | undefined {
-  const d = shofuku[code]; if (!d) return undefined;
-  return service ? d[service] : d['_total'];
-}
-/** 33市町村の合計 */
-export function shofukuPref(service?: string): ShofukuCell {
-  const acc = { offices: 0, with_url: 0 };
-  for (const m of MUNIS) {
-    const r = shofukuAt(m.code, service); if (!r) continue;
-    acc.offices += r.offices; acc.with_url += r.with_url;
-  }
-  return acc;
-}
-/** その市町村に1件以上ある種別を、事業所数の多い順で返す */
-export function shofukuServicesOf(code: string): { service: string; cell: ShofukuCell }[] {
-  const d = shofuku[code] ?? {};
-  return Object.entries(d).filter(([k]) => !k.startsWith('_'))
-    .map(([service, cell]) => ({ service, cell: cell as ShofukuCell }))
-    .sort((a, b) => b.cell.offices - a.cell.offices);
-}
-/** HP公表率（%、小数1桁） */
-export function shofukuUrlRate(c: ShofukuCell | undefined): number | null {
-  if (!c || !c.offices) return null;
-  return Math.round((c.with_url / c.offices) * 1000) / 10;
-}
-/** 人口1万人当たりの事業所数 */
-export function shofukuPer10k(offices: number | null | undefined, code: string): number | null {
-  if (offices == null) return null;
-  const p = popAt(code, LATEST_POP);
-  if (!p || !p.total) return null;
-  return Math.round((offices / p.total) * 10000 * 100) / 100;
-}
-
-/* ===== 交通事故（警察庁オープンデータ 2019〜2024） ===== */
-export type TrafficRec = { accidents: number; deaths: number; injuries: number; fatal_accidents: number };
-const traffic = (ds as any).traffic as Record<string, Record<string, TrafficRec>>;
-export const TRAFFIC_YEARS: number[] = (ds as any).trafficYears;
-export const LATEST_TRAFFIC = TRAFFIC_YEARS[TRAFFIC_YEARS.length - 1];
-export const FIRST_TRAFFIC = TRAFFIC_YEARS[0];
-
-export function trafficAt(code: string, year: number): TrafficRec | undefined { return traffic[code]?.[String(year)]; }
-export function trafficSeries(code: string) {
-  return TRAFFIC_YEARS.map(y => ({ year: y, ...(traffic[code]?.[String(y)] as TrafficRec) })).filter(r => r.accidents != null);
-}
-/** 33市町村の合計（県計が原データと一致することを build_data.py で検算済み） */
-export function trafficPrefAt(year: number): TrafficRec {
-  const acc: any = { accidents: 0, deaths: 0, injuries: 0, fatal_accidents: 0 };
-  for (const m of MUNIS) {
-    const r = trafficAt(m.code, year); if (!r) continue;
-    for (const k of ['accidents', 'deaths', 'injuries', 'fatal_accidents'] as const) acc[k] += r[k];
-  }
-  return acc as TrafficRec;
-}
-/** 人口1万人当たりの事故件数（分母はその年の翌年1月1日の住民基本台帳人口） */
-export function accPer10k(accidents: number | null | undefined, code: string, year: number): number | null {
-  if (accidents == null) return null;
-  const p = popAt(code, Math.min(year + 1, LATEST_POP));
-  if (!p || !p.total) return null;
-  return Math.round((accidents / p.total) * 10000 * 10) / 10;
-}
-/** 死亡事故率（死亡事故 ÷ 人身事故、%、小数2桁） */
-export function fatalRate(r: TrafficRec | undefined): number | null {
-  if (!r || !r.accidents) return null;
-  return Math.round((r.fatal_accidents / r.accidents) * 10000) / 100;
-}
-
-/* ===== 法人（国税庁 法人番号公表サイト 2026-08-31） ===== */
-const houjin = (ds as any).houjin as Record<string, Record<string, number>>;
-const houjinNew = (ds as any).houjinNew as Record<string, Record<string, number>>;
-const houjinClosed = (ds as any).houjinClosed as Record<string, number>;
-export const HOUJIN_KINDS: string[] = (ds as any).houjinKinds;
-export const HOUJIN_YEARS: number[] = (ds as any).houjinYears;
-export const HOUJIN_ASOF: string = (ds as any).houjinAsOf;
-export const HOUJIN_ASOF_LABEL = (() => {
-  const [y, m, d] = HOUJIN_ASOF.split('-');
-  return `${y}年${Number(m)}月${Number(d)}日`;
-})();
-export const FIRST_HOUJIN_YEAR = HOUJIN_YEARS[0];
-export const LATEST_HOUJIN_YEAR = HOUJIN_YEARS[HOUJIN_YEARS.length - 1];
-
-/** 現存法人数。kind を省くと全種別の合計 */
-export function houjinAt(code: string, kind?: string): number {
-  const d = houjin[code]; if (!d) return 0;
-  return kind ? (d[kind] ?? 0) : (d['_total'] ?? 0);
-}
-/** 法人番号の指定年が year の法人数（2016年以降＝実質的な新設） */
-export function houjinNewAt(code: string, year: number): number { return houjinNew[code]?.[String(year)] ?? 0; }
-/** 登記記録が閉鎖された法人の数（累計） */
-export function houjinClosedAt(code: string): number { return houjinClosed[code] ?? 0; }
-/** 33市町村の合計 */
-export function houjinPref(kind?: string): number { return MUNIS.reduce((a, m) => a + houjinAt(m.code, kind), 0); }
-export function houjinNewPref(year: number): number { return MUNIS.reduce((a, m) => a + houjinNewAt(m.code, year), 0); }
-export function houjinClosedPref(): number { return MUNIS.reduce((a, m) => a + houjinClosedAt(m.code), 0); }
-/** 人口千人当たりの法人数 */
-export function corpsPerKpop(corps: number | null | undefined, code: string): number | null {
-  if (corps == null) return null;
-  const p = popAt(code, LATEST_POP);
-  if (!p || !p.total) return null;
-  return Math.round((corps / p.total) * 1000 * 10) / 10;
-}
-/** 有限会社が現存法人に占める割合（%、小数1桁）。会社構成の古さの目安 */
-export function yugenShare(code: string): number | null {
-  const t = houjinAt(code); if (!t) return null;
-  return Math.round((houjinAt(code, '有限会社') / t) * 1000) / 10;
-}
-
-/* ===== 保育所等の定員・申込者・待機児童（こども家庭庁 2026-04-01） ===== */
-export type HoikuRec = {
-  capacity: number; applicants: number; waiting: number;
-  on_leave: number; specific_only: number; job_paused: number;
-};
-const hoiku = (ds as any).hoiku as Record<string, HoikuRec>;
-export const HOIKU_ASOF: string = (ds as any).hoikuAsOf;
-export const HOIKU_ASOF_LABEL = (() => {
-  const [y, m, d] = HOIKU_ASOF.split('-');
-  return `${y}年${Number(m)}月${Number(d)}日`;
-})();
-
-export function hoikuAt(code: string): HoikuRec | undefined { return hoiku[code]; }
-/** 33市町村の合計 */
-export function hoikuPref(): HoikuRec {
-  const acc: any = { capacity: 0, applicants: 0, waiting: 0, on_leave: 0, specific_only: 0, job_paused: 0 };
-  for (const m of MUNIS) {
-    const r = hoikuAt(m.code); if (!r) continue;
-    for (const k of Object.keys(acc)) acc[k] += (r as any)[k];
-  }
-  return acc as HoikuRec;
-}
-/** 申込者 ÷ 定員（%、小数1桁）。100%を超えると定員より申込のほうが多い */
-export function hoikuFillRate(r: HoikuRec | undefined): number | null {
-  if (!r || !r.capacity) return null;
-  return Math.round((r.applicants / r.capacity) * 1000) / 10;
-}
-/** 定員の空き（定員 − 申込者）。マイナスなら申込が定員を超えている */
-export function hoikuSlack(r: HoikuRec | undefined): number | null {
-  if (!r) return null;
-  return r.capacity - r.applicants;
-}
-/** 待機児童に数えないが預けられていない子ども（育休中＋特定園のみ希望＋求職活動休止） */
-export function hoikuHidden(r: HoikuRec | undefined): number | null {
-  if (!r) return null;
-  return r.on_leave + r.specific_only + r.job_paused;
-}

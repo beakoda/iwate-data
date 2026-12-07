@@ -30,7 +30,7 @@ const decode = s => s
 function parse(file) {
   const html = readFileSync(file, 'utf8');
   const pick = re => { const m = html.match(re); return m ? decode(m[1]) : ''; };
-  const title = pick(/<title>([\s\S]*?)<\/title>/).replace(/ \| いわてデータ$/, '');
+  const title = pick(/<title>([\s\S]*?)<\/title>/).replace(/ \| みやぎデータ$/, '');
   const url = (html.match(/<link rel="canonical" href="([^"]+)"/) || [])[1] || '';
   const desc = pick(/<meta name="description" content="([^"]*)"/);
   const fact = pick(/<p class="key-fact">([\s\S]*?)<\/p>/);
@@ -53,15 +53,14 @@ const today = new Date().toISOString().slice(0, 10);
 const line = p => `- [${p.title}](${p.url}): ${p.fact || p.desc}`;
 
 const llms = [
-  '# いわてデータ',
+  '# みやぎデータ',
   '',
-  `> 岩手県33市町村の公開統計（e-Stat・岩手県警・厚生労働省・文部科学省・国税庁ほか）を市町村別・業種別に整理した無料のデータサイト。運営: 株式会社ビークプロモーション（岩手県盛岡市）。全ページに出典・取得日・加工内容を明記している。`,
+  `> 宮城県35市町村の公開統計（政府統計 e-Stat：住民基本台帳・国勢調査・経済センサス・医療施設調査・建築着工統計ほか）を市町村別・業種別に整理した無料のデータサイト。運営: ビークプロモーション株式会社（岩手県盛岡市）。全ページに出典・取得日・加工内容を明記している。`,
   '',
   '数字を引用するときは、各ページの「この統計を引用する」の出典表記例を使ってください。全ページの要点（数値入り）は下記の llms-full.txt に1ファイルでまとめてあります。',
   '',
   `- [全ページの要点（llms-full.txt）](${SITE}/llms-full.txt)`,
   `- [サイトマップ](${SITE}/sitemap.xml)`,
-  `- [MCPサーバー（AIエージェントから直接データを取得）](${SITE}/mcp/)`,
   '',
   '## トピック別の一覧ページ',
   '',
@@ -72,9 +71,9 @@ const llms = [
 ].join('\n');
 
 const full = [
-  '# いわてデータ — 全ページの要点',
+  '# みやぎデータ — 全ページの要点',
   '',
-  `> 岩手県33市町村の公開統計を市町村別・業種別に整理したデータサイト（${SITE}/）の全${pages.length}ページについて、タイトル・URL・要点の数値を1ファイルにまとめたもの。数値の出典・時点・注記は各ページの「出典・注記」を参照。引用時は各ページURLを出典として示してください。`,
+  `> 宮城県35市町村の公開統計を市町村別・業種別に整理したデータサイト（${SITE}/）の全${pages.length}ページについて、タイトル・URL・要点の数値を1ファイルにまとめたもの。数値の出典・時点・注記は各ページの「出典・注記」を参照。引用時は各ページURLを出典として示してください。`,
   '',
   `最終生成: ${today}`,
   '',

@@ -29,13 +29,27 @@ iwate-data（岩手33市町村の統計サイト）を複製して、宮城35市
   - KNOWN_GAP：秘匿なしでも元統計で合わない2セルを (市町村計, 県値) の固定値で持つ（env 2017 gomi_total 837307/840570、farm 2009 abandoned 9722/9720）。値は補正していない
   - SOURCES の歯科・経済センサス・住基の注記を宮城で実際に使った表・基準日に合わせた
 
+- 表記・構成の宮城化（2026-12-07）：
+  - SITE＝みやぎデータ / https://miyagi-data.com。「岩手県」「33市町村」→「宮城県」「35市町村」。運営会社の所在地「（岩手県盛岡市）」は事実なので残す
+  - 削除分野（crime/kaigo/iryou/haikou/shofuku/jiko/houjin/hoiku/ai/web/mcp）の参照を lib/data.ts・lib/csv.ts・lib/nav.ts・トップ・市町村まとめ・sitemap・フッター・build_xlsx・build_llms・update.sh から削除
+  - 姉妹メディア（マチシカ岩手版・おくり・実家じまい岩手版・塗装の相場帳・HomyHome）への案内を外した。data/local-links.json は {}（宮城版の姉妹ページが出来たらここに slug→URL を足す。LocalMedia は空なら出ない）
+  - 岩手固有の注記（藤沢町・滝沢村・川井村の合併、盛岡→矢巾の病床移動、県計とのずれ幅）を宮城の検算結果に置き換え。旧自治体の注記は lib/data.ts の legacyNote()（富谷町04423・本吉町04604）に一本化
+  - 地図：scripts/build_map.py が仙台市5区を融合して 04100 の1つの輪郭にする（区境の共有辺を消す）。仙台湾沿いのラベル位置を ADJ で調整。build_neighbors.py も区→04100
+  - OGP画像・アイコンを「宮」で作り直し（Pillow＋Noto Sans JP。岩手版と同じレイアウト）
+  - public/files/miyagi-data.xlsx を生成（npm run build → npm run xlsx → npm run build の順）
+  - 岩手版から引き継いだ表示不具合を2つ直した：地図ラベルにリンク下線が出ていた（globals.css）／棒グラフでマイナス値（社会増減）が描けず数値と名前が重なっていた（Chart.tsx の BarChart をゼロ基準に）
+- `npm run build` 成功（sitemap 1149ページ）、`npm run links` リンク切れ0、PC(1366)・スマホ(390)でスクショ確認済み
+- 既知・未対応：全ページのコンソールに React #418（ハイドレーション不一致）。iwate-data.com 本番でも同じく出ている既存の問題で、表示には影響なし
+
 ## 次にやること（順番）
-1. ~~未変換の raw を作る~~ 済み（上記）
-2. ~~build_data.py を通す~~ 済み（上記）
-3. lib/data.ts・lib/csv.ts・lib/nav.ts・app/** の「岩手」「33」「盛岡」などの表記と、削除した分野への参照を宮城向けに直す（grep -rn "岩手\|33市町村\|盛岡" app components lib）。SITE（名前・URL＝https://miyagi-data.com）も
-4. scripts/build_map.py・build_neighbors.py を raw/miyagi_map.geojson に差し替え（0410x→04100）
-5. `npm ci && npm run build && npm run links`、スクショでPC/スマホ確認
-6. beakoda/miyagi-data に push → Cloudflare Pages に接続 → ドメイン miyagi-data.com（取得は小田島さん）
+1. ~~未変換の raw を作る~~ 済み
+2. ~~build_data.py を通す~~ 済み
+3. ~~表記の宮城化~~ 済み
+4. ~~地図・隣接を miyagi_map.geojson に~~ 済み
+5. ~~build / links / スクショ~~ 済み
+6. 公開：beakoda/miyagi-data リポジトリ（private で作成済みなら main に push 済み）→ Cloudflare Pages に GitHub 連携でプロジェクト作成（ビルドコマンド `npm run build`、出力 `out`、NODE 20）→ ドメイン miyagi-data.com（取得は小田島さん）
+   - 注意：functions/_middleware.js は *.pages.dev を miyagi-data.com へ 301 で飛ばす。ドメインを付ける前に Pages を公開すると pages.dev が存在しないドメインに飛ぶので、**ドメイン取得→カスタムドメイン設定を先に**やる（確認だけならブランチのプレビュー URL は飛ばない）
+   - 月次更新（scripts/update.sh を n8n から呼ぶ）を宮城でも回すなら、宮城用の e-Stat appId を ESTAT_APP_ID で渡す。住基人口（population）は e-Stat API に無いので update.sh では更新されない（毎年7月ごろ公開の Excel を scripts/import_population_mg.py で手で取り込む）
 
 ## SSDS 変換コード（raw/_src/ssds_*.json → raw/ssds/*.csv）
 ```python

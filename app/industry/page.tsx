@@ -4,8 +4,8 @@ import { INDUSTRIES, PREF, econAt, fmt, fmtSigned, pct } from '@/lib/data';
 import { BarChart } from '@/components/Chart';
 import { Breadcrumb, SourceBox, CiteBox, DatasetJsonLd } from '@/components/Shell';
 
-const TITLE = '岩手県の産業別 事業所数・従業者数・売上（2021年経済センサス）';
-export const metadata: Metadata = { title: TITLE, description: `岩手県の民営事業所は${fmt(econAt(PREF.code, 'AR')!['2021'].estab)}事業所、従業者${fmt(econAt(PREF.code, 'AR')!['2021'].workers)}人（2021年）。産業大分類別の事業所数・従業者数・売上金額と2016年からの増減、市町村別ランキングへの入口。`, alternates: { canonical: '/industry/' } };
+const TITLE = '宮城県の産業別 事業所数・従業者数・売上（2021年経済センサス）';
+export const metadata: Metadata = { title: TITLE, description: `宮城県の民営事業所は${fmt(econAt(PREF.code, 'AR')!['2021'].estab)}事業所、従業者${fmt(econAt(PREF.code, 'AR')!['2021'].workers)}人（2021年）。産業大分類別の事業所数・従業者数・売上金額と2016年からの増減、市町村別ランキングへの入口。`, alternates: { canonical: '/industry/' } };
 
 export default function Page() {
   const inds = INDUSTRIES.filter(i => i.code !== 'AR');
@@ -17,9 +17,9 @@ export default function Page() {
   return (
     <>
       <Breadcrumb items={[{ name: '産業・事業所' }]} />
-      <DatasetJsonLd name={TITLE} description={metadata.description as string} path="/industry/" keywords={['岩手県', '事業所数', '従業者数', '産業別', '経済センサス', '売上']} temporal="2016/2021" sourceKeys={['econ2021', 'econ2016']} />
+      <DatasetJsonLd name={TITLE} description={metadata.description as string} path="/industry/" keywords={['宮城県', '事業所数', '従業者数', '産業別', '経済センサス', '売上']} temporal="2016/2021" sourceKeys={['econ2021', 'econ2016']} />
       <h1>{TITLE}</h1>
-      <p className="key-fact">岩手県の民営事業所は<strong>{fmt(all['2021'].estab)}事業所</strong>、従業者<strong>{fmt(all['2021'].workers)}人</strong>（2021年6月1日）。2016年比で事業所は{fmtSigned(pct(all['2021'].estab, all['2016']!.estab), '%')}、従業者は{fmtSigned(pct(all['2021'].workers, all['2016']!.workers), '%')}。事業所数が最も多い産業は{top.i.name}（{fmt(top.e21.estab)}事業所、全体の{Math.round(top.e21.estab! / all['2021'].estab! * 100)}%）。</p>
+      <p className="key-fact">宮城県の民営事業所は<strong>{fmt(all['2021'].estab)}事業所</strong>、従業者<strong>{fmt(all['2021'].workers)}人</strong>（2021年6月1日）。2016年比で事業所は{fmtSigned(pct(all['2021'].estab, all['2016']!.estab), '%')}、従業者は{fmtSigned(pct(all['2021'].workers, all['2016']!.workers), '%')}。事業所数が最も多い産業は{top.i.name}（{fmt(top.e21.estab)}事業所、全体の{Math.round(top.e21.estab! / all['2021'].estab! * 100)}%）。</p>
       <BarChart title="産業大分類別 事業所数（2021年）" items={byEstab.map(r => ({ label: r.i.code + ' ' + r.i.name.slice(0, 8), value: r.e21.estab }))} unit="" />
       <BarChart title="産業大分類別 従業者数（2021年、人）" items={byWorkers.map(r => ({ label: r.i.code + ' ' + r.i.name.slice(0, 8), value: r.e21.workers }))} unit="" />
       <div className="table-wrap">
@@ -33,7 +33,7 @@ export default function Page() {
       </div>
       <h2>業種別の市町村ランキング</h2>
       <ul className="grid-links">{inds.map(i => <li key={i.code}><Link href={`/industry/${i.slug}/`}>{i.code} {i.name}<small>{fmt(econAt(PREF.code, i.code)!['2021'].estab)}事業所・{fmt(econAt(PREF.code, i.code)!['2021'].workers)}人</small></Link></li>)}</ul>
-      <CiteBox title={TITLE} path="/industry/" sentence={`岩手県の民営事業所数は2021年6月1日時点で${fmt(all['2021'].estab)}事業所（2016年比${fmtSigned(pct(all['2021'].estab, all['2016']!.estab), '%')}）、従業者数は${fmt(all['2021'].workers)}人（総務省・経済産業省「経済センサス‐活動調査」）。`} />
+      <CiteBox title={TITLE} path="/industry/" sentence={`宮城県の民営事業所数は2021年6月1日時点で${fmt(all['2021'].estab)}事業所（2016年比${fmtSigned(pct(all['2021'].estab, all['2016']!.estab), '%')}）、従業者数は${fmt(all['2021'].workers)}人（総務省・経済産業省「経済センサス‐活動調査」）。`} />
       <SourceBox keys={['econ2021', 'econ2016']} extra={['2016年と2021年で産業分類の一部（G1/G2等の細区分）は表記が異なるが、大分類の比較には影響しない。', '売上（収入）金額は「必要な事項の数値が得られた事業所」の集計で、事業所数・従業者数とは集計対象が異なる場合がある。']} />
     </>
   );

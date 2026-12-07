@@ -6,7 +6,7 @@ import { NAV_GROUPS, USE_LINKS } from '@/lib/nav';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
-  title: { default: `${SITE.name} — 岩手県 市町村×業種の統計データ`, template: `%s | ${SITE.name}` },
+  title: { default: `${SITE.name} — 宮城県 市町村×業種の統計データ`, template: `%s | ${SITE.name}` },
   description: SITE.description,
   openGraph: { siteName: SITE.name, locale: 'ja_JP', type: 'website' },
   twitter: { card: 'summary_large_image' },
@@ -20,7 +20,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a className="skip" href="#main">本文へ移動</a>
         <header className="site-header">
           <div className="container">
-            <Link href="/" className="brand"><span className="brand-mark" aria-hidden="true">岩</span><span className="brand-text">{SITE.name}<span className="brand-sub">岩手県33市町村の統計</span></span></Link>
+            <Link href="/" className="brand"><span className="brand-mark" aria-hidden="true">宮</span><span className="brand-text">{SITE.name}<span className="brand-sub">宮城県35市町村の統計</span></span></Link>
             <nav className="gnav" aria-label="主要ナビゲーション">
               <details className="menu">
                 <summary>分野で探す</summary>
@@ -47,9 +47,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <div className="footer-grid">
               <div className="footer-about">
                 <p className="footer-brand">{SITE.name}</p>
-                <p>政府統計（e-Stat）と岩手県内の公開データを、33市町村の粒度で再集計して公開しています。</p>
+                <p>政府統計（e-Stat）を、宮城県35市町村の粒度で再集計して公開しています。</p>
                 <p>図表・数値は出典明記のうえ自由に利用できます（CC BY 4.0）。原データの著作権は各統計の作成機関に帰属します。</p>
-                <p><Link href="/data/">一括ダウンロード</Link>・<Link href="/mcp/">MCPサーバー</Link>・<a href="/llms.txt">llms.txt</a></p>
+                <p><Link href="/data/">一括ダウンロード</Link>・<a href="/llms.txt">llms.txt</a></p>
               </div>
               {NAV_GROUPS.map(g => (
                 <div key={g.id}>

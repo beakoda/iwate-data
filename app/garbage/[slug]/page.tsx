@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { MUNIS, muniBySlug, envAt, envSeries, envPrefAt, envPrefPerDay, fmt, fmtSigned, pct, rank, ENV_YEARS, LATEST_ENV, FIRST_ENV } from '@/lib/data';
+import { MUNIS, muniBySlug, envAt, envSeries, envPrefAt, envPrefPerDay, fmt, fmtSigned, pct, rank, ENV_YEARS, LATEST_ENV, FIRST_ENV, legacyNote } from '@/lib/data';
 import { LineChart } from '@/components/Chart';
 import { Breadcrumb, SourceBox, CiteBox, DatasetJsonLd, MuniStrip, Tools, LocalMedia, Nearby } from '@/components/Shell';
 
@@ -10,7 +10,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params; const m = muniBySlug(slug)!; const r = envAt(m.code, LATEST_ENV)!;
   return {
     title: `${m.name}のごみ排出量・リサイクル率の推移（${FIRST_ENV}〜${LATEST_ENV}年度）`,
-    description: `${m.name}（岩手県）のごみ総排出量は${LATEST_ENV}年度に${fmt(r.gomi_total)}t、1人1日当たり${fmt(r.gomi_per_day)}g、リサイクル率${fmt(r.recycle_rate)}%。県内33市町村の順位つきで一般廃棄物処理事業実態調査から集計。`,
+    description: `${m.name}（宮城県）のごみ総排出量は${LATEST_ENV}年度に${fmt(r.gomi_total)}t、1人1日当たり${fmt(r.gomi_per_day)}g、リサイクル率${fmt(r.recycle_rate)}%。県内35市町村の順位つきで一般廃棄物処理事業実態調査から集計。`,
     alternates: { canonical: `/garbage/${m.slug}/` },
   };
 }
@@ -24,18 +24,18 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const me = rows.find(x => x.m.code === m.code)!;
   const prefPerDay = envPrefPerDay(LATEST_ENV);
   const title = `${m.name}のごみ排出量・リサイクル率の推移（${FIRST_ENV}〜${LATEST_ENV}年度）`;
-  const sentence = `${m.name}のごみ総排出量は${LATEST_ENV}年度に${fmt(r.gomi_total)}tで、1人1日当たり${fmt(r.gomi_per_day)}g（岩手県内33市町村中${rP.get(me) ?? '—'}位、県平均${fmt(prefPerDay)}g）。リサイクル率は${fmt(r.recycle_rate)}%で県内${rR.get(me) ?? '—'}位、${FIRST_ENV}年度（${fmt(r0.recycle_rate)}%）から${fmtSigned(Math.round(((r.recycle_rate ?? 0) - (r0.recycle_rate ?? 0)) * 10) / 10, 'ポイント')}。`;
+  const sentence = `${m.name}のごみ総排出量は${LATEST_ENV}年度に${fmt(r.gomi_total)}tで、1人1日当たり${fmt(r.gomi_per_day)}g（宮城県内35市町村中${rP.get(me) ?? '—'}位、県平均${fmt(prefPerDay)}g）。リサイクル率は${fmt(r.recycle_rate)}%で県内${rR.get(me) ?? '—'}位、${FIRST_ENV}年度（${fmt(r0.recycle_rate)}%）から${fmtSigned(Math.round(((r.recycle_rate ?? 0) - (r0.recycle_rate ?? 0)) * 10) / 10, 'ポイント')}。`;
   const merged = [...new Set(s.flatMap(x => x.merged || []))];
   return (
     <>
       <Breadcrumb items={[{ name: 'ごみ・生活インフラ', href: '/garbage/' }, { name: m.name }]} />
       <DatasetJsonLd name={title} description={sentence} path={`/garbage/${m.slug}/`}
-        keywords={[m.name, 'ごみ排出量', 'リサイクル率', '最終処分量', '水洗化率', '一般廃棄物', '岩手県']} temporal={`${FIRST_ENV}/${LATEST_ENV}`} sourceKeys={['env']} />
+        keywords={[m.name, 'ごみ排出量', 'リサイクル率', '最終処分量', '水洗化率', '一般廃棄物', '宮城県']} temporal={`${FIRST_ENV}/${LATEST_ENV}`} sourceKeys={['env']} />
       <h1>{title}</h1>
       <MuniStrip family="garbage" current={m.code} />
       <p className="key-fact">
         {m.name}のごみ総排出量は{LATEST_ENV}年度に<strong>{fmt(r.gomi_total)}t</strong>（{FIRST_ENV}年度比{fmtSigned(pct(r.gomi_total, r0.gomi_total), '%')}）。
-        1人1日当たり<strong>{fmt(r.gomi_per_day)}g</strong>で岩手県内<strong>{rP.get(me) ?? '—'}位</strong>（県平均{fmt(prefPerDay)}g）、リサイクル率は<strong>{fmt(r.recycle_rate)}%</strong>で県内{rR.get(me) ?? '—'}位。
+        1人1日当たり<strong>{fmt(r.gomi_per_day)}g</strong>で宮城県内<strong>{rP.get(me) ?? '—'}位</strong>（県平均{fmt(prefPerDay)}g）、リサイクル率は<strong>{fmt(r.recycle_rate)}%</strong>で県内{rR.get(me) ?? '—'}位。
       </p>
       <div className="stats">
         <div className="stat"><div className="stat-label">ごみ総排出量（{LATEST_ENV}年度）</div><div className="stat-value">{fmt(r.gomi_total)}</div><div className="stat-sub">t・県内 {rT.get(me) ?? '—'}位</div></div>
@@ -80,8 +80,8 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       <SourceBox keys={['env']} extra={[
         '「ごみ総排出量」は計画収集量＋直接搬入量＋自家処理量＋集団回収量。年度の値。',
         '1人1日当たり排出量・リサイクル率・水洗化率は市町村ごとの公表値をそのまま掲載している。',
-        '比較に用いた「県平均」の1人1日当たりは、33市町村の総排出量を計画収集人口で割った本サイトの計算値（公表値の人口加重平均とは数g程度ずれる）。',
-        ...(merged.length ? [`合併前の${merged.join('・')}の値を合算している（率は合算できないため、合併年をまたぐ年は空欄になることがある）。`] : []),
+        '比較に用いた「県平均」の1人1日当たりは、35市町村の総排出量を計画収集人口で割った本サイトの計算値（公表値の人口加重平均とは数g程度ずれる）。',
+        ...legacyNote(merged),
       ]} />
     </>
   );

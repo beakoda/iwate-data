@@ -5,14 +5,6 @@ import {
   buildAt, BUILD_YEARS, vitalAt, VITAL_YEARS, houseAt, HOUSE_YEARS, medAt, MED_YEARS,
   welAt, WEL_YEARS, envAt, ENV_YEARS, econAt2, ECON_YEARS, schoolAt, SCHOOL_YEARS,
   joblessAt, JOBLESS_YEARS, eduAt, EDU_YEARS, farmAt, FARM_YEARS,
-  crimeAt, CRIME_YEARS,
-  trafficAt, TRAFFIC_YEARS,
-  houjinAt, houjinNewAt, houjinClosedAt, HOUJIN_KINDS, HOUJIN_YEARS, HOUJIN_ASOF,
-  hoikuAt, HOIKU_ASOF,
-  kaigoAt, KAIGO_SNAPS, KAIGO_SERVICES,
-  iryouAt, IRYOU_TYPES, IRYOU_ASOF,
-  shofukuAt, SHOFUKU_SERVICES, SHOFUKU_ASOF,
-  schoolCodeAt, SCHOOL_KINDS, SCHOOL_ASOF,
 } from '@/lib/data';
 
 type Col = [key: string, label: string];
@@ -41,69 +33,6 @@ export const FAMILIES: Record<string, Family> = {
     cols: [['hospitals', '病院数'], ['gen_hospitals', '一般病院数'], ['clinics', '一般診療所数'], ['dental_clinics', '歯科診療所数'], ['hosp_beds', '病院病床数'], ['clinic_beds', '一般診療所病床数'], ['doctors', '医師数'], ['dentists', '歯科医師数'], ['pharmacists', '薬剤師数']] },
   welfare: { label: '介護施設・国保', years: WEL_YEARS, at: welAt,
     cols: [['tokuyo', '特別養護老人ホーム数'], ['tokuyo_cap', '特養定員'], ['yuryo', '有料老人ホーム数'], ['yuryo_cap', '有料定員'], ['kokuho', '国民健康保険被保険者数']] },
-  shofuku: { label: '障害福祉サービス事業所', years: [Number(SHOFUKU_ASOF.slice(0, 4))], yearLabel: '年',
-    at: (code: string) => {
-      const row: Record<string, any> = { 時点: SHOFUKU_ASOF };
-      for (const t of SHOFUKU_SERVICES) {
-        const c = shofukuAt(code, t);
-        row[t] = c?.offices ?? 0; row[t + '_HP公表'] = c?.with_url ?? 0;
-      }
-      const all = shofukuAt(code);
-      row['合計'] = all?.offices ?? 0; row['合計_HP公表'] = all?.with_url ?? 0;
-      return row;
-    },
-    cols: [['時点', '時点'], ...SHOFUKU_SERVICES.flatMap(t => [[t, t] as [string, string], [t + '_HP公表', t + '_HP公表'] as [string, string]]), ['合計', '合計'], ['合計_HP公表', '合計_HP公表']] },
-  school_code: { label: '学校（学校コード・現存校）', years: [Number(SCHOOL_ASOF.slice(0, 4))], yearLabel: '年',
-    at: (code: string) => {
-      const row: Record<string, any> = { 時点: SCHOOL_ASOF };
-      for (const k of SCHOOL_KINDS) row[k] = schoolCodeAt(code, k);
-      row['合計'] = schoolCodeAt(code);
-      return row;
-    },
-    cols: [['時点', '時点'], ...SCHOOL_KINDS.map(k => [k, k] as [string, string]), ['合計', '合計']] },
-  iryou: { label: '医療機関・薬局（医療情報ネット）', years: [Number(IRYOU_ASOF.slice(0, 4))], yearLabel: '年',
-    at: (code: string) => {
-      const row: Record<string, any> = { 時点: IRYOU_ASOF };
-      for (const t of IRYOU_TYPES) {
-        const c = iryouAt(code, t);
-        row[t] = c?.facilities ?? 0; row[t + '_HP公表'] = c?.with_url ?? 0;
-      }
-      const all = iryouAt(code);
-      row['合計'] = all?.facilities ?? 0; row['合計_HP公表'] = all?.with_url ?? 0;
-      return row;
-    },
-    cols: [['時点', '時点'], ...IRYOU_TYPES.flatMap(t => [[t, t] as [string, string], [t + '_HP公表', t + '_HP公表'] as [string, string]]), ['合計', '合計'], ['合計_HP公表', '合計_HP公表']] },
-  kaigo: { label: '介護サービス事業所', years: KAIGO_SNAPS.map(s => Number(s.slice(0, 4))), yearLabel: '年',
-    at: (code: string, y: number) => {
-      const snap = KAIGO_SNAPS.find(s => Number(s.slice(0, 4)) === y); if (!snap) return undefined;
-      const row: Record<string, any> = { 時点: snap };
-      for (const s of KAIGO_SERVICES) {
-        const c = kaigoAt(code, snap, s);
-        row[s] = c?.offices ?? 0; row[s + '_定員'] = c?.capacity ?? 0;
-      }
-      row['合計'] = kaigoAt(code, snap)?.offices ?? 0;
-      return row;
-    },
-    cols: [['時点', '時点'], ...KAIGO_SERVICES.flatMap(s => [[s, s] as [string, string], [s + '_定員', s + '_定員'] as [string, string]]), ['合計', '合計（延べ）']] },
-  hoiku: { label: '保育所等の定員・待機児童', years: [Number(HOIKU_ASOF.slice(0, 4))], yearLabel: '年',
-    at: (code: string) => { const r = hoikuAt(code); return r ? { 時点: HOIKU_ASOF, ...r } : undefined; },
-    cols: [['時点', '時点'], ['capacity', '利用定員'], ['applicants', '申込者'], ['waiting', '待機児童'],
-      ['on_leave', '育児休業中'], ['specific_only', '特定園のみ希望'], ['job_paused', '求職活動休止']] },
-  houjin: { label: '法人数（法人番号公表サイト）', years: [Number(HOUJIN_ASOF.slice(0, 4))], yearLabel: '年',
-    at: (code: string) => {
-      const row: Record<string, any> = { 時点: HOUJIN_ASOF };
-      for (const k of HOUJIN_KINDS) row[k] = houjinAt(code, k);
-      row['合計'] = houjinAt(code);
-      for (const y of HOUJIN_YEARS) row['新規' + y] = houjinNewAt(code, y);
-      row['閉鎖累計'] = houjinClosedAt(code);
-      return row;
-    },
-    cols: [['時点', '時点'], ...HOUJIN_KINDS.map(k => [k, k] as [string, string]), ['合計', '合計'],
-      ...HOUJIN_YEARS.map(y => ['新規' + y, '新規指定' + y] as [string, string]), ['閉鎖累計', '閉鎖累計']] },
-  jiko: { label: '交通事故（警察庁）', years: TRAFFIC_YEARS, at: trafficAt,
-    cols: [['accidents', '人身事故件数'], ['fatal_accidents', '死亡事故件数'], ['deaths', '死者数'], ['injuries', '負傷者数']] },
-  crime: { label: '街頭犯罪（岩手県警）', years: CRIME_YEARS, at: crimeAt,
-    cols: [['ひったくり', 'ひったくり'], ['オートバイ盗', 'オートバイ盗'], ['自動販売機ねらい', '自動販売機ねらい'], ['自動車盗', '自動車盗'], ['自転車盗', '自転車盗'], ['車上ねらい', '車上ねらい'], ['部品ねらい', '部品ねらい'], ['total', '7手口合計']] },
   garbage: { label: 'ごみ', years: ENV_YEARS, at: envAt, yearLabel: '年度',
     cols: [['gomi_collect_pop', '計画収集人口'], ['gomi_total', 'ごみ総排出量t'], ['gomi_per_day', '1人1日当たりg'], ['recycle_rate', 'リサイクル率%'], ['landfill', '最終処分量t'], ['flush_rate', '水洗化率%'], ['nonflush_pop', '非水洗化人口']] },
   economy: { label: '所得・製造業・耕地', years: ECON_YEARS, at: econAt2,

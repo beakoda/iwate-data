@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { MUNIS, muniBySlug, vitalAt, vitalSeries, vitalPrefAt, popAt, naturalChange, socialChange, fmt, fmtSigned, pct, rank, VITAL_YEARS, LATEST_VITAL, FIRST_VITAL, FIRST_MIGR_YEAR } from '@/lib/data';
+import { MUNIS, muniBySlug, vitalAt, vitalSeries, vitalPrefAt, popAt, naturalChange, socialChange, fmt, fmtSigned, pct, rank, VITAL_YEARS, LATEST_VITAL, FIRST_VITAL, FIRST_MIGR_YEAR, legacyNote } from '@/lib/data';
 import { LineChart } from '@/components/Chart';
 import { Breadcrumb, SourceBox, CiteBox, DatasetJsonLd, MuniStrip, Tools, LocalMedia, Nearby } from '@/components/Shell';
 
@@ -10,7 +10,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params; const m = muniBySlug(slug)!; const v = vitalAt(m.code, LATEST_VITAL)!;
   return {
     title: `${m.name}の出生数・死亡数・婚姻・離婚の推移（${FIRST_VITAL}〜${LATEST_VITAL}年）`,
-    description: `${m.name}（岩手県）の出生数は${LATEST_VITAL}年に${fmt(v.births)}人、死亡数は${fmt(v.deaths)}人、自然増減は${fmtSigned(naturalChange(v))}人。婚姻・離婚件数、人口千人当たり、県内33市町村の順位を人口動態調査から集計。`,
+    description: `${m.name}（宮城県）の出生数は${LATEST_VITAL}年に${fmt(v.births)}人、死亡数は${fmt(v.deaths)}人、自然増減は${fmtSigned(naturalChange(v))}人。婚姻・離婚件数、人口千人当たり、県内35市町村の順位を人口動態調査から集計。`,
     alternates: { canonical: `/vital/${m.slug}/` },
   };
 }
@@ -32,18 +32,18 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const cumNat = s.reduce((a, r) => a + (naturalChange(r) ?? 0), 0);
   const birthK = pop && v.births != null ? Math.round((v.births / pop) * 1000 * 10) / 10 : null;
   const title = `${m.name}の出生数・死亡数・婚姻・離婚の推移（${FIRST_VITAL}〜${LATEST_VITAL}年）`;
-  const sentence = `${m.name}の出生数は${LATEST_VITAL}年に${fmt(v.births)}人、死亡数は${fmt(v.deaths)}人で、自然増減は${fmtSigned(nat)}人。岩手県内33市町村中${rB.get(me) ?? '—'}位（出生数）で、${FIRST_VITAL}年からの14年間の自然減の累計は${fmt(Math.abs(cumNat))}人。`;
+  const sentence = `${m.name}の出生数は${LATEST_VITAL}年に${fmt(v.births)}人、死亡数は${fmt(v.deaths)}人で、自然増減は${fmtSigned(nat)}人。宮城県内35市町村中${rB.get(me) ?? '—'}位（出生数）で、${FIRST_VITAL}年からの14年間の自然減の累計は${fmt(Math.abs(cumNat))}人。`;
   const merged = [...new Set(s.flatMap(r => r.merged || []))];
   return (
     <>
       <Breadcrumb items={[{ name: '出生・死亡・婚姻・離婚', href: '/vital/' }, { name: m.name }]} />
       <DatasetJsonLd name={title} description={sentence} path={`/vital/${m.slug}/`}
-        keywords={[m.name, '出生数', '死亡数', '自然増減', '婚姻件数', '離婚件数', '人口動態', '岩手県']} temporal={`${FIRST_VITAL}/${LATEST_VITAL}`} sourceKeys={['vital']} />
+        keywords={[m.name, '出生数', '死亡数', '自然増減', '婚姻件数', '離婚件数', '人口動態', '宮城県']} temporal={`${FIRST_VITAL}/${LATEST_VITAL}`} sourceKeys={['vital']} />
       <h1>{title}</h1>
       <MuniStrip family="vital" current={m.code} />
       <p className="key-fact">
         {m.name}の出生数は{LATEST_VITAL}年に<strong>{fmt(v.births)}人</strong>（前年比{fmtSigned(pct(v.births, vp.births), '%')}）、死亡数は<strong>{fmt(v.deaths)}人</strong>で、自然増減は<strong>{fmtSigned(nat)}人</strong>。
-        岩手県内<strong>{rB.get(me) ?? '—'}位</strong>（県全体{fmt(pref.births)}人の{pref.births ? Math.round((v.births ?? 0) / pref.births * 1000) / 10 : '—'}%）。
+        宮城県内<strong>{rB.get(me) ?? '—'}位</strong>（県全体{fmt(pref.births)}人の{pref.births ? Math.round((v.births ?? 0) / pref.births * 1000) / 10 : '—'}%）。
         {FIRST_VITAL}年（{fmt(v0.births)}人）からの14年間の自然減の累計は{fmt(Math.abs(cumNat))}人。
       </p>
       <div className="stats">
@@ -93,7 +93,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         '出生数・死亡数・婚姻件数・離婚件数は人口動態調査（各年1〜12月）。住民基本台帳の出生・死亡（/population/）とは定義も集計期間も異なるため、直接比較しない。',
         '2011年の沿岸市町村の死亡数には東日本大震災による死亡が含まれる。',
         `転入者数・転出者数は${FIRST_MIGR_YEAR}年以降のみ収録。県内の市町村間移動を含む。`,
-        ...(merged.length ? [`合併前の${merged.join('・')}の値を合算している。`] : []),
+        ...legacyNote(merged),
       ]} />
     </>
   );
