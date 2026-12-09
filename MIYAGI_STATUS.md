@@ -47,7 +47,12 @@ iwate-data（岩手33市町村の統計サイト）を複製して、宮城35市
 3. ~~表記の宮城化~~ 済み
 4. ~~地図・隣接を miyagi_map.geojson に~~ 済み
 5. ~~build / links / スクショ~~ 済み
-6. 公開：beakoda/miyagi-data（2026-12-07 に private で作成し、miyagi-site を main として push 済み。以後はこちらが正本）→ Cloudflare Pages に GitHub 連携でプロジェクト作成（ビルドコマンド `npm run build`、出力 `out`、NODE 20）→ ドメイン miyagi-data.com（2026-12-09 XServerドメインで取得済み・期限 2027-12-09・カード自動更新。NS は仮で XServerドメイン。次は Cloudflare にゾーン追加→割り当てNSを Xドメインに設定→Pages にカスタムドメイン）
+6. ~~公開~~ 済み（2026-12-09）：https://miyagi-data.com 本番公開
+   - GitHub beakoda/miyagi-data（private）main → Cloudflare Pages プロジェクト miyagi-data（GitHub 連携・push で自動デプロイ、ビルド `npm run build`／出力 `out`、環境変数 NEXT_PUBLIC_SITE_URL=https://miyagi-data.com、compat 2026-09-05。設定は iwate-data と同じ）
+   - ドメイン：XServerドメインで取得（期限 2027-12-09・カード自動更新）。NS は Cloudflare（mimi / noah.ns.cloudflare.com）。ゾーン miyagi-data.com（Free）
+   - DNS：apex・www とも CNAME → miyagi-data.pages.dev（proxied）、メール不使用の null MX と SPF -all。Always Use HTTPS on。www→apex は動的リダイレクトルール（iwate と同じテンプレート）
+   - 確認済み：apex 200／www・http・miyagi-data.pages.dev は 301 で https://miyagi-data.com/ へ。sitemap・robots・llms.txt・xlsx も 200
+   - 未対応（必要なら）：Google Search Console への登録とサイトマップ送信（iwate は TXT の google-site-verification で認証）、月次更新（update.sh）の n8n 登録
    - 注意：functions/_middleware.js は *.pages.dev を miyagi-data.com へ 301 で飛ばす。ドメインを付ける前に Pages を公開すると pages.dev が存在しないドメインに飛ぶので、**ドメイン取得→カスタムドメイン設定を先に**やる（確認だけならブランチのプレビュー URL は飛ばない）
    - 月次更新（scripts/update.sh を n8n から呼ぶ）を宮城でも回すなら、宮城用の e-Stat appId を ESTAT_APP_ID で渡す。住基人口（population）は e-Stat API に無いので update.sh では更新されない（毎年7月ごろ公開の Excel を scripts/import_population_mg.py で手で取り込む）
 
