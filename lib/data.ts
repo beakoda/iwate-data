@@ -13,6 +13,7 @@ export const SITE = {
   url: process.env.NEXT_PUBLIC_SITE_URL || 'https://miyagi-data.com',
   publisher: 'ビークプロモーション株式会社',
   publisherUrl: 'https://beak-promo.jp/',
+  footerUrl: 'https://sendai.beak-promo.jp/',  // フッターの運営リンクは仙台向けページへ（問い合わせ・構造化データは本社のまま）
   description: '宮城県35市町村の公開統計を、市町村×業種の粒度で整理して公開するデータサイト。政府統計（e-Stat）を出典つきで再集計し、CSV・Excelで配布。',
 };
 
