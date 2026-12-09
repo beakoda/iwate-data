@@ -47,7 +47,7 @@ iwate-data（岩手33市町村の統計サイト）を複製して、宮城35市
 3. ~~表記の宮城化~~ 済み
 4. ~~地図・隣接を miyagi_map.geojson に~~ 済み
 5. ~~build / links / スクショ~~ 済み
-6. 公開：beakoda/miyagi-data（2026-12-07 に private で作成し、miyagi-site を main として push 済み。以後はこちらが正本）→ Cloudflare Pages に GitHub 連携でプロジェクト作成（ビルドコマンド `npm run build`、出力 `out`、NODE 20）→ ドメイン miyagi-data.com（取得は小田島さん）
+6. 公開：beakoda/miyagi-data（2026-12-07 に private で作成し、miyagi-site を main として push 済み。以後はこちらが正本）→ Cloudflare Pages に GitHub 連携でプロジェクト作成（ビルドコマンド `npm run build`、出力 `out`、NODE 20）→ ドメイン miyagi-data.com（2026-12-09 XServerドメインで取得済み・期限 2027-12-09・カード自動更新。NS は仮で XServerドメイン。次は Cloudflare にゾーン追加→割り当てNSを Xドメインに設定→Pages にカスタムドメイン）
    - 注意：functions/_middleware.js は *.pages.dev を miyagi-data.com へ 301 で飛ばす。ドメインを付ける前に Pages を公開すると pages.dev が存在しないドメインに飛ぶので、**ドメイン取得→カスタムドメイン設定を先に**やる（確認だけならブランチのプレビュー URL は飛ばない）
    - 月次更新（scripts/update.sh を n8n から呼ぶ）を宮城でも回すなら、宮城用の e-Stat appId を ESTAT_APP_ID で渡す。住基人口（population）は e-Stat API に無いので update.sh では更新されない（毎年7月ごろ公開の Excel を scripts/import_population_mg.py で手で取り込む）
 
