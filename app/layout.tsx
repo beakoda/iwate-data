@@ -58,7 +58,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 </div>
               ))}
             </div>
-            <p className="footer-bottom">運営: <a href={SITE.footerUrl}>{SITE.publisher}</a>（岩手県盛岡市）</p>
+            <p className="footer-bottom">運営: <a href={SITE.footerUrl}>{SITE.publisher}</a>（宮城県仙台市）</p>
           </div>
         </footer>
       </body>

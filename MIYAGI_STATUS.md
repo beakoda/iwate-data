@@ -30,7 +30,7 @@ iwate-data（岩手33市町村の統計サイト）を複製して、宮城35市
   - SOURCES の歯科・経済センサス・住基の注記を宮城で実際に使った表・基準日に合わせた
 
 - 表記・構成の宮城化（2026-12-07）：
-  - SITE＝みやぎデータ / https://miyagi-data.com。「岩手県」「33市町村」→「宮城県」「35市町村」。運営会社の所在地「（岩手県盛岡市）」は事実なので残す
+  - SITE＝みやぎデータ / https://miyagi-data.com。「岩手県」「33市町村」→「宮城県」「35市町村」。運営会社の表記は「（宮城県仙台市）」、フッターのリンクは https://sendai.beak-promo.jp/（2026-12-09 小田島さん指示）
   - 削除分野（crime/kaigo/iryou/haikou/shofuku/jiko/houjin/hoiku/ai/web/mcp）の参照を lib/data.ts・lib/csv.ts・lib/nav.ts・トップ・市町村まとめ・sitemap・フッター・build_xlsx・build_llms・update.sh から削除
   - 姉妹メディア（マチシカ岩手版・おくり・実家じまい岩手版・塗装の相場帳・HomyHome）への案内を外した。data/local-links.json は {}（宮城版の姉妹ページが出来たらここに slug→URL を足す。LocalMedia は空なら出ない）
   - 岩手固有の注記（藤沢町・滝沢村・川井村の合併、盛岡→矢巾の病床移動、県計とのずれ幅）を宮城の検算結果に置き換え。旧自治体の注記は lib/data.ts の legacyNote()（富谷町04423・本吉町04604）に一本化
