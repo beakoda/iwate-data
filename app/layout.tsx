@@ -59,6 +59,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               ))}
             </div>
             <p className="footer-bottom">運営: <a href={SITE.publisherUrl}>{SITE.publisher}</a>（岩手県盛岡市）</p>
+            <p className="footer-sister">姉妹サイト: <a href="https://miyagi-data.com/">みやぎデータ（宮城県35市町村の統計）</a></p>
           </div>
         </footer>
       </body>
