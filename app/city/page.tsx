@@ -56,7 +56,7 @@ export default function Page() {
     <>
       <Breadcrumb items={[{ name: '市町村別' }]} />
       <h1>{TITLE}</h1>
-      <p className="lead">14市・15町・4村の主要な数字を1つの表に並べました。市町村名から、産業・人口動態・医療・福祉など全分野をまとめた個別ページに進めます。各分野の細かい数字と時系列は、上のメニューの分野別ページと<Link href="/data/">一括ダウンロード</Link>にあります。</p>
+      <p className="lead">14市・15町・4村の主要な数字を1つの表に並べました。市町村名から、産業・人口動態・医療・福祉など全分野をまとめた個別ページに進めます。各分野の細かい数字と時系列は、上のメニューの分野別ページと<Link href="/data/">一括ダウンロード</Link>にあります。人口の推移と市町村別ランキングは<Link href="/population/">岩手県の人口</Link>にまとめています。</p>
       <div className="table-wrap">
         <table>
           <thead><tr><th>市町村</th>{COLS.map(([h]) => <th key={h}>{h}</th>)}</tr></thead>

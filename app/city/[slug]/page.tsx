@@ -8,7 +8,8 @@ export function generateStaticParams() { return MUNIS.map(m => ({ slug: m.slug }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params; const m = muniBySlug(slug)!;
-  const title = `${m.name}の人口は${fmt(popAt(m.code, LATEST_POP)!.total)}人（${LATEST_POP}年）｜事業所・産業・歯科診療所の統計まとめ`;
+  // 「◯◯ 人口」は /population/[slug]/ に集約する（ここが同じタイトルだと検索で食い合う）
+  const title = `${m.name}の統計データまとめ｜事業所・産業・医療・人口（岩手県）`;
   return { title, description: `${m.name}（岩手県）の人口${fmt(popAt(m.code, LATEST_POP)!.total)}人、民営事業所${fmt(econAt(m.code, 'AR')!['2021'].estab)}、歯科診療所${fmt(dentalAt(m.code, LATEST_DENTAL)!.dent)}施設。産業大分類別の事業所数・従業者数・売上、人口動態、医療施設を政府統計から一覧。`, alternates: { canonical: `/city/${m.slug}/` } };
 }
 
@@ -34,7 +35,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       <p className="lead">{m.gun ? `${m.gun}` : '岩手県'}{m.name}の公的統計を1ページに。各項目の詳細ページに推移グラフと年次表があります。</p>
       <p className="key-fact">{sentence}</p>
       <div className="stats">
-        <div className="stat"><div className="stat-label">人口（{LATEST_POP}年）</div><div className="stat-value">{fmt(p.total)}</div><div className="stat-sub">2013年比 {fmtSigned(pct(p.total, p0.total), '%')}・<Link href={`/population/${m.slug}/`}>推移</Link></div></div>
+        <div className="stat"><div className="stat-label">人口（{LATEST_POP}年）</div><div className="stat-value">{fmt(p.total)}</div><div className="stat-sub">2013年比 {fmtSigned(pct(p.total, p0.total), '%')}・<Link href={`/population/${m.slug}/`}>{m.name}の人口の推移</Link></div></div>
         <div className="stat"><div className="stat-label">世帯数</div><div className="stat-value">{fmt(p.households)}</div><div className="stat-sub">1世帯 {(p.total / p.households).toFixed(2)}人</div></div>
         <div className="stat"><div className="stat-label">民営事業所（2021年）</div><div className="stat-value">{fmt(all['2021'].estab)}</div><div className="stat-sub">2016年比 {fmtSigned(pct(all['2021'].estab, all['2016']?.estab), '%')}</div></div>
         <div className="stat"><div className="stat-label">従業者数（2021年）</div><div className="stat-value">{fmt(all['2021'].workers)}</div><div className="stat-sub">人口千人当たり {Math.round(all['2021'].workers! / popAt(m.code, 2021)!.total * 1000)}人</div></div>

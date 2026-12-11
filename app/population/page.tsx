@@ -5,7 +5,7 @@ import { LineChart, BarChart } from '@/components/Chart';
 import { Breadcrumb, SourceBox, CiteBox, DatasetJsonLd, MuniStrip, Tools } from '@/components/Shell';
 import { IwateMap } from '@/components/Map';
 
-const TITLE = `岩手県の人口・世帯数の推移と市町村別ランキング（2013〜${LATEST_POP}年）`;
+const TITLE = `岩手県の人口は${fmt(popAt(PREF.code, LATEST_POP)!.total)}人（${LATEST_POP}年）｜33市町村の人口ランキングと推移`;
 export const metadata: Metadata = { title: TITLE, description: `岩手県の人口は${LATEST_POP}年1月1日に${fmt(popAt(PREF.code, LATEST_POP)!.total)}人。33市町村の人口・世帯数・出生・死亡・転入・転出・増減率を住民基本台帳から集計。`, alternates: { canonical: '/population/' } };
 
 export default function Page() {
