@@ -478,3 +478,8 @@ Search Console（2026-11-08〜12-05）で、表示が多く順位6〜10位なの
 - `/vital/`：「岩手県の出生数は◯人（年）｜33市町村別の出生・死亡・婚姻・離婚」（「岩手県 出生数」）
 - `/school/`：「…児童生徒数ランキング（33市町村別、…）」（「岩手県 小学校 生徒数 ランキング」）
 数字は dataset 由来（タイトルに埋め込むだけで新しい値は作っていない）。2026-12-21 頃に同じ条件で再計測して効果を見る。
+
+## 2026-12-23 公式MCPレジストリへの掲載（Claude）
+
+- `public/.well-known/mcp-registry-auth` は公式 MCP Registry（registry.modelcontextprotocol.io）のドメイン所有確認用の公開鍵。消さない。掲載名は `com.iwate-data/statistics`
+- 秘密鍵はリポに入れていない。再掲載・更新のときは鍵を作り直してこのファイルを差し替えればよい（手順: https://modelcontextprotocol.io/registry/authentication の HTTP Authentication）
