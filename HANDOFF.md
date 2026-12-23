@@ -375,6 +375,10 @@ npx serve out    # 静的出力の確認
 3. ~~ドメイン取得 → NS変更 → Pages カスタムドメイン → `NEXT_PUBLIC_SITE_URL` 差し替え~~ **完了（2026-09-07）**: iwate-data.com。apex＋www を Pages に登録、www→apex は Redirect Rule で301、`NEXT_PUBLIC_SITE_URL=https://iwate-data.com` で再デプロイ済み
 4. ~~Google Search Console に登録、sitemap 送信~~ **完了（2026-09-07）**: ドメインプロパティ `sc-domain:iwate-data.com` を DNS TXT で所有権確認、`https://iwate-data.com/sitemap.xml` を送信して「成功しました / 検出 1,086 ページ」を確認。ここから90日計測
 
+**A-2. 登録・申請先の一覧（2026-12-23・運営者指示）**
+
+トップ下部に海外の一覧サイト19件へのバッジ／リンクを置いた（`data/directories.json`、描画は `app/page.tsx` の「登録・申請先のサイト一覧」）。無料掲載の条件がトップへの設置で、外すと掲載も止まるサイトが多い。「Featured on」等のバッジ画像は、掲載が決まったサイトだけ `img` に足す（未掲載のうちは文字リンク）。掲載を断られたサイトや使わないと決めたサイトは、このJSONから行を消す。
+
 **B. データ拡張（公開後）**
 
 5. ~~e-Stat API の appId 取得・fetch_estat.py 作成・VPS での月次自動化~~ **完了（2026-09-07）**: VPS に git/python3/node を導入、`/opt/iwate-data` に clone、`~/.iwate.env`（ESTAT_APP_ID）と SSH デプロイキーを設定、ホスト cron（毎月3日04:00）を登録。n8n は使わない。

@@ -1,3 +1,4 @@
+import DIRECTORIES from '@/data/directories.json';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { IwateMap } from '@/components/Map';
@@ -92,6 +93,16 @@ export default function Home() {
         <p className="note">経済センサス（2021年）の産業大分類。業種を選ぶと市町村ランキング、そこから市町村ごとのページへ進めます。</p>
         <ul className="chip-list">
           {INDUSTRIES.filter(i => i.code !== 'AR').map(i => <li key={i.code}><Link href={`/industry/${i.slug}/`}>{i.name}<span>{fmt(econAt(PREF.code, i.code)?.['2021']?.estab)}</span></Link></li>)}
+        </ul>
+      </section>
+
+      <section className="home-sec">
+        <h2>登録・申請先のサイト一覧</h2>
+        <p className="note">いわてデータを登録・申請している、サービスやツールの一覧サイトです。</p>
+        <ul className="dir-list">
+          {(DIRECTORIES as { name: string; url: string; img?: string }[]).map(d => (
+            <li key={d.url}><a href={d.url} target="_blank" rel="noopener">{d.img ? <img src={d.img} alt={d.name} height={40} loading="lazy" /> : d.name}</a></li>
+          ))}
         </ul>
       </section>
     </>
