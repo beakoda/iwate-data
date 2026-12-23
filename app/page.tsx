@@ -100,8 +100,8 @@ export default function Home() {
         <h2>登録・申請先のサイト一覧</h2>
         <p className="note">いわてデータを登録・申請している、サービスやツールの一覧サイトです。</p>
         <ul className="dir-list">
-          {(DIRECTORIES as { name: string; url: string; img?: string }[]).map(d => (
-            <li key={d.url}><a href={d.url} target="_blank" rel="noopener">{d.img ? <img src={d.img} alt={d.name} height={40} loading="lazy" /> : d.name}</a></li>
+          {(DIRECTORIES as { name: string; url: string; img?: string; w?: number }[]).map(d => (
+            <li key={d.url}><a href={d.url} target="_blank">{d.img ? <img src={d.img} alt={`Featured on ${d.name}`} width={d.w} height={40} /> : d.name}</a></li>
           ))}
         </ul>
       </section>
