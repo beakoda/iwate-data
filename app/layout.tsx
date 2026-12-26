@@ -62,6 +62,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <p className="footer-sister">姉妹サイト: <a href="https://miyagi-data.com/">みやぎデータ（宮城県35市町村の統計）</a></p>
           </div>
         </footer>
+        {/* アクセス解析（GA4）。中身は public/keisoku.js */}
+        <script defer src="/keisoku.js" data-id="G-EPP3GZH6XP" data-host="iwate-data.com" />
       </body>
     </html>
   );
