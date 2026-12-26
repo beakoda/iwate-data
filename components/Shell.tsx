@@ -139,7 +139,7 @@ export function DatasetJsonLd({ name, description, path, keywords, temporal, sou
     keywords, temporalCoverage: temporal, spatialCoverage: { '@type': 'Place', name: '岩手県' },
     license: 'https://creativecommons.org/licenses/by/4.0/', inLanguage: 'ja',
     creator: { '@type': 'Organization', name: SITE.publisher, url: SITE.publisherUrl },
-    isBasedOn: sourceKeys.map(k => ({ '@type': 'Dataset', name: SOURCES[k].name, url: SOURCES[k].url })),
+    isBasedOn: sourceKeys.map(k => ({ '@type': 'CreativeWork', name: SOURCES[k].name, url: SOURCES[k].url })),
     dateModified: GENERATED, isAccessibleForFree: true,
     ...(csv ? { distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: SITE.url + csv }] } : {}),
   };
