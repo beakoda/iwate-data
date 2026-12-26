@@ -30,8 +30,15 @@ export default function Page() {
       <IwateMap title={`人口の増減率（2013→${LATEST_POP}年、%）`} unit="%" decimals={1} family="population" values={rows.map(x => ({ code: x.m.code, value: x.chg ?? null }))} />
       <Tools family="population" slug="all" label="33市町村の全年データ" />
 
+      <h2>岩手県の人口推移（2013〜{LATEST_POP}年）</h2>
       <LineChart title={`岩手県の人口の推移（各年1月1日、2013〜${LATEST_POP}年）`} series={[{ label: '人口', points: s.map(x => ({ x: x.year, y: x.total })) }]} unit="人" />
       <LineChart title="出生数・死亡数・転入・転出（前年1年間）" series={[{ label: '出生', points: s.map(x => ({ x: x.year, y: x.births })) }, { label: '死亡', points: s.map(x => ({ x: x.year, y: x.deaths })) }, { label: '転入', points: s.map(x => ({ x: x.year, y: x.in })) }, { label: '転出', points: s.map(x => ({ x: x.year, y: x.out })) }]} unit="人" zero />
+      <div className="table-wrap">
+        <table>
+          <thead><tr><th>年（1月1日）</th><th>人口</th><th>前年からの増減</th><th>増減率</th><th>世帯数</th><th>出生</th><th>死亡</th><th>転入</th><th>転出</th></tr></thead>
+          <tbody>{s.map((x, i) => <tr key={x.year}><td>{x.year}年</td><td>{fmt(x.total)}</td><td className={i ? (x.total < s[i - 1].total ? 'neg' : 'pos') : ''}>{i ? fmtSigned(x.total - s[i - 1].total) : '—'}</td><td>{i ? fmtSigned(pct(x.total, s[i - 1].total), '%') : '—'}</td><td>{fmt(x.households)}</td><td>{fmt(x.births)}</td><td>{fmt(x.deaths)}</td><td>{fmt(x.in)}</td><td>{fmt(x.out)}</td></tr>)}</tbody>
+        </table>
+      </div>
       <h2>市町村別ランキング（{LATEST_POP}年1月1日）</h2>
       <BarChart title="人口（人）" items={byPop.map(x => ({ label: x.m.name, value: x.p.total }))} unit="人" />
       <BarChart title="2013年→{LATEST_POP}年 人口増減率（%）" items={byChg.map(x => ({ label: x.m.name, value: x.chg }))} unit="%" />

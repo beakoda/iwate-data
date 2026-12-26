@@ -500,3 +500,11 @@ Search Console（2026-11-08〜12-05）で、表示が多く順位6〜10位なの
 - 「クライアントJSを足さない」の例外はこの1本だけ。表示には関わらず、消しても見た目は変わらない
 - 送るもの：`area_view`（ページ表示1回分。`page_type`＝分野、`page_city`＝市町村をパンくずから読む）、`media_click`（自社のほかのサイトへのクリック）。CSV・Excel のダウンロードは GA4 が自動で `file_download` として数える。個人の情報は送らない
 - 本番のドメイン以外（プレビュー・手元）では動かない。自分の閲覧を数えないときは `?ga=off` で一度開く
+
+## 学校ごとの児童生徒数（2026-12-26 追加）
+
+- 検索語「岩手県 小学校 生徒数 ランキング」に応えるため、1校ごとのランキングを追加。対象は公立の小中高（国私立を除く）。
+- `raw/school_each_2026.csv` → `scripts/build_schools.py` → `data/schools.json` → `lib/schools.ts` → `components/Schools.tsx`。`/school/` に上位10校、`/school/shougakkou/`・`/school/chuugakkou/`・`/school/koukou/` に全校、`/school/[slug]/` にその市町村の学校。
+- 毎年、公式の表が新しくなったら、スクリプトの頭に書いたファイルを置いて `python3 scripts/build_schools.py <dir>` を回す。市町村の計・県計と合わなければ止まる。
+- `/haikou/touhaigou/` は1961年度からの小中学校の統廃合（県の資料）。`/haikou/` の「これから閉校・統合する小中学校」は `lib/schools.ts` の `PLANNED` を手で直す。
+- `/city/` は「市町村の数・一覧」の検索語、`/population/` は「人口推移」の検索語に合わせ、答えの一文と年ごとの表を足した。

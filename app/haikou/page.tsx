@@ -4,14 +4,16 @@ import { MUNIS, muniByCode, schoolCodeAt, schoolCodePref, closedAt, closedPref, 
 import { LineChart, BarChart } from '@/components/Chart';
 import { Breadcrumb, SourceBox, CiteBox, DatasetJsonLd } from '@/components/Shell';
 
+import { Planned } from '@/components/Tougou';
+import { TOUGOU } from '@/lib/schools';
 
-const TITLE = `岩手県で廃校になった学校の一覧（${FIRST_CLOSED}〜${LATEST_CLOSED}年・128校）`;
 const ALL = closedPref();
+const TITLE = `岩手県の廃校一覧と閉校予定の小中学校（${FIRST_CLOSED}〜${LATEST_CLOSED}年の廃校${ALL.length}校）`;
 const ACTIVE = schoolCodePref();
 
 export const metadata: Metadata = {
   title: TITLE,
-  description: `岩手県では${FIRST_CLOSED}年以降に${ALL.length}校が廃止された（小学校${ALL.filter(x => x.kind === '小学校').length}・中学校${ALL.filter(x => x.kind === '中学校').length}・幼稚園${ALL.filter(x => x.kind === '幼稚園').length}ほか）。文部科学省の学校コード一覧から、33市町村別に廃校名・廃止年・学校種を一覧。`,
+  description: `2027年4月以降に閉校・統合する小中学校の予定と、廃校の一覧。岩手県では${FIRST_CLOSED}年以降に${ALL.length}校が廃止された（小学校${ALL.filter(x => x.kind === '小学校').length}・中学校${ALL.filter(x => x.kind === '中学校').length}・幼稚園${ALL.filter(x => x.kind === '幼稚園').length}ほか）。文部科学省の学校コード一覧から、33市町村別に廃校名・廃止年・学校種を一覧。`,
   alternates: { canonical: '/haikou/' },
 };
 
@@ -29,6 +31,8 @@ export default function Page() {
       <DatasetJsonLd name={TITLE} description={sentence} path="/haikou/" keywords={['岩手県', '廃校', '統廃合', '小学校', '中学校', '学校コード', '市町村別']} temporal={`${FIRST_CLOSED}/${LATEST_CLOSED}`} sourceKeys={['schoolcode']} />
       <h1>{TITLE}</h1>
       <p className="key-fact">岩手県では{FIRST_CLOSED}年以降に<strong>{ALL.length}校</strong>が廃止された（{byKind.map(x => `${x.k}${x.n}`).join('・')}）。現存するのは{fmt(ACTIVE)}校なので、<strong>この6年で県内の学校の{fmt(Math.round((ALL.length / (ACTIVE + ALL.length)) * 1000) / 10)}%が姿を消した</strong>計算になる。廃校が最も多いのは<strong>{byClosed[0].m.name}（{byClosed[0].c}校）</strong>、次いで{byClosed[1].m.name}（{byClosed[1].c}校）。1校も廃止されていないのは{none.length}市町村。</p>
+      <Planned />
+      <p><Link className="btn" href="/haikou/touhaigou/">1961年からの小中学校の統廃合 {TOUGOU.length}件を見る</Link></p>
       <LineChart title={`岩手県で廃止された学校の数（${FIRST_CLOSED}〜${LATEST_CLOSED}年、校）`} unit="校" zero
         series={[{ label: '廃止された学校', points: CLOSED_YEARS.map(y => ({ x: y, y: ALL.filter(x => x.year === y).length })) }]} />
       <BarChart title={`学校種別ごとの廃校数（${FIRST_CLOSED}〜${LATEST_CLOSED}年）`} items={byKind.map(x => ({ label: x.k, value: x.n }))} unit="校" />

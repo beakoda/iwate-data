@@ -4,6 +4,8 @@ import { MUNIS, muniBySlug, schoolCodeAt, schoolCodePref, closedAt, closedPref, 
 import { BarChart } from '@/components/Chart';
 import { Breadcrumb, SourceBox, CiteBox, DatasetJsonLd, Nearby } from '@/components/Shell';
 
+import { Planned, TougouTable, TougouSources } from '@/components/Tougou';
+import { tougouOf } from '@/lib/schools';
 
 export function generateStaticParams() { return MUNIS.map(m => ({ slug: m.slug })); }
 
@@ -25,6 +27,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const rows = MUNIS.map(mm => ({ m: mm, c: closedAt(mm.code).length, share: closedShare(mm.code) }));
   const rC = rank(rows, x => x.c), rS = rank(rows, x => x.share);
   const me = rows.find(x => x.m.code === m.code)!;
+  const old = [...tougouOf(m.name)].sort((x, y) => y.y - x.y);
   const ALL = closedPref(), ACTIVE = schoolCodePref();
   const prefShare = Math.round((ALL.length / (ACTIVE + ALL.length)) * 1000) / 10;
   const byKind = SCHOOL_KINDS.map(k => ({ k, act: schoolCodeAt(m.code, k), cl: c.filter(x => x.kind === k).length }))
@@ -66,6 +69,12 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         </div>
         <BarChart title={`${m.name}の廃校数（${FIRST_CLOSED}〜${LATEST_CLOSED}年、校）`} items={CLOSED_YEARS.map(y => ({ label: `${y}年`, value: c.filter(x => x.year === y).length }))} unit="校" />
       </>}
+      <Planned muni={m.name} />
+      {old.length > 0 && <>
+        <h2>{m.name}の小中学校の統廃合（1961年度から・{old.length}件）</h2>
+        <TougouTable rows={old} kind />
+        <p><Link href="/haikou/touhaigou/">岩手県全体の統廃合の一覧</Link></p>
+      </>}
       <h2>学校種別ごとの現存校と廃校</h2>
       <div className="table-wrap">
         <table>
@@ -85,6 +94,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       </ul>
       <Nearby code={m.code} label="廃校" href={x => `/haikou/${x.slug}/`} />
       <CiteBox title={title} path={`/haikou/${m.slug}/`} sentence={sentence} />
+      {old.length > 0 && <TougouSources />}
       <SourceBox keys={['schoolcode']} extra={[
         `学校コード制度は2020年12月に始まったため、記録されているのは${FIRST_CLOSED}年以降の廃校に限られる。それ以前の廃校は含まれない。`,
         '幼稚園・認定こども園・専修学校・各種学校も含む。小中学校の統廃合だけを見たい場合は学校種で絞ること。',

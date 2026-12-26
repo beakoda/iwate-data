@@ -218,3 +218,9 @@ tr.group td { background: var(--surface) !important; font-size: 12.5px; font-wei
 /* トップ下部の登録・申請先（バッジの設置が掲載条件のサイトがある。data/directories.json） */
 .dir-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; font-size: 14px; }
 .dir-list img { display: block; height: 40px; width: auto; max-width: 200px; }
+
+/* 市町村一覧（/city/） */
+.muni-kinds { margin: var(--sp-3) 0; }
+.muni-kinds dt { font-weight: 700; margin-top: var(--sp-2); }
+.muni-kinds dd { margin: 4px 0 0; line-height: 2; }
+td.wrap.yotei { min-width: 12em; }

@@ -30,6 +30,9 @@ export const NAV_GROUPS: NavGroup[] = [
   ] },
   { id: 'school', title: '学校・教育', items: [
     { href: '/school/', label: '学校・児童生徒', sub: '幼稚園〜高校' },
+    { href: '/school/shougakkou/', label: '小学校ランキング', sub: '1校ごとの児童数' },
+    { href: '/school/chuugakkou/', label: '中学校ランキング', sub: '1校ごとの生徒数' },
+    { href: '/school/koukou/', label: '高校ランキング', sub: '1校ごとの生徒数' },
     { href: '/haikou/', label: '廃校', sub: '2021年以降の一覧' },
     { href: '/education/', label: '最終学歴', sub: '大卒率など' },
   ] },

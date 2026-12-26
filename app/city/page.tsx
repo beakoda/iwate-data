@@ -4,11 +4,11 @@ import Link from 'next/link';
 import { MUNIS, PREF, popAt, econAt, dentalAt, censusAt, agingRate, per100k, fmt, fmtSigned, pct, LATEST_POP, LATEST_DENTAL, LATEST_CENSUS } from '@/lib/data';
 import { Breadcrumb } from '@/components/Shell';
 
-const TITLE = '岩手県33市町村の主要統計 比較表（人口・高齢化率・事業所・医療）';
+const TITLE = '岩手県の市町村数は33（14市15町4村）｜市町村一覧と人口・統計の比較表';
 
 export const metadata: Metadata = {
   title: TITLE,
-  description: `岩手県の14市15町4村を1つの表で比較。人口（${LATEST_POP}年）と2013年比、世帯数、高齢化率・平均年齢・昼夜間人口比率（国勢調査${LATEST_CENSUS}年）、民営事業所数・従業者数（2021年）、歯科診療所数と人口10万対（${LATEST_DENTAL}年）。各市町村の詳細ページへの入口。`,
+  description: `岩手県の市町村の数は33で、内訳は14市・15町・4村。全市町村の一覧と、人口（${LATEST_POP}年）と2013年比、世帯数、高齢化率・平均年齢・昼夜間人口比率（国勢調査${LATEST_CENSUS}年）、民営事業所数・従業者数（2021年）、歯科診療所数と人口10万対（${LATEST_DENTAL}年）。各市町村の詳細ページへの入口。`,
   alternates: { canonical: '/city/' },
 };
 
@@ -52,10 +52,16 @@ export default function Page() {
   const rows: Row[] = MUNIS.map(m => ({ name: (m.gun ? m.gun + ' ' : '') + m.name, href: `/city/${m.slug}/`, kind: m.kind, vals: rowFor(m.code) }));
   const pref: Row = { name: '岩手県 計', vals: rowFor(PREF.code) };
   const groups = [['市', 14], ['町', 15], ['村', 4]] as const;
+  const big = MUNIS.map(m => ({ name: m.name, p: popAt(m.code, LATEST_POP)!.total })).sort((x, y) => y.p - x.p);
   return (
     <>
       <Breadcrumb items={[{ name: '市町村別' }]} />
       <h1>{TITLE}</h1>
+      <p className="key-fact">岩手県の市町村の数は<strong>33</strong>で、内訳は<strong>14市・15町・4村</strong>。人口が最も多いのは{big[0].name}（{fmt(big[0].p)}人）、最も少ないのは{big[big.length - 1].name}（{fmt(big[big.length - 1].p)}人）。{LATEST_POP}年1月1日現在。</p>
+      <dl className="muni-kinds">
+        {groups.map(([k]) => <div key={k}><dt>{k}（{MUNIS.filter(m => m.kind === k).length}）</dt><dd>{MUNIS.filter(m => m.kind === k).map((m, i) => <Fragment key={m.code}>{i ? '、' : ''}<Link href={`/city/${m.slug}/`}>{m.name}</Link></Fragment>)}</dd></div>)}
+      </dl>
+      <h2>岩手県33市町村の比較表</h2>
       <p className="lead">14市・15町・4村の主要な数字を1つの表に並べました。市町村名から、産業・人口動態・医療・福祉など全分野をまとめた個別ページに進めます。各分野の細かい数字と時系列は、上のメニューの分野別ページと<Link href="/data/">一括ダウンロード</Link>にあります。人口の推移と市町村別ランキングは<Link href="/population/">岩手県の人口</Link>にまとめています。</p>
       <div className="table-wrap">
         <table>
