@@ -487,3 +487,9 @@ Search Console（2026-11-08〜12-05）で、表示が多く順位6〜10位なの
 
 - `public/.well-known/mcp-registry-auth` は公式 MCP Registry（registry.modelcontextprotocol.io）のドメイン所有確認用の公開鍵。消さない。掲載名は `com.iwate-data/statistics`
 - 秘密鍵はリポに入れていない。再掲載・更新のときは鍵を作り直してこのファイルを差し替えればよい（手順: https://modelcontextprotocol.io/registry/authentication の HTTP Authentication）
+
+## 2026-12-26 姉妹メディアへのリンクを今のサイトに合わせた（Claude）
+
+- `data/local-links.json` を作り直した各サイトの今のURLに更新（旧URLは301で転送されていた）。今のサイトに無い市町村は外した。キーは gaiheki / kazai / okuri / machishika（歯科の市別）/ jutaku（住宅着工の市別）/ hikidashi（市町村まとめ）
+- サイト名を今の名前に変更（外壁塗装ガイド、遺品整理ガイド、マチシカ、マチリフォーム）。`LocalMedia` に見出しを変える `heading` を追加
+- 増やすときは、リンク先が200で、そのページの内容に合うものだけを1ページ数本まで。フッターの総当たりや検索語を詰めた文言はしない

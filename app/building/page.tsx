@@ -57,7 +57,7 @@ export default function Page() {
       </div>
       <h2>市町村別ページ</h2>
       <ul className="grid-links">{MUNIS.map(m => { const b = buildAt(m.code, LATEST_BUILD)!; return <li key={m.code}><Link href={`/building/${m.slug}/`}>{m.name}の住宅着工<small>{LATEST_BUILD}年 {fmt(b.bldg_house)}棟・{fmt(b.floor_house)}m²</small></Link></li>; })}</ul>
-      <RelatedMedia keys={['gaiheki', 'homyhome']} lead="住宅の統計ではなく、外壁塗装や外構の費用を調べたい方へ。" />
+      <RelatedMedia keys={['gaiheki', 'homyhome']} lead="住宅の統計ではなく、外壁塗装や水回りのリフォームの費用を調べたい方へ。" />
       <CiteBox title={TITLE} path="/building/" sentence={sentence} />
       <SourceBox keys={['building']} extra={[
         '「居住専用住宅」は用途大分類Ａ。棟数は建築物の数で、共同住宅の戸数とは異なる。',

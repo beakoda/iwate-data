@@ -84,7 +84,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       </ul>
       <p>他の市町村：{MUNIS.filter(x => x.code !== m.code).map((x, k) => <span key={x.code}>{k ? '・' : ''}<Link href={`/city/${x.slug}/`}>{x.name}</Link></span>)}</p>
       <Nearby code={m.code} label="統計まとめ" href={x => `/city/${x.slug}/`} />
-      <LocalMedia slug={m.slug} name={m.name} keys={['gaiheki', 'kazai', 'okuri']} />
+      <LocalMedia slug={m.slug} name={m.name} keys={['gaiheki', 'kazai', 'okuri', 'hikidashi']} heading={`${m.name}の暮らしの情報を調べる`} />
       <EmbedBox slug={m.slug} name={m.name} />
       <CiteBox title={title} path={`/city/${m.slug}/`} sentence={sentence} />
       <SourceBox keys={['population', 'econ2021', 'econ2016', 'dental', 'census']} extra={['特化係数＝当該市町村の産業別事業所構成比 ÷ 岩手県の産業別事業所構成比（事業所5以上の産業のみ表示）。']} />

@@ -87,7 +87,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       <p>他の市町村：{MUNIS.filter(x => x.code !== m.code).map((x, k) => <span key={x.code}>{k ? '・' : ''}<Link href={`/building/${x.slug}/`}>{x.name}</Link></span>)}</p>
       <p>関連：<Link href={`/city/${m.slug}/`}>{m.name}の統計まとめ</Link>・<Link href={`/industry/construction/${m.slug}/`}>{m.name}の建設業（事業所・従業者）</Link>・<Link href={`/population/${m.slug}/`}>{m.name}の人口・世帯の推移</Link></p>
       <Nearby code={m.code} label="住宅着工" href={x => `/building/${x.slug}/`} />
-      <LocalMedia slug={m.slug} name={m.name} keys={['gaiheki']} lead="住宅の統計ではなく、この市町村で外壁塗装の助成金を調べたい方へ。" />
+      <LocalMedia slug={m.slug} name={m.name} keys={['gaiheki', 'jutaku']} heading={`${m.name}の住まいの情報を調べる`} lead="着工の統計ではなく、外壁塗装の補助金や、売れた家の値段を調べたい方へ。" />
       <CiteBox title={title} path={`/building/${m.slug}/`} sentence={sentence} />
       <SourceBox keys={['building']} extra={[
         '「居住専用住宅」は用途大分類Ａ。店舗兼住宅などは「居住産業併用建築物」（用途大分類Ｃ）として別に集計される。',

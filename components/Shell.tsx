@@ -75,25 +75,31 @@ export function CiteBox({ title, path, sentence }: { title: string; path: string
 
 // 同じ運営会社（ビークプロモーション）の地域メディアへの案内。統計の先にある「実際の手続き・費用」を探す人向け。
 const MEDIA = {
-  machishika: { name: 'MACHISHIKA（マチシカ）岩手版', url: 'https://machi-shika.com/iwate/', desc: '岩手県内の歯科医院が公式サイトで公表している歯列矯正・インプラントの料金を、出典と調査日つきで整理しています。' },
+  machishika: { name: 'マチシカ 岩手県', url: 'https://machi-shika.com/area/iwate/', desc: '歯科医院が公式サイトで公開しているインプラント・矯正の料金を、岩手県の市ごとにまとめています。' },
   okuri: { name: 'おくりの段取り帖', url: 'https://okuri-dandori.com/iwate/iwate-okuyami-madoguchi/', desc: '岩手県の市町村別に、亡くなったあとの手続き窓口・火葬場・葬祭費を、公的機関の情報をもとに確認日つきでまとめています。' },
-  kazai: { name: '実家じまいガイド 岩手版', url: 'https://kazai-seiri.com/iwate/', desc: '実家じまい・遺品整理の順番と、自治体の公開資料で一般廃棄物収集運搬の許可を確認できた業者を掲載しています。' },
-  gaiheki: { name: '塗装の相場帳', url: 'https://gaiheki-tosou.net/', desc: '外壁塗装の相場・助成金・見積書の見方を、自治体公式を一次ソースに、調査日つきで掲載しています（岩手県33市町村）。' },
-  homyhome: { name: 'HomyHome.jp', url: 'https://homyhome.jp/', desc: '外構・エクステリア・お庭づくりの費用相場と助成金を、地域版ごとにレンジと出典つきで整理しています。' },
+  kazai: { name: '遺品整理ガイド 岩手県', url: 'https://kazai-seiri.com/area/iwate/', desc: '家のごみを運べる市の許可を持つ会社のうち、片付けを頼める会社と費用を、市ごとにまとめています。' },
+  gaiheki: { name: '外壁塗装ガイド 岩手県', url: 'https://gaiheki-tosou.net/area/iwate/', desc: '外壁塗装の助成金と塗装店の探し方を、岩手県33市町村ごとにまとめています。' },
+  homyhome: { name: 'マチリフォーム 岩手県', url: 'https://homyhome.jp/area/iwate/', desc: 'キッチン・お風呂・トイレなど水回りのリフォームを頼める会社と、公開されている値段を、市ごとにまとめています。' },
 } as const;
 // 同じ市町村の、姉妹メディアのページ（data/local-links.json。検索に出しているページだけを載せる）
 const LOCAL_LABEL = {
-  gaiheki: (n: string) => ({ site: '塗装の相場帳', text: `${n}の外壁塗装に使える助成金・補助金`, note: '制度名・補助率・上限額・申請のタイミングを、市町村の公式情報で確認日つきで整理' }),
-  kazai: (n: string) => ({ site: '実家じまいガイド', text: `${n}の遺品整理・不用品回収の許可業者`, note: '一般廃棄物収集運搬の許可を、自治体の公開一覧で1社ずつ確認したリスト' }),
+  gaiheki: (n: string) => ({ site: '外壁塗装ガイド', text: `${n}の外壁塗装の補助金と塗装店の探し方`, note: '補助の金額・条件・受付の状況を、市町村の公式情報で確認日つきで整理' }),
+  kazai: (n: string) => ({ site: '遺品整理ガイド', text: `${n}で遺品整理を頼める会社`, note: '家のごみを運べる許可を持つ会社のうち、片付けを頼める会社と費用' }),
   okuri: (n: string) => ({ site: 'おくりの段取り帖', text: `${n}の火葬場・死亡届・葬祭費`, note: '亡くなったあとの手続きの窓口・料金・期限' }),
+  machishika: (n: string) => ({ site: 'マチシカ', text: `${n}の歯科医院が公開している料金`, note: 'インプラントと矯正の料金を、医院の公式サイトから市ごとに整理' }),
+  jutaku: (n: string) => ({ site: '家売るまえに', text: `${n}で売れた家と土地の値段`, note: '国土交通省の取引価格情報を、町ごとに整理' }),
+  hikidashi: (n: string) => ({ site: 'いわてのひきだし', text: `${n}のイベントと開店・閉店`, note: 'これからあるイベント、店の開店・閉店、観光施設の時間と料金' }),
 } as const;
-export function LocalMedia({ slug, name, keys, lead }: { slug: string; name: string; keys: (keyof typeof LOCAL_LABEL)[]; lead?: string }) {
+/** その市町村の姉妹メディアのページがあるか */
+export const hasLocal = (slug: string, key: keyof typeof LOCAL_LABEL) =>
+  !!(localLinks as Record<string, Partial<Record<keyof typeof LOCAL_LABEL, string>>>)[slug]?.[key];
+export function LocalMedia({ slug, name, keys, lead, heading }: { slug: string; name: string; keys: (keyof typeof LOCAL_LABEL)[]; lead?: string; heading?: string }) {
   const e = (localLinks as Record<string, Partial<Record<keyof typeof LOCAL_LABEL, string>>>)[slug] ?? {};
   const items = keys.filter(k => e[k]).map(k => ({ k, url: e[k]!, ...LOCAL_LABEL[k](name) }));
   if (!items.length) return null;
   return (
     <section className="sources" aria-label={`${name}の暮らしの手続き`}>
-      <h2>{name}の暮らしの手続き・業者を調べる</h2>
+      <h2>{heading ?? `${name}の暮らしの手続き・業者を調べる`}</h2>
       {lead && <p>{lead}</p>}
       <ul>
         {items.map(x => <li key={x.k}><a href={x.url} rel="noopener">{x.text}</a>（{x.site}）— {x.note}</li>)}
