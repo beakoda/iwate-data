@@ -34,7 +34,6 @@ export default function Page() {
       <MuniStrip family="school" />
       <p className="key-fact">{SCHOOL_ASOF}現在、児童数が最も多い小学校は{muniOf(eachSchools('el')[0].c).name}の<strong>{eachSchools('el')[0].n}（{fmt(eachSchools('el')[0].t)}人）</strong>、生徒数が最も多い中学校は{muniOf(eachSchools('jh')[0].c).name}の<strong>{eachSchools('jh')[0].n}（{fmt(eachSchools('jh')[0].t)}人）</strong>。岩手県の小学校は{LATEST_SCHOOL}年に<strong>{fmt(pNow.es)}校・児童{fmt(pNow.es_pupils)}人</strong>で、{FIRST_SCHOOL}年から学校は<strong>{fmtSigned(pNow.es! - pFirst.es!, '校')}</strong>、児童は<strong>{fmtSigned(pct(pNow.es_pupils, pFirst.es_pupils), '%')}</strong>。中学校は{fmt(pNow.jhs)}校・生徒{fmt(pNow.jhs_students)}人、幼稚園は{fmt(pNow.kg)}園（{FIRST_SCHOOL}年{fmt(pFirst.kg)}園）。小学校1校当たりの児童数は{fmt(prefPps)}人で、最も多いのは<strong>{byP[0].m.name}（{fmt(byP[0].pps)}人）</strong>、最も少ないのは<strong>{byP[byP.length - 1].m.name}（{fmt(byP[byP.length - 1].pps)}人）</strong>。</p>
       <SchoolTop />
-      <p><Link className="btn" href="/school/koukou/bairitsu/">県立高校の入試倍率を学校・学科ごとに見る</Link></p>
       <h2>市町村別の学校数・児童生徒数（{LATEST_SCHOOL}年）</h2>
       <IwateMap title={`小学校1校当たり児童数（${LATEST_SCHOOL}年）`} unit="人" decimals={1} family="school" values={rows.map(x => ({ code: x.m.code, value: x.pps ?? null }))} />
       <Tools family="school" slug="all" label="33市町村の全年データ" />

@@ -70,7 +70,6 @@ export function SchoolRankingPage({ k }: { k: SchoolKind }) {
       <p className="key-fact">{PREF.name}の公立{K.name}で{K.unit}が最も多いのは、{muniOf(top.c).name}の<strong>{top.n}（{fmt(top.t)}人）</strong>。2位は{muniOf(list[1].c).name}の{list[1].n}（{fmt(list[1].t)}人）、3位は{muniOf(list[2].c).name}の{list[2].n}（{fmt(list[2].t)}人）。最も少ないのは{muniOf(last.c).name}の{last.n}（{fmt(last.t)}人）。全{list.length}校の{who}は{fmt(sum)}人で、真ん中の順位の学校は{fmt(median)}人。{SCHOOL_ASOF}現在。</p>
       <div className="tools">
         {KINDS.filter(x => x !== k).map(x => <Link key={x} className="btn" href={KIND[x].path}>{KIND[x].name}のランキング</Link>)}
-        {k === 'hs' && <Link className="btn" href="/school/koukou/bairitsu/">高校入試の倍率</Link>}
         <Link className="btn" href="/school/">市町村別の学校数と推移</Link>
       </div>
       <h2>全{list.length}校の{K.unit}ランキング</h2>
