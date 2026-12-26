@@ -508,3 +508,10 @@ Search Console（2026-11-08〜12-05）で、表示が多く順位6〜10位なの
 - 毎年、公式の表が新しくなったら、スクリプトの頭に書いたファイルを置いて `python3 scripts/build_schools.py <dir>` を回す。市町村の計・県計と合わなければ止まる。
 - `/haikou/touhaigou/` は1961年度からの小中学校の統廃合（県の資料）。`/haikou/` の「これから閉校・統合する小中学校」は `lib/schools.ts` の `PLANNED` を手で直す。
 - `/city/` は「市町村の数・一覧」の検索語、`/population/` は「人口推移」の検索語に合わせ、答えの一文と年ごとの表を足した。
+
+## 高校入試の倍率（2026-12-26 追加）
+
+- `/school/koukou/bairitsu/`。検索語「岩手県 高校 倍率 2026」は2月だけで月2.7万回（Google広告の検索数、2026年2月）。年が明けると急に増えるので、その前に公開して検索に載せておく。
+- `raw/koukou_bairitsu.csv` → `scripts/build_bairitsu.py` → `data/bairitsu.json` → `lib/bairitsu.ts`。倍率と合計が県の表と合わなければ止まる。
+- **毎年2月**：県教委が「志願者数（調整前）」「（調整後）」の PDF を出す（2026年は2月12日と20日）。`r9.pdf` のように置いて `python3 scripts/build_bairitsu.py <dir>`（前の年の PDF も一緒に置く）。3月末に `r9_goukaku.pdf`（最終合格者数）を足す。`lib/bairitsu.ts` の `BAIRITSU_SRC`・`NEXT` とページの公表日の一文も直す。
+- 2024年度（令和6）までは推薦入試があり倍率の出し方が違うので並べない。

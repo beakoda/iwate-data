@@ -33,6 +33,7 @@ export const NAV_GROUPS: NavGroup[] = [
     { href: '/school/shougakkou/', label: '小学校ランキング', sub: '1校ごとの児童数' },
     { href: '/school/chuugakkou/', label: '中学校ランキング', sub: '1校ごとの生徒数' },
     { href: '/school/koukou/', label: '高校ランキング', sub: '1校ごとの生徒数' },
+    { href: '/school/koukou/bairitsu/', label: '高校入試の倍率', sub: '県立高校の学科ごと' },
     { href: '/haikou/', label: '廃校', sub: '2021年以降の一覧' },
     { href: '/education/', label: '最終学歴', sub: '大卒率など' },
   ] },
