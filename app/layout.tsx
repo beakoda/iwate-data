@@ -49,7 +49,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <p className="footer-brand">{SITE.name}</p>
                 <p>政府統計（e-Stat）と岩手県内の公開データを、33市町村の粒度で再集計して公開しています。</p>
                 <p>図表・数値は出典明記のうえ自由に利用できます（CC BY 4.0）。原データの著作権は各統計の作成機関に帰属します。</p>
-                <p><Link href="/data/">一括ダウンロード</Link>・<Link href="/mcp/">MCPサーバー</Link>・<a href="/llms.txt">llms.txt</a></p>
+                <p><Link href="/data/">一括ダウンロード</Link>・<Link href="/mcp/">MCPサーバー</Link>・<a href="/llms.txt">llms.txt</a>・<Link href="/en/" lang="en">English</Link></p>
               </div>
               {NAV_GROUPS.map(g => (
                 <div key={g.id}>
