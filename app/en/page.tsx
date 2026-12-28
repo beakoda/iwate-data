@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESC,
   alternates: { canonical: '/en/', languages: { ja: '/', en: '/en/', 'x-default': '/' } },
-  openGraph: { title: TITLE, description: DESC, siteName: 'Iwate Data', locale: 'en_US', type: 'website', url: '/en/' },
+  openGraph: { title: TITLE, description: DESC, siteName: 'Iwate Data', locale: 'en_US', type: 'website', url: '/en/', images: [{ url: '/press/en.png', width: 1600, height: 1000 }] },
 };
 
 const NAME: Record<string, string> = { 'iwate-town': 'Iwate (town)' };
