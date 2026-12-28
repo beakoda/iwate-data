@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { MUNIS, PREF, SITE, popAt, econAt, censusAt, agingRate, pct, fmt, fmtSigned, LATEST_POP, LATEST_CENSUS } from '@/lib/data';
+import DIRECTORIES from '@/data/directories.json';
 import { DATASETS, DERIVED } from '@/mcp/src/catalog';
 
 /* 海外の読者・AI・掲載サイト向けの英語の案内ページ。数値はほかのページと同じ dataset 由来。 */
@@ -111,6 +112,14 @@ export default function Page() {
       <p>Most figures come from e-Stat, the Japanese government&rsquo;s statistics portal. Others come from Iwate Prefecture, the Iwate Prefectural Police and other public bodies. Values that the source withholds are marked as unavailable. We never estimate them.</p>
       <p>Charts and tables may be reused under CC BY 4.0 with credit to Iwate Data. Copyright in the original data stays with the organisations that compiled it.</p>
       <p>Iwate Data is run by <a href={SITE.publisherUrl}>Beak Promotion Inc.</a> in Morioka, Iwate. A sister site, <a href="https://miyagi-data.com/">Miyagi Data</a>, covers the 35 municipalities of neighbouring Miyagi Prefecture.</p>
+
+      <h2>Directories</h2>
+      <p className="note">Product and tool directories where Iwate Data is listed or has been submitted.</p>
+      <ul className="dir-list">
+        {(DIRECTORIES as { name: string; url: string; img?: string; w?: number; alt?: string }[]).map(d => (
+          <li key={d.url}><a href={d.url} target="_blank">{d.img ? <img src={d.img} alt={d.alt ?? `Featured on ${d.name}`} width={d.w} height={40} /> : d.name}</a></li>
+        ))}
+      </ul>
     </div>
   );
 }

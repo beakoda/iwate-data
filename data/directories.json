@@ -17,5 +17,6 @@
   {"name": "Stackboo", "url": "https://stackboo.com"},
   {"name": "MegaLaunch", "url": "https://megalaun.ch"},
   {"name": "CodeHype", "url": "https://www.codehype.ai"},
-  {"name": "Toolpilot", "url": "https://www.toolpilot.ai/"}
+  {"name": "Toolpilot", "url": "https://www.toolpilot.ai/"},
+  {"name": "LaunchIt", "url": "https://launchit.fast", "img": "https://launchit.fast/img/launching.svg", "w": 148, "alt": "Launching soon on LaunchIt"}
 ]
