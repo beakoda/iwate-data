@@ -16,7 +16,7 @@
   {"name": "Same Product", "url": "https://sameproduct.com", "img": "https://sameproduct.com/badages-awards.svg", "w": 156, "alt": "Featured on Same Product"},
   {"name": "Stackboo", "url": "https://stackboo.com/tools/iwate-data"},
   {"name": "MegaLaunch", "url": "https://megalaun.ch"},
-  {"name": "CodeHype", "url": "https://www.codehype.ai"},
+  {"name": "CodeHype", "url": "https://www.codehype.ai/product/iwate-data?utm_source=codehype_badge", "img": "https://www.codehype.ai/badges/iwate-data.svg?variant=find-us&v=20", "w": 144, "alt": "Featured on CodeHype"},
   {"name": "Toolpilot", "url": "https://www.toolpilot.ai/"},
   {"name": "LaunchIt", "url": "https://launchit.fast", "img": "https://launchit.fast/img/launching.svg", "w": 148, "alt": "Launching soon on LaunchIt"}
 ]
