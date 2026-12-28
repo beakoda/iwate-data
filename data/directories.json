@@ -9,7 +9,7 @@
   {"name": "Starter Best", "url": "https://starterbest.com", "img": "https://starterbest.com/badages-awards.svg", "w": 136, "alt": "Featured on Starter Best"},
   {"name": "DailyPings", "url": "https://dailypings.com/p/iwate-data", "img": "https://dailypings.com/badge.svg", "w": 224, "alt": "Featured on DailyPings"},
   {"name": "DivvLaunches", "url": "https://www.divvlaunches.com"},
-  {"name": "Launch Llama", "url": "https://tools.launchllama.co"},
+  {"name": "Launch Llama", "url": "https://tools.launchllama.co/products/iwate-data", "img": "https://tools.launchllama.co/featured-badge.png?v=2", "w": 135, "alt": "Launch Llama Tools"},
   {"name": "LaunchAF", "url": "https://launchaf.com"},
   {"name": "LaunchIgniter", "url": "https://launchigniter.com"},
   {"name": "Startup Trusted", "url": "https://startuptrusted.com?ref=iwate-data.com", "img": "https://startuptrusted.com/api/badge?type=featured&style=light", "w": 178, "alt": "Iwate Data on StartupTrusted"},
