@@ -19,5 +19,6 @@
   {"name": "CodeHype", "url": "https://www.codehype.ai/product/iwate-data?utm_source=codehype_badge", "img": "https://www.codehype.ai/badges/iwate-data.svg?variant=find-us&v=20", "w": 144, "alt": "Featured on CodeHype"},
   {"name": "Toolpilot", "url": "https://www.toolpilot.ai/"},
   {"name": "LaunchIt", "url": "https://launchit.fast", "img": "https://launchit.fast/img/launching.svg", "w": 148, "alt": "Launching soon on LaunchIt"},
-  {"name": "ScrollLaunch", "url": "https://www.scrolllaunch.com/products/iwate-data?ref=badge", "img": "https://www.scrolllaunch.com/api/badge/iwate-data", "w": 147, "alt": "Featured on ScrollLaunch"}
+  {"name": "ScrollLaunch", "url": "https://www.scrolllaunch.com/products/iwate-data?ref=badge", "img": "https://www.scrolllaunch.com/api/badge/iwate-data", "w": 147, "alt": "Featured on ScrollLaunch"},
+  {"name": "Aura++", "url": "https://auraplusplus.com/projects/iwate-data", "img": "https://auraplusplus.com/images/badges/featured-on-light.svg", "w": 123, "alt": "Featured on Aura++"}
 ]
