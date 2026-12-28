@@ -1,7 +1,7 @@
 [
   {"name": "Twelve Tools", "url": "https://twelve.tools"},
   {"name": "Fazier", "url": "https://fazier.com"},
-  {"name": "Findly.tools", "url": "https://findly.tools/"},
+  {"name": "Findly.tools", "url": "https://findly.tools/", "img": "https://findly.tools/badges/findly-tools-badge-light.svg", "w": 146, "alt": "Featured on Findly.tools"},
   {"name": "Dang.ai", "url": "https://dang.ai/"},
   {"name": "Smol Launch", "url": "https://smollaunch.com"},
   {"name": "ToolFame", "url": "https://toolfame.com"},
