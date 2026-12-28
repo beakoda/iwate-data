@@ -12,7 +12,7 @@
   {"name": "Launch Llama", "url": "https://tools.launchllama.co"},
   {"name": "LaunchAF", "url": "https://launchaf.com"},
   {"name": "LaunchIgniter", "url": "https://launchigniter.com"},
-  {"name": "Startup Trusted", "url": "https://startuptrusted.com"},
+  {"name": "Startup Trusted", "url": "https://startuptrusted.com?ref=iwate-data.com", "img": "https://startuptrusted.com/api/badge?type=featured&style=light", "w": 178, "alt": "Iwate Data on StartupTrusted"},
   {"name": "Same Product", "url": "https://sameproduct.com", "img": "https://sameproduct.com/badages-awards.svg", "w": 156, "alt": "Featured on Same Product"},
   {"name": "Stackboo", "url": "https://stackboo.com/tools/iwate-data"},
   {"name": "MegaLaunch", "url": "https://megalaun.ch"},
