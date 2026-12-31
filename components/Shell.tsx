@@ -1,3 +1,4 @@
+import { ORG } from '@/lib/org';
 import Link from 'next/link';
 import { SITE, SOURCES, GENERATED, MUNIS, neighborsOf, type Muni } from '@/lib/data';
 import { FAMILIES } from '@/lib/csv';
@@ -139,7 +140,7 @@ export function DatasetJsonLd({ name, description, path, keywords, temporal, sou
     '@context': 'https://schema.org', '@type': 'Dataset', name, description, url: SITE.url + path,
     keywords, temporalCoverage: temporal, spatialCoverage: { '@type': 'Place', name: '岩手県' },
     license: 'https://creativecommons.org/licenses/by/4.0/', inLanguage: 'ja',
-    creator: { '@type': 'Organization', name: SITE.publisher, url: SITE.publisherUrl },
+    creator: ORG,
     isBasedOn: sourceKeys.map(k => ({ '@type': 'Dataset', name: SOURCES[k].name, url: SOURCES[k].url })),
     dateModified: GENERATED, isAccessibleForFree: true,
     ...(csv ? { distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: SITE.url + csv }] } : {}),

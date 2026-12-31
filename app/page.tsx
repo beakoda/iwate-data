@@ -1,5 +1,6 @@
 import DIRECTORIES from '@/data/directories.json';
 import type { Metadata } from 'next';
+import { ORG } from '@/lib/org';
 import Link from 'next/link';
 import { IwateMap } from '@/components/Map';
 import { NAV_GROUPS } from '@/lib/nav';
@@ -14,7 +15,7 @@ export default function Home() {
   const e = econAt(PREF.code, 'AR')!;
   const c = censusAt(PREF.code, LATEST_CENSUS)!;
   const json = { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: SITE.url, description: SITE.description,
-    publisher: { '@type': 'Organization', name: SITE.publisher, url: SITE.publisherUrl } };
+    publisher: ORG };
   const kpis: [string, string, string, string][] = [
     [`人口（${LATEST_POP}年1月1日）`, fmt(p.total), '人', `2013年比 ${fmtSigned(p.total - p0.total, '人')}`],
     [`高齢化率（${LATEST_CENSUS}年）`, fmt(agingRate(c)), '%', `平均年齢 ${fmt(c.avg_age != null ? Math.round(c.avg_age * 10) / 10 : null)}歳`],

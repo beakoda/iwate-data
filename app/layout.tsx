@@ -58,7 +58,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 </div>
               ))}
             </div>
-            <p className="footer-bottom">運営: <a href={SITE.publisherUrl}>{SITE.publisher}</a>（岩手県盛岡市）</p>
+            <p className="footer-bottom">運営: <a href={SITE.publisherUrl}>{SITE.publisher}</a>（〒020-0121 岩手県盛岡市月が丘1丁目27-45 エンジェルビル3 2F-A　電話 019-613-9381）</p>
             <p className="footer-sister">姉妹サイト: <a href="https://miyagi-data.com/">みやぎデータ（宮城県35市町村の統計）</a></p>
           </div>
         </footer>

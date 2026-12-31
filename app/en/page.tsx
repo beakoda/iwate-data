@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { ORG } from '@/lib/org';
 import Link from 'next/link';
 import { MUNIS, PREF, SITE, popAt, econAt, censusAt, agingRate, pct, fmt, fmtSigned, LATEST_POP, LATEST_CENSUS } from '@/lib/data';
 import DIRECTORIES from '@/data/directories.json';
@@ -64,7 +65,7 @@ export default function Page() {
   const json = {
     '@context': 'https://schema.org', '@type': 'WebPage', name: TITLE, description: DESC, url: `${SITE.url}/en/`, inLanguage: 'en',
     isPartOf: { '@type': 'WebSite', name: SITE.name, alternateName: 'Iwate Data', url: SITE.url },
-    publisher: { '@type': 'Organization', name: SITE.publisher, alternateName: 'Beak Promotion Inc.', url: SITE.publisherUrl },
+    publisher: { ...ORG, alternateName: 'Beak Promotion Inc.' },
   };
   const pref = row(PREF.code);
   return (
