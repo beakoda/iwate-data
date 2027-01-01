@@ -7,17 +7,20 @@
   "jutaku": "https://jutaku-setsumeikai.jp/area/iwate/morioka/",
   "hikidashi": "https://jimotowari-iwate.jp/morioka",
   "shippo": "https://shippo-okuri.jp/area/iwate/morioka/",
-  "souzoku": "https://souzoku-hitotsuzutsu.jp/iwate/morioka/"
+  "souzoku": "https://souzoku-hitotsuzutsu.jp/iwate/morioka/",
+  "taterumaeni": "https://taterumaeni.jp/area/iwate/morioka/"
  },
  "miyako": {
   "okuri": "https://okuri-dandori.com/iwate/miyako-kasouba/",
   "jutaku": "https://jutaku-setsumeikai.jp/area/iwate/miyako/",
-  "hikidashi": "https://jimotowari-iwate.jp/miyako"
+  "hikidashi": "https://jimotowari-iwate.jp/miyako",
+  "taterumaeni": "https://taterumaeni.jp/area/iwate/miyako/"
  },
  "ofunato": {
   "okuri": "https://okuri-dandori.com/iwate/ofunato-kasouba/",
   "machishika": "https://machi-shika.com/area/iwate/ofunato/",
-  "hikidashi": "https://jimotowari-iwate.jp/ofunato"
+  "hikidashi": "https://jimotowari-iwate.jp/ofunato",
+  "taterumaeni": "https://taterumaeni.jp/area/iwate/ofunato/"
  },
  "hanamaki": {
   "gaiheki": "https://gaiheki-tosou.net/area/iwate/hanamaki/",
@@ -27,7 +30,8 @@
   "jutaku": "https://jutaku-setsumeikai.jp/area/iwate/hanamaki/",
   "hikidashi": "https://jimotowari-iwate.jp/hanamaki",
   "shippo": "https://shippo-okuri.jp/area/iwate/hanamaki/",
-  "souzoku": "https://souzoku-hitotsuzutsu.jp/iwate/hanamaki/"
+  "souzoku": "https://souzoku-hitotsuzutsu.jp/iwate/hanamaki/",
+  "taterumaeni": "https://taterumaeni.jp/area/iwate/hanamaki/"
  },
  "kitakami": {
   "gaiheki": "https://gaiheki-tosou.net/area/iwate/kitakami/",
@@ -37,16 +41,19 @@
   "jutaku": "https://jutaku-setsumeikai.jp/area/iwate/kitakami/",
   "hikidashi": "https://jimotowari-iwate.jp/kitakami",
   "shippo": "https://shippo-okuri.jp/area/iwate/kitakami/",
-  "souzoku": "https://souzoku-hitotsuzutsu.jp/iwate/kitakami/"
+  "souzoku": "https://souzoku-hitotsuzutsu.jp/iwate/kitakami/",
+  "taterumaeni": "https://taterumaeni.jp/area/iwate/kitakami/"
  },
  "kuji": {
   "okuri": "https://okuri-dandori.com/iwate/kuji-kasouba/",
   "machishika": "https://machi-shika.com/area/iwate/kuji/",
-  "hikidashi": "https://jimotowari-iwate.jp/kuji"
+  "hikidashi": "https://jimotowari-iwate.jp/kuji",
+  "taterumaeni": "https://taterumaeni.jp/area/iwate/kuji/"
  },
  "tono": {
   "okuri": "https://okuri-dandori.com/iwate/tono-kasouba/",
-  "hikidashi": "https://jimotowari-iwate.jp/tono"
+  "hikidashi": "https://jimotowari-iwate.jp/tono",
+  "taterumaeni": "https://taterumaeni.jp/area/iwate/tono/"
  },
  "ichinoseki": {
   "gaiheki": "https://gaiheki-tosou.net/area/iwate/ichinoseki/",
@@ -55,30 +62,35 @@
   "jutaku": "https://jutaku-setsumeikai.jp/area/iwate/ichinoseki/",
   "hikidashi": "https://jimotowari-iwate.jp/ichinoseki",
   "shippo": "https://shippo-okuri.jp/area/iwate/ichinoseki/",
-  "souzoku": "https://souzoku-hitotsuzutsu.jp/iwate/ichinoseki/"
+  "souzoku": "https://souzoku-hitotsuzutsu.jp/iwate/ichinoseki/",
+  "taterumaeni": "https://taterumaeni.jp/area/iwate/ichinoseki/"
  },
  "rikuzentakata": {
   "gaiheki": "https://gaiheki-tosou.net/area/iwate/rikuzentakata/",
   "okuri": "https://okuri-dandori.com/iwate/rikuzentakata-kasouba/",
   "machishika": "https://machi-shika.com/area/iwate/rikuzentakata/",
-  "hikidashi": "https://jimotowari-iwate.jp/rikuzentakata"
+  "hikidashi": "https://jimotowari-iwate.jp/rikuzentakata",
+  "taterumaeni": "https://taterumaeni.jp/area/iwate/rikuzentakata/"
  },
  "kamaishi": {
   "okuri": "https://okuri-dandori.com/iwate/kamaishi-kasouba/",
-  "hikidashi": "https://jimotowari-iwate.jp/kamaishi"
+  "hikidashi": "https://jimotowari-iwate.jp/kamaishi",
+  "taterumaeni": "https://taterumaeni.jp/area/iwate/kamaishi/"
  },
  "ninohe": {
   "gaiheki": "https://gaiheki-tosou.net/area/iwate/ninohe/",
   "okuri": "https://okuri-dandori.com/iwate/ninohe-kasouba/",
   "machishika": "https://machi-shika.com/area/iwate/ninohe/",
-  "hikidashi": "https://jimotowari-iwate.jp/ninohe"
+  "hikidashi": "https://jimotowari-iwate.jp/ninohe",
+  "taterumaeni": "https://taterumaeni.jp/area/iwate/ninohe/"
  },
  "hachimantai": {
   "gaiheki": "https://gaiheki-tosou.net/area/iwate/hachimantai/",
   "kazai": "https://kazai-seiri.com/area/iwate/hachimantai/",
   "okuri": "https://okuri-dandori.com/iwate/hachimantai-kasouba/",
   "machishika": "https://machi-shika.com/area/iwate/hachimantai/",
-  "hikidashi": "https://jimotowari-iwate.jp/hachimantai"
+  "hikidashi": "https://jimotowari-iwate.jp/hachimantai",
+  "taterumaeni": "https://taterumaeni.jp/area/iwate/hachimantai/"
  },
  "oshu": {
   "kazai": "https://kazai-seiri.com/area/iwate/oshu/",
@@ -86,13 +98,15 @@
   "machishika": "https://machi-shika.com/area/iwate/oshu/",
   "jutaku": "https://jutaku-setsumeikai.jp/area/iwate/oshu/",
   "hikidashi": "https://jimotowari-iwate.jp/oshu",
-  "shippo": "https://shippo-okuri.jp/area/iwate/oshu/"
+  "shippo": "https://shippo-okuri.jp/area/iwate/oshu/",
+  "taterumaeni": "https://taterumaeni.jp/area/iwate/oshu/"
  },
  "takizawa": {
   "kazai": "https://kazai-seiri.com/area/iwate/takizawa/",
   "okuri": "https://okuri-dandori.com/iwate/takizawa-kasouba/",
   "machishika": "https://machi-shika.com/area/iwate/takizawa/",
-  "hikidashi": "https://jimotowari-iwate.jp/takizawa"
+  "hikidashi": "https://jimotowari-iwate.jp/takizawa",
+  "taterumaeni": "https://taterumaeni.jp/area/iwate/takizawa/"
  },
  "shizukuishi": {
   "okuri": "https://okuri-dandori.com/iwate/shizukuishi-kasouba/",
